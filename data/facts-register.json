@@ -24,7 +24,10 @@
     "$comment": "Extraction floor. The live page extracts to ~140,000 chars in ~1,250 units (2026-10-10); a parse failure or an empty page lands far below this and exits 2 instead of reporting no facts wrong.",
     "minChars": 60000,
     "minUnits": 600,
-    "anchors": ["Start Here", "Timor-Leste"]
+    "anchors": [
+      "Start Here",
+      "Timor-Leste"
+    ]
   },
   "facts": [
     {
@@ -33,17 +36,49 @@
       "evidence": "WHO Country Cooperation Strategy 2026-2030 ('14 municipalities' throughout); Atauro municipality law effective 1 Jan 2022",
       "verifiedOn": "2026-08-24",
       "require": [
-        { "pattern": "\\b14 municipality-level units\\b" },
-        { "pattern": "\\bAtauro\\b[^.]{0,90}\\b1 January 2022\\b" }
+        {
+          "pattern": "\\b14 municipality-level units\\b"
+        },
+        {
+          "pattern": "\\bAtauro\\b[^.]{0,90}\\b1 January 2022\\b"
+        }
       ],
       "forbid": [
-        { "pattern": "\\b(?:1[0-35-9]|eleven|twelve|thirteen|fifteen|sixteen) municipality-level units\\b", "flags": "i" },
-        { "pattern": "\\b(?:12|twelve) municipalities\\b", "flags": "i",
-          "unless": ["\\bbefore 2022\\b", "\\bpredates 2022\\b", "\\b14 municipality-level units\\b"] },
-        { "pattern": "\\b(?:13|thirteen) districts\\b", "flags": "i",
-          "unless": ["\\bbefore 2022\\b", "\\bpredates 2022\\b", "\\b14 municipality-level units\\b"] }
+        {
+          "pattern": "\\b(?:1[0-35-9]|eleven|twelve|thirteen|fifteen|sixteen) municipality-level units\\b",
+          "flags": "i"
+        },
+        {
+          "pattern": "\\b(?:12|twelve) municipalities\\b",
+          "flags": "i",
+          "unless": [
+            "\\bbefore 2022\\b",
+            "\\bpredates 2022\\b",
+            "\\b12 municipalities plus RAEOA \\| 13 municipalities plus RAEOA\\b"
+          ]
+        },
+        {
+          "pattern": "\\b(?:13|thirteen) municipalities\\b(?!\\s+(?:plus|and|\\+)\\s)",
+          "flags": "i",
+          "$comment": "The bare pre-2022 count. \"13 municipalities plus/and RAEOA\" is the correct composition and is not matched.",
+          "unless": [
+            "\\bbefore 2022\\b",
+            "\\bpredates 2022\\b"
+          ]
+        },
+        {
+          "pattern": "\\b(?:12|13|twelve|thirteen) districts\\b",
+          "flags": "i",
+          "unless": [
+            "\\bbefore 2022\\b",
+            "\\bpredates 2022\\b"
+          ]
+        }
       ],
-      "mutant": { "find": "14 municipality-level units", "replace": "13 municipality-level units" }
+      "mutant": {
+        "find": "14 municipality-level units",
+        "replace": "13 municipality-level units"
+      }
     },
     {
       "id": "medicines-agency-infpm",
@@ -51,13 +86,34 @@
       "evidence": "2026 State Budget; WHO CCS 2026-2030; Tatoli reporting 'formerly known as SAMES'",
       "verifiedOn": "2026-08-24",
       "require": [
-        { "pattern": "\\bINFPM\\b" }
+        {
+          "pattern": "\\bINFPM\\b"
+        }
       ],
       "forbid": [
-        { "pattern": "\\bSAMES\\b",
-          "unless": ["\\bno longer\\b", "\\bformerly\\b", "\\bout of date\\b", "\\brenamed\\b", "\\bpreviously\\b", "\\bnow\\W+INFPM\\b"] }
+        {
+          "pattern": "\\bSAMES\\b",
+          "$comment": "Each excuse must be ABOUT the rename, not merely share a sentence with SAMES (\"SAMES no longer faces stock-outs\" is stale and must go red).",
+          "unless": [
+            "\\bSAMES\\W{0,4}(?:no longer exists|is no longer|has been renamed|was renamed)\\b",
+            "\\bformerly (?:known as |called )?\\W{0,2}SAMES\\b",
+            "\\breferring to SAMES\\b[^.]{0,40}\\bout of date\\b",
+            "\\bSAMES\\b[^.|]{0,30}\\b(?:now|renamed|became)\\W{1,4}INFPM\\b"
+          ]
+        },
+        {
+          "pattern": "Servi[cç]o Aut[oó]nomo de Medicamentos",
+          "flags": "i",
+          "unless": [
+            "\\bformerly\\b[^.]{0,20}Servi[cç]o Aut[oó]nomo",
+            "Servi[cç]o Aut[oó]nomo[^.]{0,80}\\b(?:no longer exists|renamed|now\\W+INFPM)\\b"
+          ]
+        }
       ],
-      "mutant": { "find": "INFPM", "replace": "SAMES" }
+      "mutant": {
+        "find": "INFPM",
+        "replace": "SAMES"
+      }
     },
     {
       "id": "malaria-free-2025",
@@ -65,13 +121,34 @@
       "evidence": "WHO news release 24 Jul 2025; WHA79 certificate ceremony 19 May 2026",
       "verifiedOn": "2026-08-24",
       "require": [
-        { "pattern": "\\bmalaria-free\\b[^.]{0,40}\\b24 July 2025\\b", "flags": "i" }
+        {
+          "pattern": "\\bmalaria-free\\b[^.]{0,40}\\b24 July 2025\\b",
+          "flags": "i"
+        }
       ],
       "forbid": [
-        { "pattern": "\\bmalaria-free\\b[^.]{0,40}?\\b(?:(?:January|February|March|April|May|June|August|September|October|November|December) 2025|20(?:1\\d|2[0-46-9]))\\b", "flags": "i" },
-        { "pattern": "\\b(?:not yet|working towards?|aims? to be(?:come)?|on track to be(?:come)?|seeking)\\b[^.]{0,25}\\bmalaria-free\\b", "flags": "i" }
+        {
+          "pattern": "\\bmalaria-free\\b[^.]{0,40}?\\b(?:(?:January|February|March|April|May|June|August|September|October|November|December) 2025|20(?:1\\d|2[0-46-9]))\\b",
+          "flags": "i"
+        },
+        {
+          "pattern": "\\bmalaria-free\\b[^.]{0,40}?\\b(?!24 July)\\d{1,2} July 2025\\b",
+          "flags": "i",
+          "$comment": "July 2025 is right; any day but the 24th is not."
+        },
+        {
+          "pattern": "\\b(?:not yet|working towards?|aims? to be(?:come)?|on track (?:to be(?:come)?|for)|seeking|applied (?:to WHO )?for|awaiting|pending|expects? to be|close to)\\b[^.]{0,40}\\bmalaria-free\\b",
+          "flags": "i"
+        },
+        {
+          "pattern": "\\bmalaria-free certification\\b[^.]{0,30}\\b(?:pending|expected|awaited|applied for|sought)\\b",
+          "flags": "i"
+        }
       ],
-      "mutant": { "find": "24 July 2025", "replace": "24 July 2024" }
+      "mutant": {
+        "find": "24 July 2025",
+        "replace": "24 July 2024"
+      }
     },
     {
       "id": "asean-11th-member",
@@ -79,15 +156,41 @@
       "evidence": "ASEAN Summit, Kuala Lumpur, 26 Oct 2025",
       "verifiedOn": "2026-08-24",
       "require": [
-        { "pattern": "\\b(?:eleventh|11th) member\\b", "flags": "i" },
-        { "pattern": "\\b26 October 2025\\b" }
+        {
+          "pattern": "\\b(?:eleventh|11th) member\\b",
+          "flags": "i"
+        },
+        {
+          "pattern": "\\b26 October 2025\\b"
+        }
       ],
       "forbid": [
-        { "pattern": "\\b(?:tenth|10th|twelfth|12th) member\\b", "flags": "i" },
-        { "pattern": "\\bASEAN\\b[^.]{0,30}\\b(?:observer|applicant|candidate|aspirant|aspiring)\\b", "flags": "i",
-          "unless": ["\\bbecame\\b", "\\beleventh\\b", "\\b11th\\b", "\\buntil\\b", "\\bformer(?:ly)?\\b", "\\bpreviously\\b", "\\bwas an?\\b"] }
+        {
+          "pattern": "\\b(?:tenth|10th|twelfth|12th) member\\b",
+          "flags": "i"
+        },
+        {
+          "pattern": "\\b(?:eleventh|11th) member\\b[^.]{0,40}?\\b(?!26 October 2025)\\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) 20\\d\\d\\b",
+          "flags": "i"
+        },
+        {
+          "pattern": "\\bASEAN\\b[^.]{0,30}\\b(?:observer|applicant|candidate|aspirant|aspiring)\\b|\\b(?:observer|applicant|candidate)(?: status)?\\b[^.]{0,30}\\bASEAN\\b",
+          "flags": "i",
+          "unless": [
+            "\\bbecame\\b[^.]{0,60}\\b(?:eleventh|11th) member\\b",
+            "\\b(?:until|before) (?:26 )?October 2025\\b",
+            "\\bformerly an? (?:ASEAN )?(?:observer|applicant|candidate)\\b"
+          ]
+        },
+        {
+          "pattern": "\\bseek(?:s|ing)? (?:full )?ASEAN membership\\b|\\bASEAN membership (?:bid|application|is pending)\\b|\\bjoin(?:ing)? ASEAN\\b[^.]{0,20}\\b(?:soon|expected|pending)\\b",
+          "flags": "i"
+        }
       ],
-      "mutant": { "find": "eleventh member", "replace": "twelfth member" }
+      "mutant": {
+        "find": "eleventh member",
+        "replace": "twelfth member"
+      }
     },
     {
       "id": "nhssp-ii-operative",
@@ -95,14 +198,33 @@
       "evidence": "NHSSP II full text in the MoH document directory (apps.ms.gov.tl); WHO's planning-cycle database still lists the superseded plan",
       "verifiedOn": "2026-08-24",
       "require": [
-        { "pattern": "\\bNHSSP II\\b" },
-        { "pattern": "\\bNHSSP II\\b[^.]{0,80}\\b2020\\s*[\\u2013\\u2014-]\\s*2030\\b" }
+        {
+          "pattern": "\\bNHSSP II\\b"
+        },
+        {
+          "pattern": "\\bNHSSP II\\b[^.]{0,80}\\b2020\\s*[\\u2013\\u2014-]\\s*2030\\b"
+        }
       ],
       "forbid": [
-        { "pattern": "\\b2011\\s*[\\u2013\\u2014-]\\s*2030\\b",
-          "unless": ["\\bsuperseded\\b", "\\bout of date\\b", "\\bstale\\b", "\\bstill (?:lists|cites|carries|refers)\\b", "\\bno longer\\b", "\\breplaced\\b"] }
+        {
+          "pattern": "\\b2011\\s*(?:[\\u2013\\u2014-]|to)\\s*(?:20)?30\\b",
+          "$comment": "Excuses are tied to the stale plan being called stale. \"replaced\"/\"no longer\" were dropped: \"has not been replaced\" would have excused the stale claim.",
+          "unless": [
+            "\\bsuperseded\\b",
+            "\\bout of date\\b",
+            "\\bstill (?:lists|cites|carries|refers to)\\b",
+            "\\bstale\\b"
+          ]
+        },
+        {
+          "pattern": "\\b(?:PENSS|NHSSP)(?! II)\\b[^.]{0,80}\\b(?:remains|is (?:still )?)the operative\\b",
+          "flags": "i"
+        }
       ],
-      "mutant": { "find": "2020–2030", "replace": "2011–2030" }
+      "mutant": {
+        "find": "2020–2030",
+        "replace": "2011–2030"
+      }
     },
     {
       "id": "who-searo-not-wpro",
@@ -110,16 +232,34 @@
       "evidence": "Verified three ways in the 2026-08-24 research (WHO country page, SEARO member list, CCS 2026-2030 publisher)",
       "verifiedOn": "2026-08-24",
       "require": [
-        { "pattern": "\\bSouth-East Asia Region\\b|\\bSEARO\\b" }
+        {
+          "pattern": "\\bSouth-East Asia Region\\b|\\bSEARO\\b"
+        }
       ],
       "forbid": [
-        { "pattern": "\\b(?:WPRO|Western Pacific(?: Region)?)\\b",
-          "unless": ["\\bnot\\b", "\\bSEARO\\b", "\\bSouth-East Asia\\b"] },
-        { "pattern": "\\bnot (?:in )?(?:the )?(?:WHO )?(?:SEARO|South-East Asia Region)\\b", "flags": "i" }
+        {
+          "pattern": "\\b(?:WPRO|Western Pacific(?: Region)?)\\b",
+          "$comment": "A bare \"not\" anywhere in the sentence no longer excuses it - the negation must govern WPRO itself.",
+          "unless": [
+            "\\bnot (?:in )?(?:the )?(?:WHO )?(?:WPRO|Western Pacific)\\b",
+            "\\bsearching WPRO\\b[^.]{0,80}\\breturns nothing\\b",
+            "\\bWestern Pacific Region \\| It is in the South-East Asia Region\\b"
+          ]
+        },
+        {
+          "pattern": "\\bnot (?:in )?(?:the )?(?:WHO )?(?:SEARO|South-East Asia Region)\\b",
+          "flags": "i"
+        }
       ],
       "mutant": [
-        { "find": "South-East Asia Region", "replace": "Western Pacific Region" },
-        { "find": "SEARO", "replace": "WPRO" }
+        {
+          "find": "South-East Asia Region",
+          "replace": "Western Pacific Region"
+        },
+        {
+          "find": "SEARO",
+          "replace": "WPRO"
+        }
       ]
     },
     {
@@ -128,13 +268,36 @@
       "evidence": "HAMNASA and HAI statements on the October 2021 transfer of Timor-Leste programmes",
       "verifiedOn": "2026-08-24",
       "require": [
-        { "pattern": "\\bHAMNASA\\b" },
-        { "pattern": "\\bHAMNASA\\b[^.]{0,30}\\b(?:October )?2021\\b|\\b2021\\b[^.]{0,30}\\bHAMNASA\\b" }
+        {
+          "pattern": "\\bHAMNASA\\b"
+        },
+        {
+          "pattern": "\\bHAMNASA\\b[^.]{0,30}\\b(?:October )?2021\\b|\\b2021\\b[^.]{0,30}\\bHAMNASA\\b"
+        }
       ],
       "forbid": [
-        { "pattern": "\\bHealth Alliance International\\b", "unlessFlags": "", "unless": ["\\bHAMNASA\\b"] }
+        {
+          "pattern": "\\bHealth Alliance International\\b",
+          "unlessFlags": "",
+          "unless": [
+            "\\bHAMNASA\\b"
+          ]
+        },
+        {
+          "pattern": "\\bHAI\\b",
+          "unlessFlags": "",
+          "$comment": "The acronym, case-sensitive.",
+          "unless": [
+            "\\bHAMNASA\\b",
+            "\\bHAI did not close\\b",
+            "\\bdescribing HAI as defunct are wrong\\b"
+          ]
+        }
       ],
-      "mutant": { "find": "HAMNASA", "replace": "Health Alliance International" }
+      "mutant": {
+        "find": "HAMNASA",
+        "replace": "Health Alliance International"
+      }
     },
     {
       "id": "baucau-regional",
@@ -142,17 +305,46 @@
       "evidence": "MoH hospital tiering (NHSSP II; Eduardo Ximenes Regional Hospital)",
       "verifiedOn": "2026-08-24",
       "require": [
-        { "pattern": "\\bBaucau\\b[^.|]{0,60}\\bregional\\b|\\bregional\\b[^.|]{0,60}\\bBaucau\\b", "flags": "i" }
+        {
+          "pattern": "\\bBaucau\\b[^.|]{0,60}\\bregional\\b|\\bregional\\b[^.|]{0,60}\\bBaucau\\b",
+          "flags": "i"
+        }
       ],
       "forbid": [
-        { "pattern": "\\bBaucau \\| Referral\\b", "flags": "i" },
-        { "pattern": "\\b(?:five|5) referral hospitals\\b", "flags": "i",
-          "$comment": "The last unless excuses a row of a count-by-source table ('... | <source> | <year>'): §7 reports that the 2023 medRxiv supplement counts 5 referral hospitals, which is what that source says, not what this page asserts.",
-          "unless": ["\\bwrong tiering\\b", "\\bregional hospital\\b", "\\|[^|]+\\|\\s*~?\\d{4}$"] },
-        { "pattern": "\\bBaucau\\b[^.|]{0,40}\\breferral hospital", "flags": "i",
-          "unless": ["\\bnot a referral\\b", "\\bregional hospital\\b"] }
+        {
+          "pattern": "\\bBaucau \\| Referral\\b",
+          "flags": "i"
+        },
+        {
+          "pattern": "\\b(?:five|5) referral hospitals\\b",
+          "flags": "i",
+          "$comment": "The last unless excuses a row of a count-by-source table (... | <source> | <year>): section 07 reports that the 2023 medRxiv supplement counts 5 referral hospitals, which is what that source says, not what this page asserts.",
+          "unless": [
+            "\\bwrong tiering\\b",
+            "\\|[^|]+\\|\\s*~?\\d{4}$"
+          ]
+        },
+        {
+          "pattern": "\\bBaucau\\b[^.|]{0,40}\\breferral hospital",
+          "flags": "i",
+          "unless": [
+            "\\bBaucau is a \\W*regional hospital, not a referral\\b",
+            "\\bregional hospital \\(Baucau\\)"
+          ]
+        },
+        {
+          "pattern": "\\breferral hospitals?\\b[^.|]{0,40}\\bBaucau\\b",
+          "flags": "i",
+          "$comment": "The flat five-item list the page itself corrects (\"Referral hospitals: Baucau, Maliana, ...\"). Excused only in the corrections row.",
+          "unless": [
+            "\\bwrong tiering\\b"
+          ]
+        }
       ],
-      "mutant": { "find": "Baucau | Regional", "replace": "Baucau | Referral" }
+      "mutant": {
+        "find": "Baucau | Regional",
+        "replace": "Baucau | Referral"
+      }
     }
   ]
 }

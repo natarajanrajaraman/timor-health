@@ -141,6 +141,9 @@ function extractUnits(html) {
   if (body) h = body[1];
   h = h.replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<(script|style|noscript|template)\b[\s\S]*?<\/\1\s*>/gi, ' ')
+    // Image alt text and aria-labels are page content too (screen readers read them; the municipalities
+    // map's alt states the count). Lifted out as their own units before the tags are stripped.
+    .replace(/<[a-z][a-z0-9]*\b[^>]*?\b(?:alt|aria-label)="([^"]*)"[^>]*>/gi, (m, a) => SEP + a + SEP + m)
     .replace(/<tr\b[^>]*>/gi, SEP + ROW)
     .replace(/<\/t[dh]\s*>/gi, ' | ')
     .replace(/<\/tr\s*>/gi, SEP)
@@ -353,6 +356,34 @@ function selfTest() {
     const r = fx(html);
     t(`wrong ${id} goes red`, byId(r, id) && byId(r, id).factOk === false, JSON.stringify(byId(r, id) && byId(r, id).failures));
   }
+
+  // Realistic stale sentences an independent review found slipping through the first register
+  // (2026-10-10). Each is appended to the clean fixture and must turn ITS fact red.
+  const STALE = [
+    ['municipalities-14', 'Timor-Leste is divided into 13 municipalities.'],
+    ['municipalities-14', '<img src="m.png" alt="Map of the 13 districts of Timor-Leste">'],
+    ['medicines-agency-infpm', 'SAMES no longer faces chronic stock-outs.'],
+    ['medicines-agency-infpm', 'Medicines are procured by SAMES, which previously relied on donor procurement.'],
+    ['medicines-agency-infpm', 'The Servi&ccedil;o Aut&oacute;nomo de Medicamentos e Equipamentos de Sa&uacute;de procures medicines.'],
+    ['malaria-free-2025', 'Timor-Leste is on track for malaria-free certification.'],
+    ['malaria-free-2025', 'Timor-Leste has applied to WHO for malaria-free certification.'],
+    ['malaria-free-2025', 'Timor-Leste was certified malaria-free on 4 July 2025.'],
+    ['asean-11th-member', 'Timor-Leste holds observer status in ASEAN.'],
+    ['asean-11th-member', 'Timor-Leste is seeking full ASEAN membership.'],
+    ['asean-11th-member', 'It became the eleventh member on 26 October 2024.'],
+    ['nhssp-ii-operative', 'The plan runs 2011 to 2030.'],
+    ['nhssp-ii-operative', 'The NHSSP 2011&ndash;30 guides the sector.'],
+    ['nhssp-ii-operative', 'The NHSSP 2011&ndash;2030 has not been replaced and remains the operative plan.'],
+    ['who-searo-not-wpro', 'Technical support comes from WPRO, not from WHO headquarters.'],
+    ['who-searo-not-wpro', '<svg aria-label="WHO regions: Timor-Leste in the Western Pacific"></svg>'],
+    ['hai-localised-hamnasa', 'HAI supports maternal and newborn care in Ermera.'],
+    ['baucau-regional', 'Referral hospitals: Baucau, Maliana, Maubisse, Suai, Oecusse.'],
+  ];
+  for (const [id, frag] of STALE) {
+    const r = fx(FIX.replace('</body>', (frag.startsWith('<') ? frag : `<p>${frag}</p>`) + '</body>'));
+    t(`stale: "${frag.replace(/<[^>]+>|&\w+;/g, '').slice(0, 60)}" turns ${id} red`, byId(r, id).factOk === false, JSON.stringify(byId(r, id).failures));
+  }
+  t('a correct alt text stays green (fourteen units)', fx(FIX.replace('</body>', '<img src="m.png" alt="Map of the fourteen municipality-level units"></body>')).failed === 0);
 
   // A fact that is simply DROPPED - not contradicted, just no longer said - must go red too. Without
   // require[] a refresh could delete the malaria sentence and every forbid would stay quiet.
