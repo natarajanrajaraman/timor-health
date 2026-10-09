@@ -88,7 +88,11 @@ function isIso(v) {
  */
 let EMPTY_HOOKS = null;
 function git(root, args, opts) {
-  if (!EMPTY_HOOKS) EMPTY_HOOKS = fs.mkdtempSync(path.join(os.tmpdir(), 'tlscan-nohooks-'));
+  if (!EMPTY_HOOKS) {
+    EMPTY_HOOKS = fs.mkdtempSync(path.join(os.tmpdir(), 'tlscan-nohooks-'));
+    const dir = EMPTY_HOOKS;
+    process.on('exit', () => { try { fs.rmSync(dir, { recursive: true, force: true }); } catch (_) { /* best effort */ } });
+  }
   return execFileSync('git', ['-c', `core.hooksPath=${EMPTY_HOOKS}`].concat(args),
     Object.assign({ cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] }, opts || {}));
 }
