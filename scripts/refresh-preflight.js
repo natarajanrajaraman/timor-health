@@ -162,7 +162,7 @@ function buildBrief(meta, verdict, results) {
   L.push('');
   L.push('## To run the refresh');
   L.push('```');
-  L.push('cd C:\\Users\\natar\\.openclaw\\projects\\tl-health-scan');
+  L.push('cd C:\\Users\\natar\\Agents\\projects\\tl-health-scan');
   L.push('node scripts/pull-data.js          # figures (already run for this brief)');
   L.push('node scripts/check-links.js        # citations (already run for this brief)');
   L.push('#   ... edit content/*.md, bump lastUpdatedByAI in content/_meta.json ...');
