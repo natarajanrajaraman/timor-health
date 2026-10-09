@@ -1001,8 +1001,7 @@ function main() {
 
   if (args.includes('--check')) {
     const cur = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : '';
-    const strip = s => s.replace(/built \d{4}-\d{2}-\d{2}/g, 'built DATE').replace(/"builtOn":"[^"]*"/g, '"builtOn":"DATE"');
-    if (strip(cur) !== strip(r.html)) { console.error('docs/index.html is out of date - run: node scripts/build.js'); process.exit(1); }
+    if (!sameBuild(cur, r.html)) { console.error('docs/index.html is out of date - run: node scripts/build.js'); process.exit(1); }
     console.log('build --check: docs/index.html is current');
     return;
   }
@@ -1026,7 +1025,19 @@ function main() {
   if (words < 6000) console.log(`  NOTE: target length is 6,000-12,000 words; currently ~${words}`);
 }
 
-module.exports = { build, buildHtml, loadSections, assertSuppressionHonoured };
+/**
+ * Is the page on disk the page these inputs build? Ignores the build stamp, and LINE ENDINGS: a
+ * Windows checkout with core.autocrlf=true stores docs/index.html with CRLF while this script emits
+ * LF, so a byte compare reported every such checkout as stale (found 2026-10-10 on the desktop: the
+ * only difference was 1,185 line endings). git normalises them on add, so they are not content.
+ */
+function sameBuild(onDisk, built) {
+  const strip = s => String(s).replace(/\r\n/g, '\n')
+    .replace(/built \d{4}-\d{2}-\d{2}/g, 'built DATE').replace(/"builtOn":"[^"]*"/g, '"builtOn":"DATE"');
+  return strip(onDisk) === strip(built);
+}
+
+module.exports = { build, buildHtml, loadSections, assertSuppressionHonoured, sameBuild };
 
 /* ------------------------------------------------------------------ self-test */
 if (require.main === module && process.argv.includes('--self-test')) {
@@ -1341,6 +1352,13 @@ if (require.main === module && process.argv.includes('--self-test')) {
     const h = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
     has(h, 'rel="alternate" type="text/markdown"');
     has(h, 'rel="alternate" type="application/json"');
+  });
+  t('--check: a CRLF checkout of the same build is current (autocrlf=true), and so is a new build stamp', () => {
+    const lf = '<p>a</p>\n<p>built 2026-08-28</p>\n';
+    eq(sameBuild(lf.replace(/\n/g, '\r\n'), lf.replace('2026-08-28', '2026-10-10')), true);
+  });
+  t('--check: a real text difference is still stale, line endings notwithstanding', () => {
+    eq(sameBuild('<p>INFPM</p>\r\n', '<p>SAMES</p>\n'), false);
   });
 
   console.log(`build: ${pass} passed, ${fail} failed`);
