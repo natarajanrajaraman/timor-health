@@ -125,8 +125,8 @@ function main() {
     return;
   }
 
-  // Stage deliberately: content, docs, data, scripts, and the repo files. Never `git add -A`.
-  for (const p of ['content', 'docs', 'data', 'scripts', 'state', 'README.md', '.gitignore']) {
+  // Stage deliberately: content, docs, data, scripts, the refresh workflow + SOP, and the repo files. Never `git add -A`.
+  for (const p of ['content', 'docs', 'data', 'scripts', 'state', 'workflows', 'README.md', 'SOP-quarterly-refresh.md', '.gitignore']) {
     if (fs.existsSync(path.join(ROOT, p))) tryGit(['add', '--', p]);
   }
 

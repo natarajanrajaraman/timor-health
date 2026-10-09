@@ -3,7 +3,8 @@
 Source for a public, quarterly-refreshed orientation document on health and the health system of
 Timor-Leste. Built to a single self-contained HTML page and served from GitHub Pages.
 
-**Status: published and reviewed (2026-08-25). Quarterly refresh trigger live since 2026-09-02.**
+**Status: published and reviewed (2026-08-25). Quarterly refresh trigger live since 2026-09-02; the judgement half
+(an attended Workflow behind a deterministic commit gate) built 2026-10-10 - see `SOP-quarterly-refresh.md`.**
 
 ## Quick start
 
@@ -15,6 +16,8 @@ node scripts/publish.js --apply  # commit and push (the ONLY publisher)
 node scripts/pull-data.js        # re-pull TL indicators; reports drift, edits nothing
 node scripts/check-links.js      # fetch + fingerprint every citation (never a status ping)
 node scripts/archive.js          # snapshot the published edition to the Wayback Machine
+node scripts/check-facts.js      # the facts register against the BUILT page (8 facts, built-in mutant controls)
+node scripts/refresh-change.js   # the refresh commit gate: start | gate | commit | revert | finish
 ```
 
 Run all self-tests — each must print `0 failed`:
@@ -28,6 +31,9 @@ node scripts/check-links.js       --self-test
 node scripts/pull-data.js         --self-test
 node scripts/archive.js           --self-test
 node scripts/refresh-preflight.js --self-test
+node scripts/check-facts.js       --self-test
+node scripts/refresh-change.js    --self-test   # uses a throwaway local clone, ~20 s
+node workflows/dry-apply.js       --self-test
 ```
 
 ⚠️ **Assert the failure count, never the pass count.** Pass counts drift upward as checks are added,
@@ -40,7 +46,11 @@ content/          the document. _meta.json holds the edition metadata and the tw
 docs/             build output. GitHub Pages serves this directory
 scripts/          build, publish, and the two libraries
 scripts/lib/      meta.js (dates, disclosure, validation) and md.js (markdown subset renderer)
-state/            liveness stamp written by publish.js on success only
+workflows/        quarterly-refresh.workflow.js - the attended refresh (researchers, writer, verifier);
+                  dry-apply.js applies the dry-cycle fixtures to a scratch clone (refuses this repo)
+state/            liveness stamp written by publish.js on success only; refresh-<cycle>/ and
+                  refresh-brief-*.md are LOCAL (gitignored): publish.js stages state/ and pushes it
+SOP-quarterly-refresh.md   how a refresh is run, end to end
 ```
 
 ## The two dates — the thing most likely to be broken by a well-meaning edit
@@ -82,11 +92,12 @@ enforced in `meta.js`, not remembered. The paragraph has to be true.
 ## Refresh pipeline
 
 ```
-quarterly trigger (scheduled script, no AI)
-  1. AI agent session  -> updates content/*.md         (judgement)
+quarterly trigger (scheduled script, no AI)  -> brief: drift, citations, new reader submissions
+  1. attended Workflow -> researchers -> ONE writer per finding -> gate + 3 refuters
+                          -> local commit, or stash as REFUSED     (judgement, gated in code)
   2. node build.js     -> docs/index.html              (deterministic)
-  3. node publish.js   -> git commit + push            (sole publisher)
-  4. node archive.js   -> Zenodo version + web archive (not yet written)
+  3. node publish.js   -> git commit + push            (sole publisher - Raj runs it)
+  4. node archive.js   -> web archive (Zenodo DOI deferred - Raj, 2026-10-06)
   5. liveness stamp    -> state/last-publish.json
 ```
 
@@ -135,13 +146,29 @@ node scripts/refresh-preflight.js --status             # the cadence maths
 node scripts/refresh-preflight.js --force --dry-run    # full rehearsal, sends nothing
 ```
 
+## The judgement half (built 2026-10-10)
+
+`workflows/quarterly-refresh.workflow.js` is an attended Workflow Raj launches from the brief. Researchers fan
+out by angle and return findings that each carry a fetched, verbatim quote; one writer applies them strictly one at
+a time; each change must pass `scripts/refresh-change.js gate` and 2 of 3 adversarial refuters, or it is stashed
+with a `REFUSED` subject. **The commit decision is made in code**: `refresh-change.js commit` re-runs the gate
+itself, so no agent's report can get a change committed. The gate enforces Raj's 2026-10-06 rules: the Tetun
+summary (§01b) is never edited, `_meta.json` may change only its date stamps (so no DOI), the changelog records
+every change, the page still passes the facts register, and every new citation is fetched and classified.
+
+`data/facts-register.json` + `scripts/check-facts.js` assert the facts that would date the page (INFPM not SAMES,
+14 municipality-level units, SEARO not WPRO...) against the BUILT page. Each fact carries a mutant that every run
+applies to the live page and requires to go red, so a reworded page cannot leave a guard silently blind.
+
+Nothing in the refresh pushes or publishes. Procedure, guardrails and recovery: `SOP-quarterly-refresh.md`.
+
 ## Not yet done
 
-- The Zenodo **concept DOI**. `archive.js --zenodo` refuses without `ZENODO_TOKEN` rather than
-  reporting a clean archive, and minting the *first* DOI is deliberately attended: it is permanent
-  and it fixes the author list and licence for every later version. Web-archive snapshots work now
+- The Zenodo **concept DOI** - deferred by Raj (2026-10-06) to the edition after the first refresh.
+  `archive.js --zenodo` refuses without `ZENODO_TOKEN` rather than reporting a clean archive, and minting
+  the *first* DOI is deliberately attended: it is permanent and it fixes the author list and licence
+  for every later version. The refresh gate refuses any change to `conceptDoi`. Web-archive snapshots work now
   (first verified capture: 2026-09-02, 264,927 bytes).
-- Confirming permission to link the shared document library
 - A Tetun speaker's check of the machine-translated summary
 
 **Known state of the citations, 2026-09-02** (first ever run of `check-links.js`): 46 ok, 0 dead,

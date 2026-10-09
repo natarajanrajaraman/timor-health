@@ -35,6 +35,7 @@
  *   node scripts/refresh-preflight.js --force      run the groundwork regardless of the date
  *   node scripts/refresh-preflight.js --dry-run    say what it would do; sends nothing, stamps nothing
  *   node scripts/refresh-preflight.js --status     print the cadence maths and exit
+ *   node scripts/refresh-preflight.js --submissions  list the reader submissions awaiting Raj's triage (reads the form)
  *   node scripts/refresh-preflight.js --self-test  offline; asserts the FAILURE count
  */
 
@@ -56,6 +57,162 @@ const LEAD_DAYS = 14;
 
 /** Emails go through the fleet's single choke point, never a raw gog call. */
 const SEND_EMAIL = path.resolve(ROOT, '..', '..', 'workspace', 'scripts', 'email', 'send-email.js');
+
+/** The judgement half: an attended Workflow Raj launches from this brief (decided 2026-10-06). */
+const WORKFLOW = path.join(ROOT, 'workflows', 'quarterly-refresh.workflow.js');
+const SOP = path.join(ROOT, 'SOP-quarterly-refresh.md');
+const SUGGESTIONS = path.join(ROOT, 'data', 'suggestions.json');
+const FORM_ACCOUNT = 'natarajan.rajaraman@gmail.com';
+
+/**
+ * NEW READER SUBMISSIONS, FOR RAJ'S TRIAGE (decided 2026-10-06: he triages first, and the refresh
+ * researchers read only what he accepts). "New" = a form response whose responseId is in neither
+ * data/suggestions.json suggestions[] (accepted) nor declined[]. It stays on the brief until he
+ * decides, so nothing ages off unseen.
+ *
+ * The form's questions are matched by TITLE, not by opaque id; a missing question THROWS (the form
+ * changed). An unrecognised or paginated response envelope THROWS too: "0 new" must mean zero, never
+ * "could not read". The CONTACT EMAIL IS NEVER COPIED - only whether one was given - because this
+ * brief is a file and an email, and the form promises the address is used for follow-up only.
+ */
+const QUESTION_TITLES = {
+  text: /^Your suggestion, correction, or addition/i,
+  section: /^Which part of the document/i,
+  source: /^A source or link/i,
+  ownEntry: /^Is this a request about your own organi[sz]ation/i,
+  name: /^Your name/i,
+  org: /^Organi[sz]ation/i,
+  contact: /^Contact email/i,
+};
+
+function questionMap(formJson) {
+  const f = formJson && (formJson.form || formJson);
+  if (!f || !Array.isArray(f.items)) throw new Error('form JSON has no items[]');
+  const map = {};
+  for (const it of f.items) {
+    const qid = it.questionItem && it.questionItem.question && it.questionItem.question.questionId;
+    if (!qid) continue;
+    for (const [k, re] of Object.entries(QUESTION_TITLES)) if (re.test(it.title || '')) map[k] = qid;
+  }
+  for (const k of Object.keys(QUESTION_TITLES)) {
+    if (!map[k]) throw new Error(`the form has no "${k}" question any more - refusing to read submissions against a changed form`);
+  }
+  return map;
+}
+
+function triagedIds(sug) {
+  const ids = new Set();
+  for (const s of (sug.suggestions || [])) if (s && s.responseId) ids.add(s.responseId);
+  for (const d of (sug.declined || [])) if (d && d.responseId) ids.add(d.responseId);
+  return ids;
+}
+
+/**
+ * Strip email- and phone-shaped text from a stranger-written field. The contact question is never read,
+ * but submitters type addresses into the suggestion, the name and the source too (review, 2026-10-10),
+ * and this brief is a file and an email. Biased to OVER-match: a lost digit run costs nothing here.
+ */
+function redact(s) {
+  return String(s == null ? '' : s)
+    .replace(/(?:mailto:)?[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[email removed]')
+    .replace(/(?<![\w/=.%-])\+?\d[\d\s().-]{6,}\d(?![\w/%])/g, '[phone removed]');
+}
+
+function parseSubmissions(formJson, respJson, triaged) {
+  const qm = questionMap(formJson);
+  const formId = (formJson.form || formJson).formId;
+  // gog serialises an EMPTY list as `"responses": null` (a Go nil slice - observed 2026-10-10). Accept that
+  // as zero only when the key is present AND the envelope names this very form; anything else is a
+  // shape this parser does not know, and "could not read" must never render as "0 new".
+  if (!respJson || !('responses' in respJson)) throw new Error('responses JSON has no responses key');
+  if (!formId || respJson.form_id !== formId) throw new Error(`responses envelope is for form ${JSON.stringify(respJson.form_id)}, not ${JSON.stringify(formId)}`);
+  if (respJson.responses === null) respJson = Object.assign({}, respJson, { responses: [] });
+  if (!Array.isArray(respJson.responses)) throw new Error('responses is neither a list nor null');
+  if (respJson.nextPageToken) throw new Error('responses are paginated - refusing to list one page as the whole');
+  const ans = (r, k) => {
+    const a = r.answers && r.answers[qm[k]];
+    const v = a && a.textAnswers && a.textAnswers.answers;
+    return v && v.length ? v.map((x) => String(x.value)).join('; ').replace(/\s+/g, ' ').trim() : '';
+  };
+  return respJson.responses
+    .filter((r) => !triaged.has(r.responseId))
+    .map((r) => ({
+      responseId: r.responseId,
+      submitted: String(r.lastSubmittedTime || r.createTime || '').slice(0, 10),
+      section: redact(ans(r, 'section')) || null,
+      text: redact(ans(r, 'text')).slice(0, 600),
+      source: redact(ans(r, 'source')) || null,
+      ownEntry: redact(ans(r, 'ownEntry')) || null,
+      name: redact(ans(r, 'name')) || null,
+      org: redact(ans(r, 'org')) || null,
+      contactGiven: ans(r, 'contact') !== '',
+    }))
+    .sort((a, b) => a.submitted.localeCompare(b.submitted));
+}
+
+function readSubmissions(meta) {
+  const formId = meta.corrections && meta.corrections.formId;
+  if (!formId) return { ok: false, error: '_meta.json corrections.formId is missing' };
+  try {
+    const gog = (args) => JSON.parse(execFileSync('gog', args.concat(['-a', FORM_ACCOUNT, '--json', '--no-input']),
+      { encoding: 'utf8', timeout: 60000, stdio: ['ignore', 'pipe', 'pipe'] }));
+    const form = gog(['forms', 'get', formId]);
+    const resp = gog(['forms', 'responses', 'list', formId]);
+    const sug = JSON.parse(fs.readFileSync(SUGGESTIONS, 'utf8'));
+    const list = parseSubmissions(form, resp, triagedIds(sug));
+    return { ok: true, list, total: (resp.responses || []).length, editUrl: form.edit_url || null };
+  } catch (e) {
+    return { ok: false, error: String((e.stderr && String(e.stderr).trim()) || e.message || e).slice(0, 300) };
+  }
+}
+
+function submissionsSection(sub) {
+  const L = ['## New reader submissions - yours to triage before the refresh'];
+  if (!sub || !sub.ok) {
+    L.push(`⚠️ The suggestions form could NOT be read (${sub ? sub.error : 'not run'}). That is not "no submissions" -`);
+    L.push('check the responses by hand in the form before launching the refresh.');
+    return L;
+  }
+  if (!sub.list.length) {
+    L.push(`No new submissions (${sub.total} response(s) in total, all already triaged).`);
+    return L;
+  }
+  L.push(`**${sub.list.length} new** (of ${sub.total} in total). The refresh researchers see ONLY what you accept:`);
+  L.push('- accept: add it to `data/suggestions.json` `suggestions[]` with a status and its `responseId`;');
+  L.push('- decline: add `{ "responseId": "...", "on": "YYYY-MM-DD" }` to `declined[]`.');
+  L.push('The contact field is never read into this brief, and email addresses and phone numbers are removed from every' +
+    ' other field - read them in the form if you need to follow up' + (sub.editUrl ? ` (${sub.editUrl}).` : '.'));
+  sub.list.forEach((s, i) => {
+    L.push('');
+    L.push(`${i + 1}. ${s.submitted} · ${s.section || 'no section given'} · ${s.name || 'anonymous'}${s.org ? ', ' + s.org : ''} · responseId \`${s.responseId}\``);
+    L.push(`   > ${s.text || '(empty)'}`);
+    L.push(`   source: ${s.source || 'none'} · own-entry request: ${s.ownEntry || 'no'} · contact email given: ${s.contactGiven ? 'yes' : 'no'}`);
+  });
+  return L;
+}
+
+function launchSection() {
+  return [
+    '## To run the refresh (attended)',
+    '1. Triage the new submissions above first - the researchers read only what you accept.',
+    '2. In an attended Claude Code session in `C:\\Users\\natar\\Agents\\projects\\tl-health-scan`, paste:',
+    '',
+    `   Run the Workflow at ${WORKFLOW} with args {"cycle": "today"} - follow ${SOP}.`,
+    '',
+    '   Researchers fan out by angle; ONE writer applies each finding; each change must pass the',
+    '   deterministic gate (scripts/refresh-change.js: scope, stamps, build, facts register, new',
+    '   citations) and 2 of 3 refuters, or it is stashed as REFUSED. Verified changes are committed',
+    '   LOCALLY. It never publishes. (A dry cycle on a scratch clone first: see the SOP.)',
+    '3. Review (`git log -p`, `git stash list`), do the attended checks it lists, then publish yourself:',
+    '```',
+    'cd C:\\Users\\natar\\Agents\\projects\\tl-health-scan',
+    'node scripts/build.js              # content -> docs/index.html',
+    'node scripts/publish.js            # dry run',
+    'node scripts/publish.js --apply    # the ONLY publisher',
+    'node scripts/archive.js            # snapshot the edition you just shipped',
+    '```',
+  ];
+}
 
 function today() { return new Date(); }
 function ymd(d) { return d.toISOString().slice(0, 10); }
@@ -160,16 +317,9 @@ function buildBrief(meta, verdict, results) {
   L.push('Timor-Leste and is unreachable to an unattended agent (login wall, virtualised feed,');
   L.push('decoy characters in post text). It has to be read by hand in this refresh.');
   L.push('');
-  L.push('## To run the refresh');
-  L.push('```');
-  L.push('cd C:\\Users\\natar\\Agents\\projects\\tl-health-scan');
-  L.push('node scripts/pull-data.js          # figures (already run for this brief)');
-  L.push('node scripts/check-links.js        # citations (already run for this brief)');
-  L.push('#   ... edit content/*.md, bump lastUpdatedByAI in content/_meta.json ...');
-  L.push('node scripts/build.js              # content -> docs/index.html');
-  L.push('node scripts/publish.js --apply    # the ONLY publisher');
-  L.push('node scripts/archive.js            # snapshot the edition you just shipped');
-  L.push('```');
+  for (const l of submissionsSection(results.submissions)) L.push(l);
+  L.push('');
+  for (const l of launchSection()) L.push(l);
   return L.join('\n');
 }
 
@@ -206,6 +356,12 @@ function main(argv) {
     return 0;
   }
 
+  if (argv.includes('--submissions')) {
+    const sub = readSubmissions(meta);
+    console.log(submissionsSection(sub).join('\n'));
+    return sub.ok ? 0 : 1;
+  }
+
   if (!verdict.due && !force) {
     console.log(`refresh-preflight: not due - ${verdict.reason} (due ${verdict.dueOn})`);
     return 0;   // the cheap path: one JSON read, no network, no model, no mail
@@ -225,6 +381,8 @@ function main(argv) {
   } catch (_) { results.links.report = null; }
   results.archive = runCollector('archive.js', ['--check']);
   console.log(`  archive --check:  ${results.archive.ok ? 'ok' : 'reported a gap'}`);
+  results.submissions = readSubmissions(meta);
+  console.log(`  form submissions: ${results.submissions.ok ? results.submissions.list.length + ' new for triage' : 'COULD NOT READ - ' + results.submissions.error}`);
 
   const body = buildBrief(meta, verdict, results);
   const subject = verdict.daysUntilDue >= 0
@@ -318,6 +476,65 @@ function selfTest() {
 
   t('LEAD_DAYS gives an attended session real notice', LEAD_DAYS >= 7);
 
+  // -- new reader submissions (the form) ------------------------------------
+  const FORM = { form: { formId: 'f', items: [
+    ['Your suggestion, correction, or addition', 'q1'], ['Which part of the document does it concern?', 'q2'],
+    ['A source or link that supports it (if any)', 'q3'], ['Is this a request about your own organisation’s directory entry?', 'q4'],
+    ['Your name, as you would like it shown if published (leave blank to stay anonymous)', 'q5'],
+    ['Organisation (optional - shown if given)', 'q6'], ['Contact email - NEVER published; only used if we need to follow up', 'q7'],
+  ].map(([title, questionId]) => ({ title, questionItem: { question: { questionId } } })) } };
+  const A = (v) => ({ textAnswers: { answers: [{ value: v }] } });
+  const RESP = (rs) => ({ form_id: 'f', responses: rs });
+  const r1 = { responseId: 'R1', lastSubmittedTime: '2026-10-01T03:00:00Z',
+    answers: { q1: A('SAMES is now\nINFPM'), q2: A('§4 Governance'), q3: A('https://x.test/a'), q5: A('Ana'), q6: A('An NGO'), q7: A('ana@example.org') } };
+  const r2 = { responseId: 'R2', lastSubmittedTime: '2026-09-20T03:00:00Z', answers: { q1: A('Add HAMNASA TB work') } };
+
+  t('submissions: an empty response list is 0 new, not an error',
+    parseSubmissions(FORM, RESP([]), new Set()).length === 0);
+  t('submissions: a missing responses key THROWS (could-not-read is not zero)', (() => {
+    try { parseSubmissions(FORM, { form_id: 'f' }, new Set()); return false; } catch (_) { return true; }
+  })());
+  t('submissions: gog\'s empty shape ("responses": null, nextPageToken "") for THIS form is 0 new',
+    parseSubmissions(FORM, { form_id: 'f', nextPageToken: '', responses: null }, new Set()).length === 0);
+  t('submissions: an envelope for a DIFFERENT form THROWS', (() => {
+    try { parseSubmissions(FORM, { form_id: 'other', responses: null }, new Set()); return false; } catch (e) { return /not "f"/.test(e.message); }
+  })());
+  t('submissions: a paginated envelope THROWS rather than listing one page as the whole', (() => {
+    try { parseSubmissions(FORM, Object.assign(RESP([r1]), { nextPageToken: 'x' }), new Set()); return false; } catch (_) { return true; }
+  })());
+  t('submissions: a form that lost a question THROWS', (() => {
+    const f = JSON.parse(JSON.stringify(FORM)); f.form.items.pop();
+    try { parseSubmissions(f, RESP([r1]), new Set()); return false; } catch (e) { return /contact/.test(e.message); }
+  })());
+  const subs = parseSubmissions(FORM, RESP([r1, r2]), new Set());
+  t('submissions: both listed, oldest first, text collapsed to one line',
+    subs.length === 2 && subs[0].responseId === 'R2' && subs[1].text === 'SAMES is now INFPM');
+  t('submissions: the CONTACT EMAIL is never carried - only whether one was given',
+    !JSON.stringify(subs).includes('ana@example.org') && subs[1].contactGiven === true && subs[0].contactGiven === false);
+  const leaky = { responseId: 'R9', lastSubmittedTime: '2026-10-02T03:00:00Z', answers: {
+    q1: A('Please call me on +670 332 2608 or write to ana@example.org about §8'), q3: A('mailto:ana@example.org'),
+    q5: A('Ana (ana@example.org)'), q6: A('NGO, tel 7723 4567'), q7: A('ana@example.org') } };
+  const lk = JSON.stringify(parseSubmissions(FORM, RESP([leaky]), new Set()));
+  t('submissions: an email or phone typed into ANY field is removed, not only the contact field',
+    !/ana@example\.org|332 2608|7723 4567/.test(lk) && /\[email removed\]/.test(lk) && /\[phone removed\]/.test(lk), lk);
+  t('submissions: redaction keeps URLs, years and section numbers intact',
+    redact('https://iris.who.int/handle/10665/385106 (2025-26), 92% in 2020, §08b') === 'https://iris.who.int/handle/10665/385106 (2025-26), 92% in 2020, §08b');
+  t('submissions: anything accepted (suggestions[].responseId) or declined[] is no longer new',
+    parseSubmissions(FORM, RESP([r1, r2]), triagedIds({ suggestions: [{ responseId: 'R1' }], declined: [{ responseId: 'R2' }] })).length === 0);
+  const sec = submissionsSection({ ok: true, list: subs, total: 2, editUrl: 'https://docs.google.com/forms/d/x/edit' }).join('\n');
+  t('brief: lists each new submission with its responseId, and never the contact email',
+    /2 new/.test(sec) && /`R1`/.test(sec) && /contact email given: yes/.test(sec) && !sec.includes('ana@example.org'));
+  const failSec = submissionsSection({ ok: false, error: 'gog: token expired' }).join('\n');
+  t('brief: a form that could not be read says so - it never renders as "no submissions"',
+    /could NOT be read/.test(failSec) && !/No new submissions/.test(failSec));
+  t('brief: an empty triage queue says "No new submissions"',
+    /No new submissions/.test(submissionsSection({ ok: true, list: [], total: 3 }).join('\n')));
+  const brief = buildBrief(meta('2026-08-25'), assess(meta('2026-08-25'), {}, at('2026-11-12')), { submissions: { ok: true, list: [], total: 0 } });
+  t('brief: carries the paste-ready Workflow launch line', brief.includes(`Run the Workflow at ${WORKFLOW}`) && brief.includes('"cycle": "today"'));
+  t('brief: carries the new-submissions section', /## New reader submissions/.test(brief));
+  t('brief: no stale .openclaw path survives', !/\.openclaw/.test(brief));
+  t('the Workflow and SOP the brief points at exist', fs.existsSync(WORKFLOW) && fs.existsSync(SOP));
+
   console.log(`\nrefresh-preflight: ${passed} passed, ${failed} failed`);
   process.exit(failed === 0 ? 0 : 1);
 }
@@ -330,4 +547,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { assess, LEAD_DAYS, readMeta, readState };
+module.exports = { assess, LEAD_DAYS, readMeta, readState, parseSubmissions, triagedIds, submissionsSection, buildBrief };

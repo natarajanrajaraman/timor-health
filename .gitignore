@@ -11,3 +11,8 @@ Thumbs.db
 *.env
 credentials/
 secrets/
+
+# Quarterly-refresh working files. LOCAL ONLY: publish.js stages state/ and pushes to a public repo,
+# and these hold refusal records, refused diffs and (in the brief) reader submissions for triage.
+state/refresh-*/
+state/refresh-brief-*.md

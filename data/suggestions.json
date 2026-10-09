@@ -15,6 +15,13 @@
     "  text       the suggestion, as submitted. Lightly edited for length only, never for meaning.",
     "  status     'new' | 'verified' | 'incorporated' | 'disputed'",
     "  response   the editor's note back, or null. Shown beneath the suggestion.",
+    "  responseId the form response it came from (the brief prints it). Optional, never shown on the page;",
+    "             it is how the refresh brief knows the submission has been triaged.",
+    "",
+    "TRIAGE (Raj, 2026-10-06: he triages first; the quarterly-refresh researchers read ONLY entries here",
+    "with status new or verified). A submission declined is recorded in `declined` as",
+    "{ \"responseId\": \"...\", \"on\": \"YYYY-MM-DD\" } - id and date only, no text, since this file is public.",
+    "scripts/refresh-preflight.js --submissions lists every response in neither list.",
     "",
     "STATUS MEANINGS, and they are shown to the reader:",
     "  new          published as received; NOT checked by the editor",
@@ -25,5 +32,6 @@
     "NEVER publish a submitter's contact details here, even if they put them in the message body.",
     "Strip them. The form collects contact separately and it does not belong on a public page."
   ],
-  "suggestions": []
+  "suggestions": [],
+  "declined": []
 }

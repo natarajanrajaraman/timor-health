@@ -531,5 +531,5 @@ if (require.main === module) {
 
 module.exports = {
   extractLinks, trimUrl, fingerprint, looksSuspect, looksChallenge, looksUnreachable,
-  classify, parseBaseline, SUSPECT_PATTERNS, CHALLENGE_PATTERNS, BLOCKED_STATUSES,
+  classify, parseBaseline, loadBaseline, fetchOne, SUSPECT_PATTERNS, CHALLENGE_PATTERNS, BLOCKED_STATUSES,
 };
