@@ -1,0 +1,158 @@
+{
+  "$comment": [
+    "THE FACTS THAT WOULD DATE THIS DOCUMENT IMMEDIATELY IF GOT WRONG. Checked against the BUILT page by",
+    "scripts/check-facts.js, which the quarterly-refresh verifier runs before any change is committed.",
+    "Source of the list: the project brain's 'Facts that would date the document immediately if got wrong'",
+    "(workspace/brain/01-active/tl-health-landscape-scan/README.md), each verified in the 2026-08-24 research.",
+    "",
+    "HOW AN ENTRY IS CHECKED (full semantics in the header of scripts/check-facts.js)",
+    "  require  every pattern must match >= min times across the page: the fact is STATED.",
+    "  forbid   every match must sit in a sentence (or table row) that also matches one of `unless`:",
+    "           the stale form may appear only where the page is correcting it. Empty unless = never.",
+    "  mutant   find/replace that makes the fact WRONG. Every run applies it to the live page and the",
+    "           fact must go RED. If its `find` text is no longer on the page, the run FAILS - so a",
+    "           rewrite that orphans a guard is caught the day it happens, not never.",
+    "  Patterns are JavaScript regular expressions (escape backslashes for JSON). `unless` is",
+    "  case-insensitive unless `unlessFlags` says otherwise; `flags` applies to the pattern itself.",
+    "",
+    "CHANGING A FACT IS A HUMAN DECISION. If the world changes (a new municipality, a new national plan),",
+    "update the entry, its evidence and verifiedOn together, in its own commit. The refresh writer must",
+    "never edit this file to make a failing change pass - scripts/refresh-change.js refuses any change",
+    "that touches it."
+  ],
+  "controls": {
+    "$comment": "Extraction floor. The live page extracts to ~140,000 chars in ~1,250 units (2026-10-10); a parse failure or an empty page lands far below this and exits 2 instead of reporting no facts wrong.",
+    "minChars": 60000,
+    "minUnits": 600,
+    "anchors": ["Start Here", "Timor-Leste"]
+  },
+  "facts": [
+    {
+      "id": "municipalities-14",
+      "claim": "14 municipality-level units (13 ordinary municipalities + RAEOA); Atauro separated from Dili on 1 January 2022",
+      "evidence": "WHO Country Cooperation Strategy 2026-2030 ('14 municipalities' throughout); Atauro municipality law effective 1 Jan 2022",
+      "verifiedOn": "2026-08-24",
+      "require": [
+        { "pattern": "\\b14 municipality-level units\\b" },
+        { "pattern": "\\bAtauro\\b[^.]{0,90}\\b1 January 2022\\b" }
+      ],
+      "forbid": [
+        { "pattern": "\\b(?:1[0-35-9]|eleven|twelve|thirteen|fifteen|sixteen) municipality-level units\\b", "flags": "i" },
+        { "pattern": "\\b(?:12|twelve) municipalities\\b", "flags": "i",
+          "unless": ["\\bbefore 2022\\b", "\\bpredates 2022\\b", "\\b14 municipality-level units\\b"] },
+        { "pattern": "\\b(?:13|thirteen) districts\\b", "flags": "i",
+          "unless": ["\\bbefore 2022\\b", "\\bpredates 2022\\b", "\\b14 municipality-level units\\b"] }
+      ],
+      "mutant": { "find": "14 municipality-level units", "replace": "13 municipality-level units" }
+    },
+    {
+      "id": "medicines-agency-infpm",
+      "claim": "The medicines agency is INFPM (Instituto Nacional de Farmacia e Produtos Medicos); SAMES no longer exists under that name",
+      "evidence": "2026 State Budget; WHO CCS 2026-2030; Tatoli reporting 'formerly known as SAMES'",
+      "verifiedOn": "2026-08-24",
+      "require": [
+        { "pattern": "\\bINFPM\\b" }
+      ],
+      "forbid": [
+        { "pattern": "\\bSAMES\\b",
+          "unless": ["\\bno longer\\b", "\\bformerly\\b", "\\bout of date\\b", "\\brenamed\\b", "\\bpreviously\\b", "\\bnow\\W+INFPM\\b"] }
+      ],
+      "mutant": { "find": "INFPM", "replace": "SAMES" }
+    },
+    {
+      "id": "malaria-free-2025",
+      "claim": "WHO certified Timor-Leste malaria-free on 24 July 2025 (certificate received at WHA79, 19 May 2026)",
+      "evidence": "WHO news release 24 Jul 2025; WHA79 certificate ceremony 19 May 2026",
+      "verifiedOn": "2026-08-24",
+      "require": [
+        { "pattern": "\\bmalaria-free\\b[^.]{0,40}\\b24 July 2025\\b", "flags": "i" }
+      ],
+      "forbid": [
+        { "pattern": "\\bmalaria-free\\b[^.]{0,40}?\\b(?:(?:January|February|March|April|May|June|August|September|October|November|December) 2025|20(?:1\\d|2[0-46-9]))\\b", "flags": "i" },
+        { "pattern": "\\b(?:not yet|working towards?|aims? to be(?:come)?|on track to be(?:come)?|seeking)\\b[^.]{0,25}\\bmalaria-free\\b", "flags": "i" }
+      ],
+      "mutant": { "find": "24 July 2025", "replace": "24 July 2024" }
+    },
+    {
+      "id": "asean-11th-member",
+      "claim": "Timor-Leste became ASEAN's eleventh member on 26 October 2025",
+      "evidence": "ASEAN Summit, Kuala Lumpur, 26 Oct 2025",
+      "verifiedOn": "2026-08-24",
+      "require": [
+        { "pattern": "\\b(?:eleventh|11th) member\\b", "flags": "i" },
+        { "pattern": "\\b26 October 2025\\b" }
+      ],
+      "forbid": [
+        { "pattern": "\\b(?:tenth|10th|twelfth|12th) member\\b", "flags": "i" },
+        { "pattern": "\\bASEAN\\b[^.]{0,30}\\b(?:observer|applicant|candidate|aspirant|aspiring)\\b", "flags": "i",
+          "unless": ["\\bbecame\\b", "\\beleventh\\b", "\\b11th\\b", "\\buntil\\b", "\\bformer(?:ly)?\\b", "\\bpreviously\\b", "\\bwas an?\\b"] }
+      ],
+      "mutant": { "find": "eleventh member", "replace": "twelfth member" }
+    },
+    {
+      "id": "nhssp-ii-operative",
+      "claim": "The operative national plan is NHSSP II 2020-2030; the 2011-2030 plan is superseded",
+      "evidence": "NHSSP II full text in the MoH document directory (apps.ms.gov.tl); WHO's planning-cycle database still lists the superseded plan",
+      "verifiedOn": "2026-08-24",
+      "require": [
+        { "pattern": "\\bNHSSP II\\b" },
+        { "pattern": "\\bNHSSP II\\b[^.]{0,80}\\b2020\\s*[\\u2013\\u2014-]\\s*2030\\b" }
+      ],
+      "forbid": [
+        { "pattern": "\\b2011\\s*[\\u2013\\u2014-]\\s*2030\\b",
+          "unless": ["\\bsuperseded\\b", "\\bout of date\\b", "\\bstale\\b", "\\bstill (?:lists|cites|carries|refers)\\b", "\\bno longer\\b", "\\breplaced\\b"] }
+      ],
+      "mutant": { "find": "2020–2030", "replace": "2011–2030" }
+    },
+    {
+      "id": "who-searo-not-wpro",
+      "claim": "Timor-Leste is in the WHO South-East Asia Region (SEARO), not the Western Pacific Region",
+      "evidence": "Verified three ways in the 2026-08-24 research (WHO country page, SEARO member list, CCS 2026-2030 publisher)",
+      "verifiedOn": "2026-08-24",
+      "require": [
+        { "pattern": "\\bSouth-East Asia Region\\b|\\bSEARO\\b" }
+      ],
+      "forbid": [
+        { "pattern": "\\b(?:WPRO|Western Pacific(?: Region)?)\\b",
+          "unless": ["\\bnot\\b", "\\bSEARO\\b", "\\bSouth-East Asia\\b"] },
+        { "pattern": "\\bnot (?:in )?(?:the )?(?:WHO )?(?:SEARO|South-East Asia Region)\\b", "flags": "i" }
+      ],
+      "mutant": [
+        { "find": "South-East Asia Region", "replace": "Western Pacific Region" },
+        { "find": "SEARO", "replace": "WPRO" }
+      ]
+    },
+    {
+      "id": "hai-localised-hamnasa",
+      "claim": "Health Alliance International localised into HAMNASA in October 2021; it did not close",
+      "evidence": "HAMNASA and HAI statements on the October 2021 transfer of Timor-Leste programmes",
+      "verifiedOn": "2026-08-24",
+      "require": [
+        { "pattern": "\\bHAMNASA\\b" },
+        { "pattern": "\\bHAMNASA\\b[^.]{0,30}\\b(?:October )?2021\\b|\\b2021\\b[^.]{0,30}\\bHAMNASA\\b" }
+      ],
+      "forbid": [
+        { "pattern": "\\bHealth Alliance International\\b", "unlessFlags": "", "unless": ["\\bHAMNASA\\b"] }
+      ],
+      "mutant": { "find": "HAMNASA", "replace": "Health Alliance International" }
+    },
+    {
+      "id": "baucau-regional",
+      "claim": "Baucau is a REGIONAL hospital; Maliana, Maubisse, Suai and Oecusse are referral hospitals",
+      "evidence": "MoH hospital tiering (NHSSP II; Eduardo Ximenes Regional Hospital)",
+      "verifiedOn": "2026-08-24",
+      "require": [
+        { "pattern": "\\bBaucau\\b[^.|]{0,60}\\bregional\\b|\\bregional\\b[^.|]{0,60}\\bBaucau\\b", "flags": "i" }
+      ],
+      "forbid": [
+        { "pattern": "\\bBaucau \\| Referral\\b", "flags": "i" },
+        { "pattern": "\\b(?:five|5) referral hospitals\\b", "flags": "i",
+          "$comment": "The last unless excuses a row of a count-by-source table ('... | <source> | <year>'): §7 reports that the 2023 medRxiv supplement counts 5 referral hospitals, which is what that source says, not what this page asserts.",
+          "unless": ["\\bwrong tiering\\b", "\\bregional hospital\\b", "\\|[^|]+\\|\\s*~?\\d{4}$"] },
+        { "pattern": "\\bBaucau\\b[^.|]{0,40}\\breferral hospital", "flags": "i",
+          "unless": ["\\bnot a referral\\b", "\\bregional hospital\\b"] }
+      ],
+      "mutant": { "find": "Baucau | Regional", "replace": "Baucau | Referral" }
+    }
+  ]
+}
