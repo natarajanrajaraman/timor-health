@@ -92,8 +92,10 @@ recent achievement. The current Global Fund malaria grant is titled *"Prevention
 of Malaria in Timor-Leste"* — the programme focus has shifted from elimination to preventing return.
 
 **HIV** is addressed through a combined Global Fund grant covering HIV/AIDS and TB, with the Ministry
-of Health as Principal Recipient. Both current Global Fund grants run to **31 December 2026** — a date
-worth noting if you are planning anything that assumes their continuation.
+of Health as Principal Recipient. The 2024–2026 grant periods end on **31 December 2026**. A
+**2027–2029 HIV/TB grant** is recorded in the
+[Global Fund's data](https://data-service.theglobalfund.org/iati/activities-xml/TLS-C-MOH); no
+successor malaria grant appeared there as of 28 December 2026.
 
 # Immunisation
 

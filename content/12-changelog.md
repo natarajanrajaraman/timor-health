@@ -18,6 +18,9 @@ live on those dates.
 - **§3 Health status** — the national TB prevalence survey results are now recorded as not yet final,
   and the country's TB incidence estimates as provisional until they are (previously "unverified
   whether published"), per [WHO Global Tuberculosis Report 2026](https://iris.who.int/server/api/core/bitstreams/726b4727-ac22-432d-96e7-563210b8fb32/content) (2026).
+- **§3 Health status** — a 2027–2029 Global Fund HIV/TB grant is now recorded, following the grant
+  periods that end on 31 December 2026; no successor malaria grant appeared as of 28 December 2026,
+  per [Global Fund data](https://data-service.theglobalfund.org/iati/activities-xml/TLS-C-MOH) (2026).
 
 ## Updated 2026-08-28
 
