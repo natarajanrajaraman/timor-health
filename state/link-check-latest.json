@@ -1,14 +1,14 @@
 {
-  "checkedOn": "2026-09-02",
+  "checkedOn": "2026-12-28",
   "total": 61,
   "counts": {
-    "ok": 46,
-    "changed": 0,
+    "ok": 29,
+    "changed": 17,
     "dead": 0,
-    "blocked": 13,
-    "unreachable": 2,
+    "blocked": 11,
+    "unreachable": 0,
     "suspect": 0,
-    "new": 0
+    "new": 4
   },
   "results": [
     {
@@ -278,11 +278,12 @@
     {
       "url": "https://budgettransparency.gov.tl",
       "status": 200,
-      "finalUrl": "https://budgettransparency.gov.tl/public/index;jsessionid=61A2B082A057732FA943C942E410BBA3",
-      "fingerprint": "2d08e75e96e141e7055729e891ec5b75",
-      "textLength": 901,
-      "state": "ok",
-      "detail": "unchanged since 2026-09-02",
+      "finalUrl": "https://budgettransparency.gov.tl/public/index;jsessionid=97FB40B4FED18CE05DF7943105858907",
+      "fingerprint": "3a16bd6e4a97af6d2d59d2033ccad407",
+      "textLength": 289,
+      "state": "changed",
+      "detail": "content changed since 2026-09-02 (text 901 -> 289, -612)",
+      "sample": "unauthorized request blocked unauthorized activity has been detected you are seeing this page because we have detected unauthorized activity. if you believe that there has been some mistake, please email our website security team with the following case number as the subject: case number:",
       "citedIn": [
         "05-financing.md"
       ]
@@ -291,10 +292,11 @@
       "url": "https://casavidatimorleste.org/",
       "status": 200,
       "finalUrl": "https://casavidatimorleste.org/",
-      "fingerprint": "81a418890ad00d5e8bb50b18953362d7",
-      "textLength": 5195,
-      "state": "ok",
-      "detail": "unchanged since 2026-09-02",
+      "fingerprint": "6d94ad60e94805f2ca8d46dcf9ac0c63",
+      "textLength": 4797,
+      "state": "changed",
+      "detail": "content changed since 2026-09-02 (text 5195 -> 4797, -398)",
+      "sample": "casa vida timor-leste | safe shelter gbv support in dili casa vida timor-leste about us ▼ about casa vida founded in 2008, casa vida has spent 18 years in timor-leste protecting women and children. we provide holistic, trauma-informed shelter and family-based care, creating paths toward dignity, fam",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -303,10 +305,11 @@
       "url": "https://catalpa.io",
       "status": 200,
       "finalUrl": "https://catalpa.io/",
-      "fingerprint": "cb67a4c643a4f9fa09d71ddb90f432c4",
+      "fingerprint": "93ffaf72d7a8346fc6c73a6c8985edbd",
       "textLength": 4880,
-      "state": "ok",
-      "detail": "unchanged since 2026-09-02",
+      "state": "changed",
+      "detail": "content changed since 2026-09-02 (text 4880 -> 4880, +0)",
+      "sample": "doing good, better. | catalpa international menu close what we do about process services our work projects products workplace people careers content publications blog contact doing good, better. we strengthen the systems behind public services so they work better for people. discover more working to",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -363,10 +366,11 @@
       "url": "https://data.who.int/countries/626",
       "status": 200,
       "finalUrl": "https://data.who.int/countries/626",
-      "fingerprint": "216e63e66b337d80c0ebd481d32c6b56",
-      "textLength": 11222,
-      "state": "ok",
-      "detail": "unchanged since 2026-09-02",
+      "fingerprint": "1e312468433dc26c83d9a3e6cd85eae5",
+      "textLength": 11224,
+      "state": "changed",
+      "detail": "content changed since 2026-09-02 (text 11222 -> 11224, +2)",
+      "sample": "timor-leste skip to content world health organization who data more from who who global settings language language english indicators countries dashboards about close menu all countries timor-leste health data overview for the democratic republic of timor-leste population 1 384 286 (2023) current he",
       "citedIn": [
         "05-financing.md"
       ]
@@ -375,19 +379,23 @@
       "url": "https://dhis2.org/timor-leste-immunization/",
       "status": 200,
       "finalUrl": "https://dhis2.org/timor-leste-immunization/",
-      "fingerprint": "d109b36e829bf6a7ce69f19cc9d1c161",
-      "textLength": 38906,
-      "state": "ok",
-      "detail": "unchanged since 2026-09-02",
+      "fingerprint": "4d1036f559cf3d26f48e6f68cd72673f",
+      "textLength": 40146,
+      "state": "changed",
+      "detail": "content changed since 2026-09-02 (text 38906 -> 40146, +1240)",
+      "sample": "sustaining high vaccination coverage against priority diseases by leveraging dhis2 data in timor-leste - dhis2 go to the main page demo documentation community developers features &#038; technology software features software features explore the key features of the dhis2 software platform feature ov",
       "citedIn": [
         "07-service-delivery.md"
       ]
     },
     {
       "url": "https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft",
-      "state": "blocked",
       "status": 200,
-      "detail": "2xx but only 918 characters of readable text (408835 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
+      "finalUrl": "https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft",
+      "fingerprint": "83b245192346181f2c80632372ce6dd0",
+      "textLength": 1141,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
         "08b-guidelines.md",
         "12-changelog.md"
@@ -397,10 +405,11 @@
       "url": "https://fongtil.org.tl/",
       "status": 200,
       "finalUrl": "https://fongtil.org.tl/",
-      "fingerprint": "9b87c111e1d43e749626ef7f490804e9",
-      "textLength": 10732,
-      "state": "ok",
-      "detail": "unchanged since 2026-09-02",
+      "fingerprint": "12c6f14b0fb656e10bc79fd4dc1cfcdf",
+      "textLength": 10375,
+      "state": "changed",
+      "detail": "content changed since 2026-09-02 (text 10732 -> 10375, -357)",
+      "sample": "fongtil &#8211; forum ong timor &#8211; leste &#8211; just another wordpress site skip to content fongtil &#8211; forum ong timor &#8211; leste just another wordpress site baranda nutisias ami ne’e se? mandatu membro ong ong lokal | ong nasional ong internasional renas plataforma akuntabilidade sosi",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -419,8 +428,12 @@
     },
     {
       "url": "https://iris.who.int/handle/10665/385106",
-      "state": "unreachable",
-      "detail": "fetch failed - could not be reached FROM THIS MACHINE/NETWORK; this is NOT evidence the page is gone. Re-run from another network before touching the citation.",
+      "status": 200,
+      "finalUrl": "https://iris.who.int/items/e3027b2a-97af-4665-bb1d-1f7868a9a3da",
+      "fingerprint": "302ce8acd1cb4cadc85cdc2ed8bf2636",
+      "textLength": 1194,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
         "02-country-context.md",
         "03-health-status.md",
@@ -432,8 +445,12 @@
     },
     {
       "url": "https://iris.who.int/handle/10665/386866",
-      "state": "unreachable",
-      "detail": "fetch failed - could not be reached FROM THIS MACHINE/NETWORK; this is NOT evidence the page is gone. Re-run from another network before touching the citation.",
+      "status": 200,
+      "finalUrl": "https://iris.who.int/items/77a4e95d-c722-4be7-a4fd-aec23004b129",
+      "fingerprint": "8cc40d741717389cec5c607fce329496",
+      "textLength": 1452,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
         "03-health-status.md",
         "07-service-delivery.md",
@@ -457,10 +474,11 @@
       "url": "https://maluktimor.org/",
       "status": 200,
       "finalUrl": "https://maluktimor.org/",
-      "fingerprint": "8c7507b5b3ddec26c686f86b9f6213ed",
-      "textLength": 3070,
-      "state": "ok",
-      "detail": "unchanged since 2026-09-02",
+      "fingerprint": "0ee2bc45c7d0140b49cdcd6d880de65a",
+      "textLength": 3099,
+      "state": "changed",
+      "detail": "content changed since 2026-09-02 (text 3070 -> 3099, +29)",
+      "sample": "maluk timor - maluk timor volunteer faq press room contact us menu volunteer faq press room contact us why timor? what we do health professionals development program maternal &#038; child health nutrition tuberculosis (tb) oral health rheumatic heart disease hiv our supporters our team board (timor)",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -487,7 +505,7 @@
       "url": "https://saudebaemahotu.org/",
       "state": "blocked",
       "status": 200,
-      "detail": "2xx but only 555 characters of readable text (57437 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
+      "detail": "2xx but only 555 characters of readable text (58773 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -496,10 +514,11 @@
       "url": "https://sites.google.com/view/tlsghealth/teaching-training",
       "status": 200,
       "finalUrl": "https://sites.google.com/view/tlsghealth/teaching-training",
-      "fingerprint": "aeffc5e0901cb10284c9404a602ef02e",
-      "textLength": 14779,
-      "state": "ok",
-      "detail": "unchanged since 2026-09-02",
+      "fingerprint": "9e2a63f14cfc559ca2210d502afe0614",
+      "textLength": 14824,
+      "state": "changed",
+      "detail": "content changed since 2026-09-02 (text 14779 -> 14824, +45)",
+      "sample": "tl-sg health collective - teaching training search this site embedded files skip to main content skip to navigation tl-sg health collective home key stats health system visitor advice teaching training resources donate blood tetun-dili mds clearance process tl-sg health collective home key stats hea",
       "citedIn": [
         "06-workforce-education.md"
       ]
@@ -517,10 +536,11 @@
       "url": "https://www.alolafoundation.org/",
       "status": 200,
       "finalUrl": "https://www.alolafoundation.org/",
-      "fingerprint": "f3cd49001544e0c19a90d9344fa50fd8",
-      "textLength": 10098,
-      "state": "ok",
-      "detail": "unchanged since 2026-09-02",
+      "fingerprint": "c97eac823405aa3b6281cb8844cf682b",
+      "textLength": 10042,
+      "state": "changed",
+      "detail": "content changed since 2026-09-02 (text 10098 -> 10042, -56)",
+      "sample": "strong women strong nation skip to content +670 3323855 info@alolafoundation.org timor plaza, cbd 10, search home welcome – bemvindo chairwomen’s statement ceo’s remarks deskursu diretora alola iha komemorasaun loron mundial feto about us founder history vision, mission values our team supporter chi",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -529,10 +549,11 @@
       "url": "https://www.bafuturu.org/",
       "status": 200,
       "finalUrl": "https://www.bafuturu.org/",
-      "fingerprint": "76cb5bc838557a0130ee41a7807b3aed",
-      "textLength": 4579,
-      "state": "ok",
-      "detail": "unchanged since 2026-09-02",
+      "fingerprint": "62100e4881391667d3896a51f1d66ff5",
+      "textLength": 5025,
+      "state": "changed",
+      "detail": "content changed since 2026-09-02 (text 4579 -> 5025, +446)",
+      "sample": "ba futuru | building the future of timor-leste skip to content home who we are about us our story board of directors our team strategic focus what we do publications news annual reports films support our supporters volunteer donate contact donate home who we are about us our story board of directors",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -540,11 +561,12 @@
     {
       "url": "https://www.belun.tl/",
       "status": 200,
-      "finalUrl": "https://www.belun.tl/en/",
-      "fingerprint": "4f6da132684dbf67d05110d1e945b283",
-      "textLength": 1919,
-      "state": "ok",
-      "detail": "unchanged since 2026-09-02",
+      "finalUrl": "https://www.belun.tl/",
+      "fingerprint": "9e234b95cf791a9d46a5d3ab8b04eebd",
+      "textLength": 2010,
+      "state": "changed",
+      "detail": "content changed since 2026-09-02 (text 1919 -> 2010, +91)",
+      "sample": "belun — hamutuk hakbiit komunidade belun kontaktu about kona ba parseiru board jestor programa ne&#8217;ebe remata ona programa convenio hametin dame programa dame centru aprendijazem komunidade balibo istoria susesu kapasitasaun rede hasatil aeltss partisipasaun komunidade ba implementasaun pnds pr",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -565,7 +587,7 @@
       "url": "https://www.facebook.com/EstrelaPlus/",
       "state": "blocked",
       "status": 200,
-      "detail": "2xx but only 325 characters of readable text (435691 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
+      "detail": "2xx but only 66 characters of readable text (674557 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -574,7 +596,7 @@
       "url": "https://www.facebook.com/HamutukNasaunSaudavel/",
       "state": "blocked",
       "status": 200,
-      "detail": "2xx but only 325 characters of readable text (435740 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
+      "detail": "2xx but only 52 characters of readable text (973926 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -583,7 +605,7 @@
       "url": "https://www.facebook.com/MinisteriodaSaudeTL",
       "state": "blocked",
       "status": 200,
-      "detail": "2xx but only 325 characters of readable text (435609 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
+      "detail": "2xx but only 37 characters of readable text (950312 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
       "citedIn": [
         "01-executive-summary.md",
         "04-governance.md",
@@ -594,7 +616,7 @@
       "url": "https://www.facebook.com/PradetTimorLeste/",
       "state": "blocked",
       "status": 200,
-      "detail": "2xx but only 325 characters of readable text (435605 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
+      "detail": "2xx but only 77 characters of readable text (673542 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -603,7 +625,7 @@
       "url": "https://www.facebook.com/RedeFetoTimorLeste/",
       "state": "blocked",
       "status": 200,
-      "detail": "2xx but only 325 characters of readable text (435619 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
+      "detail": "2xx but only 21 characters of readable text (1248517 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -612,10 +634,11 @@
       "url": "https://www.fokupers.org/",
       "status": 200,
       "finalUrl": "https://www.fokupers.org/",
-      "fingerprint": "a05d8a7eb3e4d4274f24903372ce3665",
-      "textLength": 6613,
-      "state": "ok",
-      "detail": "unchanged since 2026-09-02",
+      "fingerprint": "6f5b45379eb4967e7889d450aae4980a",
+      "textLength": 6685,
+      "state": "changed",
+      "detail": "content changed since 2026-09-02 (text 6613 -> 6685, +72)",
+      "sample": "fokupers skip to content +670 3321534 - fokupers2003@yahoo.com about | kona ba structure|strutura about fokupers | kona ba fokupers achievements | progresu governance | governasaun staff | empregadu programs | programa advocacy | advokasia survivor empowerment | empoderamentu sobrevivente community ",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -624,10 +647,11 @@
       "url": "https://www.jus.tl/",
       "status": 200,
       "finalUrl": "https://www.jus.tl/",
-      "fingerprint": "ade8982caa5ef736ed245ed5268f12b6",
-      "textLength": 5614,
-      "state": "ok",
-      "detail": "unchanged since 2026-09-02",
+      "fingerprint": "eef12957e75b3722b304e34c5fc591c8",
+      "textLength": 5559,
+      "state": "changed",
+      "detail": "content changed since 2026-09-02 (text 5614 -> 5559, -55)",
+      "sample": "human rights lawyers | ju,s juridico social | timor-leste top of page ju,s our work practice areas | área serbisu our vision | ami-nia vizaun nota jurídica contact | kontaktu more use tab to navigate through the menu items. our work | ami-nia atividade practice areas human rights | direitu umanu bas",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -636,10 +660,11 @@
       "url": "https://www.linkedin.com/company/equitechcollective",
       "status": 200,
       "finalUrl": "https://www.linkedin.com/company/equitechcollective",
-      "fingerprint": "bfe325d8ddff38569b4fc87e069ef706",
-      "textLength": 17243,
-      "state": "ok",
-      "detail": "unchanged since 2026-09-02",
+      "fingerprint": "830bbdd9ae2f65d804bf65f69f1f0054",
+      "textLength": 10406,
+      "state": "changed",
+      "detail": "content changed since 2026-09-02 (text 17243 -> 10406, -6837)",
+      "sample": "equitech | linkedin agree & join linkedin by clicking continue to join or sign in, you agree to linkedin’s user agreement , privacy policy , and cookie policy . skip to main content linkedin top content people learning jobs games sign in join now equitech technology, information and internet we buil",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -648,10 +673,11 @@
       "url": "https://www.mariestopes.tl/",
       "status": 200,
       "finalUrl": "https://www.mariestopes.tl/",
-      "fingerprint": "b926d70f4e3e39a2e728d6a235976be6",
-      "textLength": 4643,
-      "state": "ok",
-      "detail": "unchanged since 2026-09-02",
+      "fingerprint": "947b8469fb3d9d37e861f99aaa459141",
+      "textLength": 4056,
+      "state": "changed",
+      "detail": "content changed since 2026-09-02 (text 4643 -> 4056, -587)",
+      "sample": "marie stopes timor-leste - we’re here for you skip to content find us book now call us chat with us whatsapp messenger whatsapp 7676 7676 about services find us contact who we are marie stopes timor-leste are dedicated to providing a wide range of reproductive health and family planning services acr",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -660,7 +686,7 @@
       "url": "https://www.mof.gov.tl",
       "state": "blocked",
       "status": 200,
-      "detail": "2xx but only 66 characters of readable text (3653 bytes) - almost no readable text, not the cited content",
+      "detail": "2xx but only 66 characters of readable text (2643 bytes) - almost no readable text, not the cited content",
       "citedIn": [
         "05-financing.md",
         "10-sources-method.md"
@@ -681,9 +707,12 @@
     },
     {
       "url": "https://www.unicef.org/timorleste/media/4766/file/unicef%20National%20Health%20Sector%20Nutrition%20Strategic%20Plan%202022-2026%20Eng-low%20res.pdf",
-      "state": "blocked",
-      "status": 403,
-      "detail": "HTTP 403 - server refused an automated client; verify in a browser, do NOT treat as dead",
+      "status": 200,
+      "finalUrl": "https://www.unicef.org/timorleste/media/4766/file/unicef%20National%20Health%20Sector%20Nutrition%20Strategic%20Plan%202022-2026%20Eng-low%20res.pdf",
+      "fingerprint": "9b1975d043d0ac327b5039b20ab12662",
+      "textLength": 349528,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
         "07-service-delivery.md",
         "08b-guidelines.md"
@@ -693,10 +722,11 @@
       "url": "https://www.who.int/timorleste/publications/guidelines-for-antiretroviral-therapy--management-of-opportunistic-infections-for-children--adolescents---adults-living-with-hiv",
       "status": 200,
       "finalUrl": "https://www.who.int/timorleste/publications/guidelines-for-antiretroviral-therapy--management-of-opportunistic-infections-for-children--adolescents---adults-living-with-hiv",
-      "fingerprint": "69a866172ff9c2361728284f97749ad0",
-      "textLength": 2851,
-      "state": "ok",
-      "detail": "unchanged since 2026-09-02",
+      "fingerprint": "19b23610448bef72f3ef2f00a63b2397",
+      "textLength": 2757,
+      "state": "changed",
+      "detail": "content changed since 2026-09-02 (text 2851 -> 2757, -94)",
+      "sample": "guidelines for antiretroviral therapy management of opportunistic infections for children, adolescents adults living with hiv skip to main content global regions who regional websites africa americas south-east asia europe eastern mediterranean western pacific countries countries in the who south-ea",
       "citedIn": [
         "08b-guidelines.md"
       ]
@@ -705,10 +735,11 @@
       "url": "https://www.who.int/timorleste/publications/the-joint-hiv-tb-external--review-mission-2023",
       "status": 200,
       "finalUrl": "https://www.who.int/timorleste/publications/the-joint-hiv-tb-external--review-mission-2023",
-      "fingerprint": "b73238071fa49a06f77776f2c12b9096",
-      "textLength": 3562,
-      "state": "ok",
-      "detail": "unchanged since 2026-09-02",
+      "fingerprint": "bbf9f446bf84d662667fb93d763a8540",
+      "textLength": 3468,
+      "state": "changed",
+      "detail": "content changed since 2026-09-02 (text 3562 -> 3468, -94)",
+      "sample": "the joint hiv tb external review mission 2023 skip to main content global regions who regional websites africa americas south-east asia europe eastern mediterranean western pacific countries countries in the who south-east asia region: bangladesh bhutan democratic people’s republic of korea india ma",
       "citedIn": [
         "08b-guidelines.md"
       ]

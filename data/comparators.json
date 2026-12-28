@@ -1,7 +1,7 @@
 {
   "$comment": "ASEAN comparators, pulled from the World Bank API. Each value carries its OWN year - the World Bank does not align country years, and a table that hides that reads as a like-for-like comparison when it is not. Regenerate with node scripts/pull-comparators.js",
   "source": "World Bank World Development Indicators",
-  "pulled": "2026-08-25",
+  "pulled": "2026-12-28",
   "countries": {
     "BRN": "Brunei",
     "KHM": "Cambodia",

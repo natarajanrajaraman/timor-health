@@ -1,7 +1,7 @@
 {
   "$comment": "Written by scripts/pull-data.js. Values are PULLED, never recalled. Year is per indicator.",
   "country": "TLS",
-  "pulledOn": "2026-09-02",
+  "pulledOn": "2026-12-28",
   "source": "World Bank Indicators API v2 (mrnev=1: most recent non-empty value)",
   "indicators": [
     {
@@ -163,13 +163,13 @@
       "key": "gdpCapita",
       "label": "GDP per capita (US$)",
       "dp": 0,
-      "value": 1340.9640193437,
+      "value": 1410.34587530498,
       "year": "2025",
       "url": "https://api.worldbank.org/v2/country/TLS/indicator/NY.GDP.PCAP.CD?format=json&per_page=200&mrnev=1",
       "previousValue": 1340.9640193437,
       "previousYear": "2025",
       "sourceYearAdvanced": false,
-      "valueChanged": false,
+      "valueChanged": true,
       "statedInProse": false
     }
   ]
