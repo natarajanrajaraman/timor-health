@@ -907,7 +907,10 @@ async function selfTest() {
 
 if (require.main === module) {
   if (process.argv.includes('--self-test')) selfTest();
-  else main(process.argv.slice(2)).then((c) => process.exit(c), (e) => { console.error(`refresh-change FAILED: ${e.message}`); process.exit(2); });
+  // Set exitCode and let node drain; never process.exit() here. After a fetch, process.exit() on Windows
+  // (node 24) trips a libuv assertion and exits 127 with `pass:true` already printed - the Workflow then
+  // read five passing gates as refusals (cycle 2026-12-28).
+  else main(process.argv.slice(2)).then((c) => { process.exitCode = c; }, (e) => { console.error(`refresh-change FAILED: ${e.message}`); process.exitCode = 2; });
 }
 
 module.exports = { badCitations, parseNameStatusZ, cycleLedger, indexFlagViolations, parsePorcelainZ, classifyPaths, metaViolations, editViolations, diffPaths, newUrls, composeMessage, gate, TETUN, META, CHANGELOG };
