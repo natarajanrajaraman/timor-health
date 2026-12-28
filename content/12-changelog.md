@@ -10,6 +10,12 @@ the editor's review are listed below and are flagged by the banner at the top of
 **Compiled from desk research carried out 2026-08-24 and 2026-08-25**, with all data endpoints tested
 live on those dates.
 
+## Updated 2026-12-28
+
+- **§3 Health status** — the full TLDHS 2025–26 final report is now recorded as launched on
+  17 December 2026 (previously "due later in 2026"); the TLDHS figures in this document have not yet
+  been re-checked against it, per [Tatoli](https://tatoli.tl/2026/12/17/inetl-lansa-relatoriu-final-levantamentu-demografiku-no-saude-tl-2025-2026/) (2026).
+
 ## Updated 2026-08-28
 
 - **§5 Financing** — historical arc, the 2002 framework and financing-strategy objectives added from

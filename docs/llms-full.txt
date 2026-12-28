@@ -1,8 +1,8 @@
 # Start Here — Health in Timor-Leste
 
-Edition 2026-Q3-draft | text updated by AI 2026-08-28 | human review 2026-08-25 | changed-since-review
+Edition 2026-Q3-draft | text updated by AI 2026-12-28 | human review 2026-08-25 | changed-since-review
 
-This page contains changes that have NOT been reviewed by the named editor. Dr Natarajan Rajaraman last reviewed this document on 2026-08-25. An AI agent has updated the text since, on 2026-08-28. Sections changed after the review date are marked individually below.
+This page contains changes that have NOT been reviewed by the named editor. Dr Natarajan Rajaraman last reviewed this document on 2026-08-25. An AI agent has updated the text since, on 2026-12-28. Sections changed after the review date are marked individually below.
 
 UNOFFICIAL. Not endorsed by the Ministry of Health of Timor-Leste, WHO, or any government.
 
@@ -338,7 +338,7 @@ citation says so.
 
 ## Section 03 — Health status
 
-(text updated 2026-08-25; reviewed 2026-08-25)
+(text updated 2026-12-28; reviewed 2026-08-25)
 
 # How to read this section
 
@@ -393,8 +393,10 @@ investment might go.
 ⚠️ **The DHS API will serve you ten-year-old data.** A **new TLDHS 2025–26 exists** and its Key
 Indicators Report was launched **11 June 2026**, but the DHS Program API still returns **exactly two**
 Timor-Leste surveys, 2009 and 2016, and the newest fertility figure it will give you is 4.2 from 2016.
-Anything automated against that API will confidently publish decade-old numbers. The full TLDHS 2025–26
-report was due "later in 2026". *Verified live 2026-08-24.*
+Anything automated against that API will confidently publish decade-old numbers. *Verified live 2026-08-24.*
+The **full TLDHS 2025–26 final report** (705 pages) was launched on **17 December 2026**; the TLDHS
+figures here have not yet been re-checked against it
+([Tatoli, 17 December 2026](https://tatoli.tl/2026/12/17/inetl-lansa-relatoriu-final-levantamentu-demografiku-no-saude-tl-2025-2026/)).
 
 # Nutrition
 
@@ -2148,7 +2150,7 @@ listed are honoured.
 
 ## Section 12 — What changed this edition
 
-(text updated 2026-08-28; reviewed 2026-08-25)
+(text updated 2026-12-28; reviewed 2026-08-25)
 
 # This edition
 
@@ -2161,6 +2163,12 @@ the editor's review are listed below and are flagged by the banner at the top of
 
 **Compiled from desk research carried out 2026-08-24 and 2026-08-25**, with all data endpoints tested
 live on those dates.
+
+## Updated 2026-12-28
+
+- **§3 Health status** — the full TLDHS 2025–26 final report is now recorded as launched on
+  17 December 2026 (previously "due later in 2026"); the TLDHS figures in this document have not yet
+  been re-checked against it, per [Tatoli](https://tatoli.tl/2026/12/17/inetl-lansa-relatoriu-final-levantamentu-demografiku-no-saude-tl-2025-2026/) (2026).
 
 ## Updated 2026-08-28
 

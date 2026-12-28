@@ -4,7 +4,7 @@
     "edition": "2026-Q3-draft",
     "status": "published",
     "official": false,
-    "lastUpdatedByAI": "2026-08-28",
+    "lastUpdatedByAI": "2026-12-28",
     "lastReviewedByHuman": "2026-08-25",
     "reviewState": "changed-since-review",
     "selfDescription": "landscape scan",
@@ -40,7 +40,7 @@
     {
       "id": "03",
       "title": "Health status",
-      "lastUpdatedByAI": "2026-08-25",
+      "lastUpdatedByAI": "2026-12-28",
       "lastReviewedByHuman": "2026-08-25"
     },
     {
@@ -94,7 +94,7 @@
     {
       "id": "12",
       "title": "What changed this edition",
-      "lastUpdatedByAI": "2026-08-28",
+      "lastUpdatedByAI": "2026-12-28",
       "lastReviewedByHuman": "2026-08-25"
     },
     {

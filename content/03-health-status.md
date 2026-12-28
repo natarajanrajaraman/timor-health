@@ -51,8 +51,10 @@ investment might go.
 ⚠️ **The DHS API will serve you ten-year-old data.** A **new TLDHS 2025–26 exists** and its Key
 Indicators Report was launched **11 June 2026**, but the DHS Program API still returns **exactly two**
 Timor-Leste surveys, 2009 and 2016, and the newest fertility figure it will give you is 4.2 from 2016.
-Anything automated against that API will confidently publish decade-old numbers. The full TLDHS 2025–26
-report was due "later in 2026". *Verified live 2026-08-24.*
+Anything automated against that API will confidently publish decade-old numbers. *Verified live 2026-08-24.*
+The **full TLDHS 2025–26 final report** (705 pages) was launched on **17 December 2026**; the TLDHS
+figures here have not yet been re-checked against it
+([Tatoli, 17 December 2026](https://tatoli.tl/2026/12/17/inetl-lansa-relatoriu-final-levantamentu-demografiku-no-saude-tl-2025-2026/)).
 
 # Nutrition
 
