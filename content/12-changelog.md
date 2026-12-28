@@ -15,6 +15,9 @@ live on those dates.
 - **§3 Health status** — the full TLDHS 2025–26 final report is now recorded as launched on
   17 December 2026 (previously "due later in 2026"); the TLDHS figures in this document have not yet
   been re-checked against it, per [Tatoli](https://tatoli.tl/2026/12/17/inetl-lansa-relatoriu-final-levantamentu-demografiku-no-saude-tl-2025-2026/) (2026).
+- **§3 Health status** — the national TB prevalence survey results are now recorded as not yet final,
+  and the country's TB incidence estimates as provisional until they are (previously "unverified
+  whether published"), per [WHO Global Tuberculosis Report 2026](https://iris.who.int/server/api/core/bitstreams/726b4727-ac22-432d-96e7-563210b8fb32/content) (2026).
 
 ## Updated 2026-08-28
 

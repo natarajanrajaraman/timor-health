@@ -81,9 +81,10 @@ Improvement is real but slow, and roughly **half of Timorese children are still 
   world**.
 - A **first national TB prevalence survey was completed in December 2023** (target 20,068 people, 50
   clusters, all municipalities, using Xpert Ultra and liquid culture).
-- ⚠️ **UNVERIFIED: whether the results of that survey have been published.** If they have, they are
-  the most consequential epidemiological release available for this country, and this document should
-  be updated. If you know, please tell us.
+- ⚠️ **The survey results were not yet final when WHO published its Global Tuberculosis Report 2026**
+  (November 2026), which treats the country's incidence estimates as provisional until they are. When
+  released, they will be the most consequential epidemiological release available for this country.
+  ([WHO Global Tuberculosis Report 2026](https://iris.who.int/server/api/core/bitstreams/726b4727-ac22-432d-96e7-563210b8fb32/content))
 
 **Malaria: Timor-Leste was certified malaria-free by WHO on 24 July 2025**, with the certificate
 formally received at the Seventy-ninth World Health Assembly on 19 May 2026. This is a genuine and
