@@ -2,7 +2,7 @@
 
 Edition 2026-Q3-draft | text updated by AI 2026-12-29 | human review none | no-named-reviewer
 
-This is a machine-generated summary. No human has reviewed it. An AI agent wrote this text from published sources and updates it. Nobody checks it before it is published, so expect some errors. Sources are cited in each section, and every link is listed in §10. Check a statement against its source before you rely on it.
+This is a machine-generated summary. No human has reviewed it. An AI agent wrote this text from published sources and updates it. Nobody checks it before it is published, so expect some errors. Most statements name a source, and every cited link is listed in §10. Check a statement against its source before you rely on it.
 
 UNOFFICIAL. Not endorsed by the Ministry of Health of Timor-Leste, WHO, or any government.
 
@@ -10,7 +10,7 @@ UNOFFICIAL. Not endorsed by the Ministry of Health of Timor-Leste, WHO, or any g
 
 ## Section 00 — What this is
 
-(text updated 2026-12-29; NOT yet reviewed by a human)
+(text updated 2026-12-29; NOT reviewed by a human)
 
 # What this is
 
@@ -53,10 +53,10 @@ sharply to governance (§4) and to the approval requirements in §6.
 text and updates it. Nobody checks the wording or the figures before they are published, so expect some
 errors.
 
-**The sources are given so that you can check it yourself.** They are cited in each section, and every
-link on the page is also listed in one place in §10. Before you rely on a statement, open its source.
+**The sources are given so that you can check it yourself.** Most statements name one, and every
+cited link is also listed in one place in §10. Before you rely on a statement, open its source.
 
-Refreshed roughly **every 90 days**. Numeric indicators are re-pulled from source APIs each cycle
+Refreshed roughly **every 90 days**. The main numeric indicators are re-pulled from source APIs each cycle
 rather than recalled; cited pages are re-fetched and compared rather than pinged. §10 explains why
 both distinctions turned out to matter.
 
@@ -91,7 +91,7 @@ relying on the summary here.
 
 ## Section 01 — Executive summary
 
-(text updated 2026-12-29; NOT yet reviewed by a human)
+(text updated 2026-12-29; NOT reviewed by a human)
 
 # At a glance
 
@@ -118,8 +118,8 @@ the series in December 2026. §5.
 happened because **GDP fell by about 42%**. Use **US$ per capita** (US$85 in 2024) and **health as a share of
 government expenditure** (5.4%) instead. §5.
 
-**3. Two versions of the financing figures are in circulation.** On 15 December 2026 WHO cut its estimates of
-health spending from 2022 onwards by about half or more; **the World Bank still shows the old figures**. For 2023,
+**3. Two versions of the financing figures are in circulation.** WHO data dated 15 December 2026 cut its estimates
+of health spending from 2022 onwards by about half or more; **the World Bank still showed the old figures on 29 December**. For 2023,
 WHO now gives US$79 per person and the World Bank US$144. The years before 2022 barely changed, so **do not
 read a trend across 2021 and 2022**. §5 sets out both versions.
 
@@ -142,8 +142,8 @@ is not absence of an institution** — a pattern that repeats throughout. ⚠️
 the real one in search, and one of them is **Portugal's** health ministry. §4.
 
 **7. There is no "who does what where" dataset for Timor-Leste** and no health-cluster partner list,
-because the country is not an active humanitarian-cluster operation. The actor map in §8 had to be
-built by hand and is maintained by hand. It is the least complete and most valuable section here.
+because the country is not an active humanitarian-cluster operation. The actor map in §8 was
+therefore pieced together by an AI agent from separate public pages. It is the least complete section here.
 
 **8. The binding workforce constraint is postgraduate and distributional, not headcount.** Workforce
 density is **mid-pack for ASEAN** — ahead of Thailand and Indonesia on physicians per person. Six
@@ -184,7 +184,7 @@ working website at all. Treat §8 as a starting point for enquiry, and tell us w
 
 ## Section 01b — Rezumu Ezekutivu (Tetun - tradusaun makina / machine translation)
 
-(text updated 2026-12-29; NOT yet reviewed by a human)
+(text updated 2026-12-29; NOT reviewed by a human)
 
 # ⚠️ Tradusaun makina / Machine translation
 
@@ -255,7 +255,7 @@ ita-boot lakohi nia naran iha lista ne'e, favór ida uza ligasaun korresaun iha 
 
 ## Section 02 — Country context
 
-(text updated 2026-12-29; NOT yet reviewed by a human)
+(text updated 2026-12-29; NOT reviewed by a human)
 
 # The country in brief
 
@@ -341,7 +341,7 @@ citation says so.
 
 ## Section 03 — Health status
 
-(text updated 2026-12-29; NOT yet reviewed by a human)
+(text updated 2026-12-29; NOT reviewed by a human)
 
 # How to read this section
 
@@ -447,8 +447,9 @@ successor malaria grant appeared there as of 28 December 2026.
 - **Child vaccination coverage under 1 year: 83%** (National coverage evaluation survey, 2023),
   against a CCS target of ≥90%.
 - A national supplementary immunisation activity raised coverage from **86% to 95%**, tracked in DHIS2.
-- **HPV vaccination rolled out from 22 July 2024**, targeting **61,374 girls aged 11–14**.
-- A **digital immunisation e-tracker launched 4 June 2026**.
+- **HPV vaccine** was [launched on 19 July 2024](https://www.who.int/timorleste/news/detail/19-07-2024-timor-leste-launches-hpv-vaccine-for-11-14-years-girls); [56,350 girls aged 11–14 were vaccinated in three weeks from 23 September 2024](https://www.who.int/timorleste/news/detail/16-10-2024-timor-leste-s-rapid-hpv-vaccine-drive--over-90--girls-immunized-in-just-3-weeks),
+  against a target of 62,000.
+- A [pilot of a digital immunisation e-tracker](https://www.who.int/timorleste/news/detail/04-06-2026-immunization-goes-digital-in-timor-leste-with-launch-of-e-tracker) began in [April 2026](https://en.tatoli.tl/2026/05/11/immunization-goes-digital-in-timor-leste/13/).
 
 Immunisation is one of the better-instrumented parts of the system and one of the clearer recent
 success stories.
@@ -469,8 +470,8 @@ US$19/kg to **US$50/kg**, and alcohol from US$4.45/litre to **US$8.9/litre** (CC
 
 # Overall — and where Timor-Leste stands in its region
 
-- **Life expectancy: 67.9 years** (World Bank, data through 2024) — 9th of the 11 ASEAN members,
-  above Laos and Myanmar. ⚠️ Note WHO's GHO life-expectancy indicator was last refreshed 2024-08-02
+- **Life expectancy: 67.9 years** (World Bank, data through 2024) — 10th of the 11 ASEAN members,
+  above only Myanmar. ⚠️ Note WHO's GHO life-expectancy indicator was last refreshed 2024-08-02
   and is the older of the two.
 - **UHC Service Coverage Index (SDG 3.8.1): 48** (2023, WHO GHED/GHO). ⚠️ WHO's own CCS gives **52**
   for the same measure — a second internal WHO inconsistency, alongside the financing one in §5.
@@ -501,7 +502,7 @@ better starting question for a partner than any single indicator here.
 
 ## Section 04 — Organization and governance
 
-(text updated 2026-12-29; NOT yet reviewed by a human)
+(text updated 2026-12-29; NOT reviewed by a human)
 
 # The Ministry of Health, and how to find it
 
@@ -680,16 +681,16 @@ direction of travel may be planning for a structure that is about to change.
 
 ## Section 05 — Financing
 
-(text updated 2026-12-29; NOT yet reviewed by a human)
+(text updated 2026-12-29; NOT reviewed by a human)
 
 # ⚠️ Read this before quoting any financing figure
 
-**WHO revised its health-spending series for Timor-Leste on 15 December 2026, and the change is large.** From
+**WHO has revised its health-spending series for Timor-Leste (data dated 15 December 2026), and the change is large.** From
 2022 onwards, estimated spending is about half what WHO published before, or less, and the share households
 pay themselves is more than twice as high. **The World Bank still publishes the old figures** (checked 29 December
 2026). This document uses WHO's revised series.
 
-| 2023 | Before the revision, still shown by the World Bank | WHO, revised 15 December 2026 |
+| 2023 | Before the revision, still shown by the World Bank | WHO, revised (data dated 15 December 2026) |
 |---|---|---|
 | Health spending as % of GDP | 9.60% | **5.28%** |
 | Health spending per person | US$144 | **US$79** |
@@ -716,13 +717,13 @@ It is the standard move and it will lead you to the wrong conclusion here.
 
 The ratio more than doubled while spending per person rose by about a quarter. The rest of the change is in the
 denominator: **GDP fell by about 42% between 2022 and 2024** as oil and gas production ran down. At 6.35%,
-Timor-Leste has the highest ratio in ASEAN and the third-lowest spending per person.
+Timor-Leste has the [highest ratio](https://ghoapi.azureedge.net/api/GHED_CHEGDP_SHA2011?$filter=TimeDim%20eq%202024) in ASEAN and the third-lowest spending per person.
 
 **Use instead:**
 
 - **Current health expenditure per capita: US$84.60 (2024).**
 - **Domestic government health spending as a share of general government expenditure: 5.4% (2024)**, the
-  third-lowest in ASEAN.
+  [third-lowest in ASEAN](https://ghoapi.azureedge.net/api/GHED_GGHE-DGGE_SHA2011?$filter=TimeDim%20eq%202024).
 
 These describe effort and priority. The GDP ratio, in a petroleum economy with a collapsing
 denominator, mostly describes oil and gas.
@@ -740,8 +741,8 @@ Bank republishes WHO's series, so expect it to catch up. **Say which version you
 SEARO SDG profile both publish health expenditure at **11.4% of GDP (2021)**. WHO's own Global Health
 Observatory API returns **4.92%**, matching the World Bank.
 
-The 4.92% figure reproduces from primitives — current health expenditure per capita × population ÷ GDP
-= 4.9192%. The 11.44% figure implies a GDP denominator of about **US$1.56 billion** against an actual
+The 4.92% figure reproduces from primitives — current health expenditure per capita × population ÷ GDP ≈ 4.91%.
+The 11.44% figure implies a GDP denominator of about **US$1.56 billion** against an actual
 **US$3.63 billion** — consistent with someone having used **non-oil GDP**, a known trap in Timorese
 statistics. **Prefer the API figure; state your denominator explicitly whenever you quote a ratio.**
 
@@ -771,7 +772,7 @@ measure of donor dependence.**
 
 
 **Government pays for more than four-fifths of health care, and households for about 15%.** That household
-share is the third-lowest in ASEAN and about half the middle value across all countries (28.7% in 2024). It is
+share is the third-lowest in ASEAN and about half the middle value across all countries ([28.7% in 2024](https://ghoapi.azureedge.net/api/GHED_OOPSCHE_SHA2011?$filter=TimeDim%20eq%202024)). It is
 low, but about twice what the earlier 7% figure suggested. **Timor-Leste has no social health
 insurance and public care is free at the point of delivery**, funded from taxation and petroleum revenue.
 
@@ -863,7 +864,7 @@ onward.*
 
 ## Section 06 — Workforce, education and infrastructure
 
-(text updated 2026-12-29; NOT yet reviewed by a human)
+(text updated 2026-12-29; NOT reviewed by a human)
 
 # Workforce size and distribution
 
@@ -1046,7 +1047,7 @@ facilities and infrastructure upgrades has been minimal."*
 
 ## Section 07 — Service delivery and priority programmes
 
-(text updated 2026-12-29; NOT yet reviewed by a human)
+(text updated 2026-12-29; NOT reviewed by a human)
 
 # The three tiers, as they exist today
 
@@ -1227,10 +1228,10 @@ Timorese children remain stunted.
 ## Immunisation
 
 **The best-instrumented programme in the system.** Delivered through facilities and SISCa, tracked in
-**DHIS2**, with a **digital immunisation e-tracker launched 4 June 2026**.
+**DHIS2**. A [pilot of a digital immunisation e-tracker](https://www.who.int/timorleste/news/detail/04-06-2026-immunization-goes-digital-in-timor-leste-with-launch-of-e-tracker) began in [April 2026](https://en.tatoli.tl/2026/05/11/immunization-goes-digital-in-timor-leste/13/).
 
-A national supplementary immunisation activity raised coverage **86% → 95%**. **HPV vaccination rolled
-out from 22 July 2024**, targeting **61,374 girls aged 11–14**. Routine coverage under 1 year is **83%**
+A national supplementary immunisation activity raised coverage **86% → 95%**. **HPV vaccine** was
+[launched on 19 July 2024](https://www.who.int/timorleste/news/detail/19-07-2024-timor-leste-launches-hpv-vaccine-for-11-14-years-girls); [56,350 girls aged 11–14 were vaccinated in three weeks from 23 September 2024](https://www.who.int/timorleste/news/detail/16-10-2024-timor-leste-s-rapid-hpv-vaccine-drive--over-90--girls-immunized-in-just-3-weeks), against a target of 62,000. Routine coverage under 1 year is **83%**
 against a CCS target of ≥90%.
 
 ## Tuberculosis
@@ -1359,7 +1360,7 @@ functioning DHIS2 instance does not by itself resolve data-quality questions.
 
 ## Section 08 — Who is doing what
 
-(text updated 2026-12-29; NOT yet reviewed by a human)
+(text updated 2026-12-29; NOT reviewed by a human)
 
 # ⚠️ How to read this section
 
@@ -1371,7 +1372,7 @@ Timor-Leste datasets, so the absence is real, not a broken search. Timor-Leste i
 humanitarian-cluster operation, so the shortcut that produces a partner map in most countries does not
 exist here.
 
-**This map was therefore built by hand and is maintained by hand.** Treat every entry as a **starting
+**An AI agent therefore pieced this map together, entry by entry, from separate public pages.** Treat every entry as a **starting
 point for enquiry**, not a verified current fact. Contact details in particular decay quickly.
 
 **If you are listed here and something is wrong — or you would rather not be listed — please use the
@@ -1701,7 +1702,7 @@ Global Health URL now returns 404. See §10 for why this matters more than a bro
 
 ⚠️ **IATI returns zero rows for every Timorese national NGO** — it sees donors and international NGOs
 only. La'o Hamutuk covers the donor-flows layer but stopped updating in 2021. **Neither source alone is
-sufficient**, which is a large part of why this section had to be assembled by hand.
+sufficient**, which is a large part of why this section had to be pieced together from separate public pages.
 
 # Method for this section
 
@@ -1749,7 +1750,7 @@ correction this document particularly wants to receive.
 
 ## Section 08b — National guidelines, policies and key documents
 
-(text updated 2026-08-28; NOT yet reviewed by a human)
+(text updated 2026-08-28; NOT reviewed by a human)
 
 # ⚠️ The national documents exist, and almost nobody can find them
 
@@ -1871,7 +1872,7 @@ In [`/dnfm/docs/law/`](https://apps.ms.gov.tl/dnfm/docs/law/), across four subdi
 - **[Lei Orgânica do Ministério da Saúde 2015](https://apps.ms.gov.tl/dnfm/docs/law/organica/Lei%20Organica%20MdS%202015.pdf)**
 - **Ministerial Diplomas** on medicine classification and prescription, pharmacy licensing and
   pharmaceutical activity fees — in [`law/diploma/`](https://apps.ms.gov.tl/dnfm/docs/law/diploma/)
-- **[Regime de Prescrição Médica, Decree-Law No. 7/2025 of 16 April](https://apps.ms.gov.tl/dnfm/docs/doc/Regime%20de%20Prescri%C3%A7%C3%A3o%20M%C3%A9dica-DL%20n%C2%BA7-2025-16%20Abril%20%281%29.pdf)** — the current prescribing regime
+- **[Regime de Prescrição Médica, Decree-Law No. 7/2025 of 16 April](https://apps.ms.gov.tl/dnfm/docs/doc/Regime%20de%20Prescric%CC%A7a%CC%83o%20Me%CC%81dica-DL%20n%C2%BA7-2025-16%20Abril%20%281%29.pdf)** — the current prescribing regime
 - **[Decree-Law No. 3/2019 — Orgânica do Ministério da Saúde](https://apps.ms.gov.tl/dnfm/docs/doc/Decreto-Lei%20N.%C2%BA%203%20-2019%20de%205%20de%20Mar%C3%A7o%20Organica%20do%20Ministerio%20da%20Saude.pdf)**
 
 ⚠️ Most law is published in **Portuguese only**. Note also that §4 gives the Ministry's current organic
@@ -1947,7 +1948,7 @@ is the most valuable correction anyone could send this document.
 
 ## Section 10 — Sources and method
 
-(text updated 2026-12-29; NOT yet reviewed by a human)
+(text updated 2026-12-29; NOT reviewed by a human)
 
 # How this document is produced
 
@@ -1964,7 +1965,9 @@ The split is deliberate: **judgement is done by an AI agent, publication is done
 script.** The agent can propose text; it cannot publish. ⚠️ **No human reviews the text in between.** The
 automated checks catch some errors, not all of them.
 
-**The numeric spine is re-pulled from source APIs each cycle rather than recalled.** This is not
+**The main numeric indicators are re-pulled from source APIs each cycle rather than recalled.** Other figures
+(in §5: the government and donor shares, GDP, and the median across all countries) were read from the same APIs
+on the date shown and are not re-pulled automatically. This is not
 fastidiousness — see the two documented cases below where a recalled or copied number was wrong.
 
 # Primary sources
@@ -1988,7 +1991,171 @@ household survey, **GHED** and **GHO** WHO's financing database and data service
 ⚠️ A few sources are named in the text without a link, because none was found. The 2023 immunisation coverage
 survey in §3 is one. Treat those statements as unverified.
 
+**§1 Executive summary**
 
+- facebook.com/MinisteriodaSaudeTL: https://www.facebook.com/MinisteriodaSaudeTL
+
+**§2 Country context**
+
+- Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Municipalities_of_Timor-Leste.png
+- CC BY-SA 3.0: https://creativecommons.org/licenses/by-sa/3.0/
+- Country Cooperation Strategy for Timor-Leste 2026–2030: https://iris.who.int/handle/10665/385106
+- National Health Sector Strategic Plan II (2020–2030): https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf
+- Ministry of Health document directory: https://apps.ms.gov.tl/hris/mdoc/
+- Leveling Up: How ASEAN Membership Can Support Timor-Leste's Economic Transformation: https://documents1.worldbank.org/curated/en/099041526055538891/pdf/P513278-2731b35e-378d-4386-ac80-2602afbc0633.pdf
+
+**§3 Health status**
+
+- WHO CCS 2026–2030: https://iris.who.int/handle/10665/385106
+- TLDHS 2025–26 Key Indicators Report: https://dhsprogram.com/pubs/pdf/PR165/PR165.pdf
+- Tatoli, 17 December 2026: https://tatoli.tl/2026/12/17/inetl-lansa-relatoriu-final-levantamentu-demografiku-no-saude-tl-2025-2026/
+- Food and Nutrition Survey 2020: https://www.unicef.org/timorleste/media/4606/file/Digital_Eng_TL%20Food%20Nutrition%20Survey%202020_FINAL_20%204%202022.pdf
+- WHO Global Tuberculosis Report 2026: https://iris.who.int/server/api/core/bitstreams/726b4727-ac22-432d-96e7-563210b8fb32/content
+- Global Fund's data: https://data-service.theglobalfund.org/iati/activities-xml/TLS-C-MOH
+- launched on 19 July 2024: https://www.who.int/timorleste/news/detail/19-07-2024-timor-leste-launches-hpv-vaccine-for-11-14-years-girls
+- 56,350 girls aged 11–14 were vaccinated in three weeks from 23 September 2024: https://www.who.int/timorleste/news/detail/16-10-2024-timor-leste-s-rapid-hpv-vaccine-drive--over-90--girls-immunized-in-just-3-weeks
+- pilot of a digital immunisation e-tracker: https://www.who.int/timorleste/news/detail/04-06-2026-immunization-goes-digital-in-timor-leste-with-launch-of-e-tracker
+- April 2026: https://en.tatoli.tl/2026/05/11/immunization-goes-digital-in-timor-leste/13/
+- record: https://iris.who.int/handle/10665/386866
+
+**§4 Organization and governance**
+
+- Organic Law of the IX Constitutional Government, Decree-Law No. 46/2023 of 28 July: https://faolex.fao.org/docs/pdf/tim221893.pdf
+- facebook.com/MinisteriodaSaudeTL: https://www.facebook.com/MinisteriodaSaudeTL
+- Ministry of Health document directory: https://apps.ms.gov.tl/hris/mdoc/
+- WHO Country Cooperation Strategy 2026–2030: https://iris.who.int/handle/10665/385106
+
+**§5 Financing**
+
+- WHO Global Health Expenditure Database: https://ghoapi.azureedge.net/api/GHED_CHEGDP_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27
+- World Bank population: https://api.worldbank.org/v2/country/TLS/indicator/SP.POP.TOTL?format=json
+- highest ratio: https://ghoapi.azureedge.net/api/GHED_CHEGDP_SHA2011?$filter=TimeDim%20eq%202024
+- third-lowest in ASEAN: https://ghoapi.azureedge.net/api/GHED_GGHE-DGGE_SHA2011?$filter=TimeDim%20eq%202024
+- World Bank NY.GDP.MKTP.CD: https://api.worldbank.org/v2/country/TLS/indicator/NY.GDP.MKTP.CD?format=json
+- Global Fund's own records: https://data-service.theglobalfund.org/iati/activities-xml/TLS-C-MOH
+- government share: https://ghoapi.azureedge.net/api/GHED_GGHE-DCHE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27
+- out-of-pocket share: https://ghoapi.azureedge.net/api/GHED_OOPSCHE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27
+- 28.7% in 2024: https://ghoapi.azureedge.net/api/GHED_OOPSCHE_SHA2011?$filter=TimeDim%20eq%202024
+- GHED_OOPSCHE_SHA2011: https://ghoapi.azureedge.net/api/GHED_OOPSCHE_SHA2011?$filter=SpatialDim%20eq%20%27BRN%27%20or%20SpatialDim%20eq%20%27KHM%27%20or%20SpatialDim%20eq%20%27IDN%27%20or%20SpatialDim%20eq%20%27LAO%27%20or%20SpatialDim%20eq%20%27MYS%27%20or%20SpatialDim%20eq%20%27MMR%27%20or%20SpatialDim%20eq%20%27PHL%27%20or%20SpatialDim%20eq%20%27SGP%27%20or%20SpatialDim%20eq%20%27THA%27%20or%20SpatialDim%20eq%20%27TLS%27%20or%20SpatialDim%20eq%20%27VNM%27
+- GHED_CHE_pc_US_SHA2011: https://ghoapi.azureedge.net/api/GHED_CHE_pc_US_SHA2011?$filter=SpatialDim%20eq%20%27BRN%27%20or%20SpatialDim%20eq%20%27KHM%27%20or%20SpatialDim%20eq%20%27IDN%27%20or%20SpatialDim%20eq%20%27LAO%27%20or%20SpatialDim%20eq%20%27MYS%27%20or%20SpatialDim%20eq%20%27MMR%27%20or%20SpatialDim%20eq%20%27PHL%27%20or%20SpatialDim%20eq%20%27SGP%27%20or%20SpatialDim%20eq%20%27THA%27%20or%20SpatialDim%20eq%20%27TLS%27%20or%20SpatialDim%20eq%20%27VNM%27
+- General State Budget 2026, main report, approved version: https://www.laohamutuk.org/econ/OGE26/FinalBooks/Relatorio_ENG.pdf
+- mof.gov.tl: https://www.mof.gov.tl
+- budgettransparency.gov.tl: https://budgettransparency.gov.tl
+- database: https://apps.who.int/nha/database
+- country view: https://data.who.int/countries/626
+- per person: https://ghoapi.azureedge.net/api/GHED_CHE_pc_US_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27
+- external share: https://ghoapi.azureedge.net/api/GHED_EXTCHE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27
+- share of government expenditure: https://ghoapi.azureedge.net/api/GHED_GGHE-DGGE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27
+- UHC index: https://ghoapi.azureedge.net/api/UHC_INDEX_REPORTED?$filter=SpatialDim%20eq%20%27TLS%27
+- % of GDP: https://api.worldbank.org/v2/country/TLS/indicator/SH.XPD.CHEX.GD.ZS?format=json
+- per person: https://api.worldbank.org/v2/country/TLS/indicator/SH.XPD.CHEX.PC.CD?format=json
+- out-of-pocket: https://api.worldbank.org/v2/country/TLS/indicator/SH.XPD.OOPC.CH.ZS?format=json
+- Leveling Up: How ASEAN Membership Can Support Timor-Leste's Economic Transformation: https://documents1.worldbank.org/curated/en/099041526055538891/pdf/P513278-2731b35e-378d-4386-ac80-2602afbc0633.pdf
+- Academia.edu: https://www.academia.edu/144290338/The_Health_System_in_Timor_Leste_A_Historical_Overview_from_the_Portuguese_Colonial_Period_to_25_Years_of_Reconstruction
+
+**§6 Workforce, education and infrastructure**
+
+- World Directory of Medical Schools: https://search.wdoms.org/
+- TL-SG Health Collective: https://sites.google.com/view/tlsghealth/teaching-training
+- WHO CCS 2026–2030: https://iris.who.int/handle/10665/385106
+- NHSSP II 2020–2030: https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf
+- Ministry of Health document directory: https://apps.ms.gov.tl/hris/mdoc/
+- PENRUSS: https://apps.ms.gov.tl/hris/mdoc/PENRUSS_eng.pdf
+
+**§7 Service delivery and priority programmes**
+
+- WHO CCS 2026–2030: https://iris.who.int/handle/10665/385106
+- WHO NCD and facility-readiness survey 2023: https://iris.who.int/handle/10665/386866
+- pilot of a digital immunisation e-tracker: https://www.who.int/timorleste/news/detail/04-06-2026-immunization-goes-digital-in-timor-leste-with-launch-of-e-tracker
+- April 2026: https://en.tatoli.tl/2026/05/11/immunization-goes-digital-in-timor-leste/13/
+- launched on 19 July 2024: https://www.who.int/timorleste/news/detail/19-07-2024-timor-leste-launches-hpv-vaccine-for-11-14-years-girls
+- 56,350 girls aged 11–14 were vaccinated in three weeks from 23 September 2024: https://www.who.int/timorleste/news/detail/16-10-2024-timor-leste-s-rapid-hpv-vaccine-drive--over-90--girls-immunized-in-just-3-weeks
+- NHSSP II 2020–2030: https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf
+- Ministry of Health document directory: https://apps.ms.gov.tl/hris/mdoc/
+- National Health Sector Nutrition Strategic Plan 2022–2026: https://www.unicef.org/timorleste/media/4766/file/unicef%20National%20Health%20Sector%20Nutrition%20Strategic%20Plan%202022-2026%20Eng-low%20res.pdf
+- General State Budget 2026: https://www.laohamutuk.org/econ/OGE26/FinalBooks/Relatorio_ENG.pdf
+- Salendo J et al., Medicine 101(50), 2022: https://doi.org/10.1097/md.0000000000032113
+- dhis2.org Timor-Leste immunisation case study: https://dhis2.org/timor-leste-immunization/
+- Tatoli, 2021-09-29: https://en.tatoli.tl/?p=13447
+
+**§8 Who is doing what**
+
+- fongtil.org.tl: https://fongtil.org.tl/
+- facebook.com/HamutukNasaunSaudavel: https://www.facebook.com/HamutukNasaunSaudavel/
+- maluktimor.org: https://maluktimor.org/
+- saudebaemahotu.org: https://saudebaemahotu.org/
+- equity.tech: https://www.equity.tech
+- @equitechcollective: https://www.linkedin.com/company/equitechcollective
+- catalpa.io: https://catalpa.io
+- catalpa.io/contact: https://catalpa.io/contact/
+- facebook.com/PradetTimorLeste: https://www.facebook.com/PradetTimorLeste/
+- alolafoundation.org: https://www.alolafoundation.org/
+- casavidatimorleste.org: https://casavidatimorleste.org/
+- fokupers.org: https://www.fokupers.org/
+- facebook.com/EstrelaPlus: https://www.facebook.com/EstrelaPlus/
+- kliburdomin.tl: https://kliburdomin.tl/
+- hiamhealth.org: https://hiamhealth.org/
+- mariestopes.tl: https://www.mariestopes.tl/
+- facebook.com/RedeFetoTimorLeste: https://www.facebook.com/RedeFetoTimorLeste/
+- bafuturu.org: https://www.bafuturu.org/
+- belun.tl: https://www.belun.tl/
+- jus.tl: https://www.jus.tl/
+- PDF, 253pp: https://www.unfpa.org/sites/default/files/2025-03/Annexes-UNFPA%20Timor-Leste%204th%20Country%20Programme%20Evaluation%20%282021-2025%29.pdf
+
+**§8b National guidelines, policies and key documents**
+
+- apps.ms.gov.tl/dnfm/docs/: https://apps.ms.gov.tl/dnfm/docs/
+- Essential Medicines List (EMLTL 2025, approved): https://apps.ms.gov.tl/dnfm/docs/doc/EMLTL%202025,%20Approved.pdf
+- National Medicines and Health Products Policy 2025: https://apps.ms.gov.tl/dnfm/docs/doc/Timor-Leste%20National%20Medicines%20and%20Health%20Products%20Policy%202025%20.pdf
+- Antimicrobial Guidelines 2022: https://apps.ms.gov.tl/dnfm/docs/doc/Antimicrobial%20Guidelines%202022.pdf
+- Antimicrobial Guidelines 2022 (Spanish): https://apps.ms.gov.tl/dnfm/docs/doc/Antimicrobial%20Guidelines%202022%20%28Spanish%29.pdf
+- Pharmacovigilance Manuals, approved 2025: https://apps.ms.gov.tl/dnfm/docs/doc/Pharmacovigilance%20Manuals%20Approved_2025.pdf
+- National Medicines Policy 2017: https://apps.ms.gov.tl/dnfm/docs/policy/TL%20NMP_2017-ENG.pdf
+- Essential Medicines List: https://cdn.who.int/media/docs/default-source/searo/hsd/edm/essential-medicines-lists-2025-timor-leste.pdf
+- Medicines Policy: https://cdn.who.int/media/docs/default-source/searo/hsd/edm/national-medicines-and-health-products-policy-2025-timor-leste.pdf
+- Standard Treatment Guidelines for Primary Healthcare: https://apps.ms.gov.tl/dnfm/docs/guidelines/Standard%20Treatment%20Guidelines%20for%20Primary%20Healthcare%20Timor%20Leste_2010.pdf
+- Clinical guidelines for district hospitals — Chest Medicine, Cardiovascular: https://apps.ms.gov.tl/dnfm/docs/guidelines/
+- Tetum 2015: https://apps.ms.gov.tl/dnfm/docs/guidelines/Lista%20Medikamentus%20Esensial%20Timor%20Leste%20Tetum%202015.pdf
+- Tetum 2010: https://apps.ms.gov.tl/dnfm/docs/guidelines/Lista%20Medikamentus%20Esensial%20Timor%20Leste_2010_%20TETUM.pdf
+- English 2010: https://apps.ms.gov.tl/dnfm/docs/guidelines/Timor%20Leste%20Essential%20Medicines%20List_2010_%20ENGLISH.pdf
+- Via ReliefWeb: https://reliefweb.int/report/timor-leste/democratic-republic-timor-leste-ministry-health-comprehensive-tb-guidelines-national-tuberculosis-program-v-edition
+- via ReliefWeb: https://reliefweb.int/report/timor-leste/national-strategic-plan-ending-tb-2020-2024
+- WHO Timor-Leste: https://www.who.int/timorleste/publications/guidelines-for-antiretroviral-therapy--management-of-opportunistic-infections-for-children--adolescents---adults-living-with-hiv
+- National Strategic Plan for HIV, STIs and Viral Hepatitis 2022–2026: https://cdn.who.int/media/docs/default-source/timor-leste-docs/8_timor-leste-hhs-nsp_08-may-2023.pdf
+- Joint HIV/TB External Review Mission 2023: https://www.who.int/timorleste/publications/the-joint-hiv-tb-external--review-mission-2023
+- National NCD and facility-readiness survey 2023: https://iris.who.int/handle/10665/386866
+- National Health Sector Nutrition Strategic Plan 2022–2026: https://www.unicef.org/timorleste/media/4766/file/unicef%20National%20Health%20Sector%20Nutrition%20Strategic%20Plan%202022-2026%20Eng-low%20res.pdf
+- /dnfm/docs/law/: https://apps.ms.gov.tl/dnfm/docs/law/
+- English: https://apps.ms.gov.tl/dnfm/docs/law/degree/Decree%20Law%20No.122_2004_English.pdf
+- Portuguese: https://apps.ms.gov.tl/dnfm/docs/law/degree/Decreto%20Lei%20No.12_2004_Portugues.pdf
+- Lei Orgânica do Ministério da Saúde 2015: https://apps.ms.gov.tl/dnfm/docs/law/organica/Lei%20Organica%20MdS%202015.pdf
+- law/diploma/: https://apps.ms.gov.tl/dnfm/docs/law/diploma/
+- Regime de Prescrição Médica, Decree-Law No. 7/2025 of 16 April: https://apps.ms.gov.tl/dnfm/docs/doc/Regime%20de%20Prescric%CC%A7a%CC%83o%20Me%CC%81dica-DL%20n%C2%BA7-2025-16%20Abril%20%281%29.pdf
+- Decree-Law No. 3/2019 — Orgânica do Ministério da Saúde: https://apps.ms.gov.tl/dnfm/docs/doc/Decreto-Lei%20N.%C2%BA%203%20-2019%20de%205%20de%20Mar%C3%A7o%20Organica%20do%20Ministerio%20da%20Saude.pdf
+- /dnfm/docs/doc/: https://apps.ms.gov.tl/dnfm/docs/doc/
+- Health Timor-SG Resources: https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft
+
+**§10 Sources and method**
+
+- record: https://iris.who.int/handle/10665/385106
+- full text in English: https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf
+- main report, approved version: https://www.laohamutuk.org/econ/OGE26/FinalBooks/Relatorio_ENG.pdf
+- mof.gov.tl: https://www.mof.gov.tl
+- record: https://iris.who.int/handle/10665/386866
+- PDF: https://dhsprogram.com/pubs/pdf/PR165/PR165.pdf
+- PDF, 253pp: https://www.unfpa.org/sites/default/files/2025-03/Annexes-UNFPA%20Timor-Leste%204th%20Country%20Programme%20Evaluation%20%282021-2025%29.pdf
+- facebook.com/MinisteriodaSaudeTL: https://www.facebook.com/MinisteriodaSaudeTL
+
+**§12 What changed this edition**
+
+- Tatoli: https://tatoli.tl/2026/12/17/inetl-lansa-relatoriu-final-levantamentu-demografiku-no-saude-tl-2025-2026/
+- WHO Global Tuberculosis Report 2026: https://iris.who.int/server/api/core/bitstreams/726b4727-ac22-432d-96e7-563210b8fb32/content
+- Global Fund data: https://data-service.theglobalfund.org/iati/activities-xml/TLS-C-MOH
+- Health Timor-SG Resources: https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft
+
+**§13 Suggest an addition or correction**
+
+- Suggest an addition or correction: https://docs.google.com/forms/d/e/1FAIpQLSelnnVhohWkmmCZB94H0Y50TcVswLJQP0T6LwfizEKkIW17rg/viewform
 
 # Machine-readable sources, tested live
 
@@ -2104,7 +2271,7 @@ document a false disclosure would discredit everything else.
 
 ## Section 11 — Limitations
 
-(text updated 2026-12-29; NOT yet reviewed by a human)
+(text updated 2026-12-29; NOT reviewed by a human)
 
 # What this document cannot do
 
@@ -2127,7 +2294,7 @@ disclosed on the page rather than passed over silently.
 These are not oversights in this document. They are gaps in the public record for Timor-Leste.
 
 1. **No 3W ("who does what where") dataset and no health-cluster partner list.** Confirmed with a
-   positive control. The actor map in §8 exists only because it was assembled by hand.
+   positive control. The actor map in §8 was pieced together by an AI agent from separate public pages.
 2. **No current national HRH plan.** The 2020–2024 plan has expired with no published successor.
 3. **No published bed counts** for any hospital. The HNGV figure in §7 comes from a single academic
    paper, and is the only one found.
@@ -2197,7 +2364,7 @@ listed are honoured.
 
 ## Section 12 — What changed this edition
 
-(text updated 2026-12-29; NOT yet reviewed by a human)
+(text updated 2026-12-29; NOT reviewed by a human)
 
 # This edition
 
@@ -2217,12 +2384,15 @@ live on those dates.
   previously named a human reviewer, whose last review was on 25 August 2026; that claim is withdrawn.
 - **§10 Sources** — a list of every link cited on the page has been added, and direct links were added in §2–§7
   for sources that had been named without one. Links to addresses containing brackets were cut short and are fixed.
-- **§1, §3 and §5** — health-financing figures replaced with the series **WHO revised on 15 December 2026**. For
+- **§1, §3 and §5** — health-financing figures replaced with the series **WHO has since revised** (data dated 15 December 2026). For
   2023: out-of-pocket 6.99% → 15.6%, health spending 9.60% → 5.28% of GDP and US$144 → US$79 per person. The headline
   figures are now for 2024.
 - **§1, §3 and §5** — four statements based on the old figures are withdrawn: that out-of-pocket spending is the
   lowest in ASEAN, that health spending per person is mid-pack in ASEAN, that two WHO products disagree by 60%, and
   that the donor share fell from 30.7% to 15.3%.
+- **§3** — life expectancy corrected to 10th of 11 in ASEAN (it said 9th, above Laos).
+- **§3 and §7 Immunisation** — two statements had no source and wrong dates. HPV vaccine was launched on 19 July 2024
+  (not 22 July), and the immunisation e-tracker is a pilot begun in April 2026 (not a launch on 4 June). Both now cite WHO.
 - **Tetun summary** — the same figures updated, and the sentence saying an editor reviews the text removed. It is
   still an unchecked machine translation.
 
@@ -2318,7 +2488,7 @@ in the footer once published.
 
 ## Section 13 — Suggest an addition or correction
 
-(text updated 2026-12-29; NOT yet reviewed by a human)
+(text updated 2026-12-29; NOT reviewed by a human)
 
 # Tell us what we have missed or got wrong
 

@@ -78,7 +78,7 @@ function disclosure(meta, todayIso) {
         severity: 'high',
         selfDescription: 'machine-generated summary of published sources',
         headline: 'This is a machine-generated summary. No human has reviewed it.',
-        detail: 'An AI agent wrote this text from published sources and updates it. Nobody checks it before it is published, so expect some errors. Sources are cited in each section, and every link is listed in §10. Check a statement against its source before you rely on it.',
+        detail: 'An AI agent wrote this text from published sources and updates it. Nobody checks it before it is published, so expect some errors. Most statements name a source, and every cited link is listed in §10. Check a statement against its source before you rely on it.',
       };
     case 'never-reviewed':
       return {

@@ -94,6 +94,9 @@ async function fetchGho(code, countries) {
   return Object.assign({ url }, parseGho(code, await res.json(), countries));
 }
 
+/** Which of the eleven ASEAN members have no value. Ranks are only valid when this is empty. */
+function missingCountries(values) { return Object.keys(COUNTRIES).filter((c) => !values[c]); }
+
 async function main() {
   if (process.argv.includes('--show')) {
     if (!fs.existsSync(OUT)) { console.error('no cache - run without --show first'); process.exit(1); }
@@ -116,6 +119,8 @@ async function main() {
     process.stdout.write('  ' + ind.code.padEnd(20));
     try {
       const r = ind.gho ? await fetchGho(ind.gho, Object.keys(COUNTRIES)) : await fetchIndicator(ind.code);
+      const gone = missingCountries(r.values);
+      if (gone.length) throw new Error('no value for ' + gone.join(', '));
       const years = Object.values(r.values).map(v => v.year);
       const newest = Math.max(...years);
       // flag any country whose latest value trails the row's newest by more than STALE_AFTER
@@ -128,6 +133,14 @@ async function main() {
     } catch (e) {
       console.log('FAILED: ' + e.message);
     }
+  }
+
+  // All or nothing. A partial cache breaks the page build, and a missing country silently changes every
+  // rank on the page, so the last complete cache is kept instead.
+  if (indicators.length !== INDICATORS.length) {
+    console.error(`\nNOT written: only ${indicators.length}/${INDICATORS.length} indicators are complete. data/comparators.json is unchanged.`);
+    process.exitCode = 1;
+    return;
   }
 
   const pulledOn = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
@@ -189,6 +202,16 @@ if (require.main === module && process.argv.includes('--self-test')) {
   t('parseGho takes the latest year per country and skips nulls and other countries', () => {
     const r = parseGho('X', { value: [row('TLS', 2024, 15.4), row('TLS', 2023, 15.6), row('TLS', 2025, null), row('FRA', 2024, 9)] }, ['TLS']);
     eq(JSON.stringify(r.values), '{"TLS":{"value":15.4,"year":2024}}'); eq(r.updated, '2026-12-15');
+  });
+  t('a country with no value is reported, and a complete row is not', () => {
+    const full = Object.fromEntries(Object.keys(COUNTRIES).map((c) => [c, { value: 1, year: 2024 }]));
+    eq(missingCountries(full).length, 0);
+    delete full.BRN; eq(missingCountries(full).join(), 'BRN');
+  });
+  t('the cache is complete: 8 indicators, 11 countries each', () => {
+    const c = JSON.parse(fs.readFileSync(OUT, 'utf8'));
+    eq(c.indicators.length, INDICATORS.length);
+    for (const i of c.indicators) eq(missingCountries(i.values).join(), '', i.key);
   });
   t('parseGho THROWS on a bad shape, an empty answer and a duplicate year', () => {
     for (const bad of [null, {}, { value: 'x' }, { value: [] }, { value: [row('TLS', 2024, 1), row('TLS', 2024, 2)] }]) {

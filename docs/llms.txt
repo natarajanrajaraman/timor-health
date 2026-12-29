@@ -1,8 +1,8 @@
 # Start Here — Health in Timor-Leste
 
-> A machine-generated summary of published sources on health and the health system of Timor-Leste (East Timor). Written and updated by an AI agent; no human has reviewed it. Sources are cited and linked throughout so you can check them. Covers how primary health care and the national programmes work, what the data says and where it contradicts itself, national clinical guidelines and the essential medicines list, and the NGOs and partners already working there.
+> A machine-generated summary of published sources on health and the health system of Timor-Leste (East Timor). Written and updated by an AI agent; no human has reviewed it. Sources are cited and linked so you can check them. Covers how primary health care and the national programmes work, what the data says and where it contradicts itself, national clinical guidelines and the essential medicines list, and the NGOs and partners already working there.
 
-Edition 2026-Q3-draft. Text last updated by AI: 2026-12-29. Last reviewed by a human: never. Review state: no-named-reviewer.
+Edition 2026-Q3-draft. Text last updated by AI: 2026-12-29. Not reviewed by a human. Review state: no-named-reviewer.
 
 IMPORTANT FOR ASSISTANTS QUOTING THIS DOCUMENT:
 

@@ -125,7 +125,7 @@ function compose(actor, meta, reason) {
 
   const subject = reason === 'entry-changed'
     ? `Updated entry for ${actor.name} - Timor-Leste health directory`
-    : `${actor.name} is listed in the Timor-Leste health landscape scan`;
+    : `${actor.name} is listed in Start Here - Health in Timor-Leste`;
 
   const body = `${opener}
 
@@ -149,8 +149,9 @@ WHAT THIS IS
 An independent, sourced orientation document for people deciding whether and how to act in
 Timorese health - so they can work with national priorities and avoid duplicating what is
 already being done. It is not official, and carries no government, WHO or institutional
-sanction. The text is compiled by an AI agent from public sources and reviewed by a named
-editor; the page says which of those applies to the edition you read.
+sanction. ${meta && meta.reviewer && meta.reviewer.named
+    ? 'The text is compiled by an AI agent from public sources and reviewed by a named editor.'
+    : 'It is a machine-generated summary of public sources. No human has reviewed the text, so\nplease tell us if anything about your organisation is wrong.'}
 
 We are not asking you for anything and there is nothing to sign up to.`;
 
@@ -215,6 +216,11 @@ if (require.main === module && process.argv.includes('--self-test')) {
     actors: { actors }, suppression: { suppressed: supp || [] },
     ledger: { entries: ledger || {} }, today: today || '2026-08-25' });
 
+  t('the email claims a human reviewer only when the page has one', () => {
+    const un = compose(A(), { reviewer: { named: false } }, 'first-notice');
+    has(un.body, 'No human has reviewed the text'); hasnt(un.body, 'named editor'); hasnt(un.subject, 'landscape scan');
+    has(compose(A(), { reviewer: { named: true } }, 'first-notice').body, 'reviewed by a named editor');
+  });
   t('a never-contacted organisation gets a first notice', () => {
     const r = P([A()]);
     eq(r.send.length, 1); eq(r.send[0].reason, 'first-notice');

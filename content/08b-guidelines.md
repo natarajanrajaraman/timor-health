@@ -118,7 +118,7 @@ In [`/dnfm/docs/law/`](https://apps.ms.gov.tl/dnfm/docs/law/), across four subdi
 - **[Lei Orgânica do Ministério da Saúde 2015](https://apps.ms.gov.tl/dnfm/docs/law/organica/Lei%20Organica%20MdS%202015.pdf)**
 - **Ministerial Diplomas** on medicine classification and prescription, pharmacy licensing and
   pharmaceutical activity fees — in [`law/diploma/`](https://apps.ms.gov.tl/dnfm/docs/law/diploma/)
-- **[Regime de Prescrição Médica, Decree-Law No. 7/2025 of 16 April](https://apps.ms.gov.tl/dnfm/docs/doc/Regime%20de%20Prescri%C3%A7%C3%A3o%20M%C3%A9dica-DL%20n%C2%BA7-2025-16%20Abril%20%281%29.pdf)** — the current prescribing regime
+- **[Regime de Prescrição Médica, Decree-Law No. 7/2025 of 16 April](https://apps.ms.gov.tl/dnfm/docs/doc/Regime%20de%20Prescric%CC%A7a%CC%83o%20Me%CC%81dica-DL%20n%C2%BA7-2025-16%20Abril%20%281%29.pdf)** — the current prescribing regime
 - **[Decree-Law No. 3/2019 — Orgânica do Ministério da Saúde](https://apps.ms.gov.tl/dnfm/docs/doc/Decreto-Lei%20N.%C2%BA%203%20-2019%20de%205%20de%20Mar%C3%A7o%20Organica%20do%20Ministerio%20da%20Saude.pdf)**
 
 ⚠️ Most law is published in **Portuguese only**. Note also that §4 gives the Ministry's current organic

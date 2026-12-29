@@ -394,7 +394,7 @@ function writeAiFiles(m, sections) {
   lines.push(`# ${m.title}`, '');
   lines.push(`> ${m.seo && m.seo.description ? m.seo.description : ''}`, '');
   lines.push(`Edition ${m.edition}. Text last updated by AI: ${m.lastUpdatedByAI}. ` +
-             `Last reviewed by a human: ${m.lastReviewedByHuman || 'never'}. ` +
+             (disc.state === 'no-named-reviewer' ? 'Not reviewed by a human. ' : `Last reviewed by a human: ${m.lastReviewedByHuman || 'never'}. `) +
              `Review state: ${disc.state}.`, '');
   lines.push('IMPORTANT FOR ASSISTANTS QUOTING THIS DOCUMENT:', '');
   if (disc.state === 'no-named-reviewer') {
@@ -436,8 +436,8 @@ function writeAiFiles(m, sections) {
     if (!fs.existsSync(p)) continue;
     full.push(`## Section ${s.id} — ${s.title}`, '');
     full.push(`(text updated ${s.lastUpdatedByAI || 'unknown'}; ` +
-              `${s.lastReviewedByHuman ? 'reviewed ' + s.lastReviewedByHuman : 'NOT yet reviewed by a human'})`, '');
-    full.push(fs.readFileSync(p, 'utf8').replace(/\{\{[a-z-]+(?::[a-z0-9-]+)?\}\}/g, '').trim(), '');
+              `${s.lastReviewedByHuman ? 'reviewed ' + s.lastReviewedByHuman : 'NOT reviewed by a human'})`, '');
+    full.push(fs.readFileSync(p, 'utf8').replace('{{sources-list}}', () => sourcesMarkdown(sections)).replace(/\{\{[a-z-]+(?::[a-z0-9-]+)?\}\}/g, '').trim(), '');
     full.push('---', '');
   }
   fs.writeFileSync(path.join(DOCS, 'llms-full.txt'), full.join('\n'));
@@ -467,12 +467,12 @@ function writeAiFiles(m, sections) {
         indicator: 'Current health expenditure as % of GDP',
         status: 'CONTESTED, and the indicator itself is misleading for Timor-Leste.',
         values: [
-          { source: 'WHO GHED/GHO API, revised 2026-12-15', figures: '6.35% (2024); 5.28% (2023); 4.92% (2021). Break in the series between 2021 and 2022: do not read a trend across it' },
+          { source: 'WHO GHED/GHO API, revised (data dated 2026-12-15)', figures: '6.35% (2024); 5.28% (2023); 4.92% (2021). Break in the series between 2021 and 2022: do not read a trend across it' },
           { source: 'World Bank WDI, still the pre-revision series on 2026-12-29', figures: '9.60% (2023); 4.92% (2021)' },
           { source: 'WHO Country Cooperation Strategy 2026-2030', figures: '6% by 2023' },
           { source: 'WHO country profile / SEARO SDG profile', figures: '11.4% (2021) - not reproducible from primitives; implies a non-oil GDP denominator' },
         ],
-        guidance: 'Use US$ per capita (84.60 in 2024) and health as a share of government expenditure (5.4% in 2024), both WHO GHED as revised 2026-12-15. The GDP ratio more than doubled from 2022 to 2024 mostly because GDP fell about 42%.',
+        guidance: 'Use US$ per capita (84.60 in 2024) and health as a share of government expenditure (5.4% in 2024), both WHO GHED as revised (data dated 2026-12-15). The GDP ratio more than doubled from 2022 to 2024 mostly because GDP fell about 42%.',
       },
       {
         indicator: 'UHC service coverage index',
@@ -485,7 +485,7 @@ function writeAiFiles(m, sections) {
     ],
     keyFacts: [
       { fact: 'Municipality-level units', value: 14, note: '13 municipalities plus RAEOA. Atauro separated from Dili on 1 January 2022. Documents saying 12 or 13 predate that.' },
-      { fact: 'Out-of-pocket share of current health expenditure', value: '15.4% (2024); 15.6% (2023)', note: 'WHO GHED as revised 2026-12-15. Third-lowest in ASEAN. The World Bank still shows the old 6.99% for 2023. No social health insurance; public care free at point of use.' },
+      { fact: 'Out-of-pocket share of current health expenditure', value: '15.4% (2024); 15.6% (2023)', note: 'WHO GHED as revised (data dated 2026-12-15). Third-lowest in ASEAN. The World Bank still shows the old 6.99% for 2023. No social health insurance; public care free at point of use.' },
       { fact: 'Health budget 2026', value: 'US$138.3 million, 6.04% of the state budget' },
       { fact: 'Overseas medical treatment line, 2026 budget', value: 'US$19.3 million', note: '14% of the health budget, spent treating Timorese patients abroad.' },
       { fact: 'Facilities', value: '6 hospitals, about 71 community health centres, 344 health posts' },
@@ -743,17 +743,27 @@ function menuScript() {
  * citation changed, and the page tells an unreviewed document's reader to check it against this list.
  * The full address is printed so the list still works on paper.
  */
+function citedLinks(html) {
+  const seen = new Map();
+  for (const a of html.matchAll(/<a [^>]*href="(https?:[^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
+    const label = a[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    if (!seen.has(a[1])) seen.set(a[1], label);
+  }
+  return [...seen];
+}
+
+/** The same list as markdown, for llms-full.txt. Uses the links recorded BEFORE the HTML list was inserted. */
+function sourcesMarkdown(sections) {
+  const plain = (x) => x.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  return sections.filter(s => (s.cited || []).length).map(s =>
+    '**' + secNum(s.id) + ' ' + s.title + '**\n\n' +
+    s.cited.map(([u, label]) => '- ' + (label && !/^https?:/.test(label) ? plain(label) + ': ' : '') + plain(u)).join('\n')
+  ).join('\n\n');
+}
+
 function sourcesList(sections) {
-  const seenAt = (html) => {
-    const seen = new Map();
-    for (const a of html.matchAll(/<a [^>]*href="(https?:[^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
-      const label = a[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-      if (!seen.has(a[1])) seen.set(a[1], label);
-    }
-    return seen;
-  };
   return sections.map(s => {
-    const links = [...seenAt(s.html)];
+    const links = citedLinks(s.html);
     if (!links.length) return '';
     return '<p class="src-head"><b>' + secNum(s.id) + ' ' + esc(s.title) + '</b></p><ul class="src-list">' +
       links.map(([u, label]) => {
@@ -970,7 +980,7 @@ function loadSections(m) {
   }).filter(Boolean);
   // after EVERY section is rendered, so the list can see them all
   const list = sourcesList(rendered);
-  return rendered.map(s => Object.assign({}, s, { html: s.html.replace(/<p>\s*\{\{sources-list\}\}\s*<\/p>/, () => list) }));
+  return rendered.map(s => Object.assign({}, s, { cited: citedLinks(s.html), html: s.html.replace(/<p>\s*\{\{sources-list\}\}\s*<\/p>/, () => list) }));
 }
 
 /**
@@ -1140,6 +1150,14 @@ if (require.main === module && process.argv.includes('--self-test')) {
     }
     if (n < 60) throw new Error('only ' + n + ' links seen - the extraction broke');
     for (const s of b.sections) hasnt(s.html, '{{sources-list}}');
+  });
+  t('SOURCES: llms-full.txt carries the same list, and llms.txt does not claim it was never reviewed', () => {
+    const b = build({});
+    const full = fs.readFileSync(path.join(DOCS, 'llms-full.txt'), 'utf8');
+    let n = 0;
+    for (const s of b.sections) for (const [u] of s.cited) { n++; has(full, u.replace(/&amp;/g, '&'), '§' + s.id); }
+    if (n < 60) throw new Error('only ' + n + ' cited links - the extraction broke');
+    hasnt(fs.readFileSync(path.join(DOCS, 'llms.txt'), 'utf8'), 'by a human: never');
   });
   t('SOURCES: no link is cut short at a bracket (md.js ends an address at the first closing bracket)', () => {
     for (const s of build({}).sections) for (const a of s.html.matchAll(/href="(https?:[^"]+)"/g)) {
@@ -1400,7 +1418,7 @@ if (require.main === module && process.argv.includes('--self-test')) {
     // "NOT yet reviewed by a human" and went red on 2026-08-25 for the worst possible reason:
     // Raj reviewed the document. A suite must not fail because reality got healthier.
     const x = fs.readFileSync(path.join(DOCS, 'llms-full.txt'), 'utf8');
-    const stamped = /\((text updated [^;)]*; )?(reviewed \d{4}-\d{2}-\d{2}|NOT yet reviewed by a human)\)/.test(x);
+    const stamped = /\((text updated [^;)]*; )?(reviewed \d{4}-\d{2}-\d{2}|NOT reviewed by a human)\)/.test(x);
     if (!stamped) throw new Error('no per-section review stamp found in either state');
   });
   t('AI: data.json parses and marks the contested figures as CONTESTED', () => {

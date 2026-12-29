@@ -39,10 +39,10 @@ sharply to governance (§4) and to the approval requirements in §6.
 text and updates it. Nobody checks the wording or the figures before they are published, so expect some
 errors.
 
-**The sources are given so that you can check it yourself.** They are cited in each section, and every
-link on the page is also listed in one place in §10. Before you rely on a statement, open its source.
+**The sources are given so that you can check it yourself.** Most statements name one, and every
+cited link is also listed in one place in §10. Before you rely on a statement, open its source.
 
-Refreshed roughly **every 90 days**. Numeric indicators are re-pulled from source APIs each cycle
+Refreshed roughly **every 90 days**. The main numeric indicators are re-pulled from source APIs each cycle
 rather than recalled; cited pages are re-fetched and compared rather than pinged. §10 explains why
 both distinctions turned out to matter.
 

@@ -178,7 +178,7 @@
     {
       "id": "09",
       "title": "Gaps and opportunities",
-      "reason": "Omitted from this edition. Assessing where partners are most needed is human judgement rather than sourced AI description, and will carry a named author when it appears. Everything in this edition traces to a citable source.",
+      "reason": "Omitted from this edition. Assessing where partners are most needed is human judgement rather than sourced AI description, and will carry a named author when it appears.",
       "renderNotice": true
     }
   ],
@@ -191,7 +191,7 @@
   "seo": {
     "$comment": "Search terms the intended audience actually types. Used for the description, the JSON-LD keywords and the about[] topics - NEVER stuffed into visible body text, which Google penalises and which would wreck the prose. The real SEO here is a specific title, an honest description, structured data and a crawlable page.",
     "titleFull": "Start Here — Health in Timor-Leste: the system, the data, and who is already working",
-    "description": "A machine-generated summary of published sources on health and the health system of Timor-Leste (East Timor). Written and updated by an AI agent; no human has reviewed it. Sources are cited and linked throughout so you can check them. Covers how primary health care and the national programmes work, what the data says and where it contradicts itself, national clinical guidelines and the essential medicines list, and the NGOs and partners already working there.",
+    "description": "A machine-generated summary of published sources on health and the health system of Timor-Leste (East Timor). Written and updated by an AI agent; no human has reviewed it. Sources are cited and linked so you can check them. Covers how primary health care and the national programmes work, what the data says and where it contradicts itself, national clinical guidelines and the essential medicines list, and the NGOs and partners already working there.",
     "keywords": [
       "Timor-Leste health",
       "East Timor health",

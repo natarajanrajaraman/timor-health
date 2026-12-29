@@ -13,7 +13,9 @@ The split is deliberate: **judgement is done by an AI agent, publication is done
 script.** The agent can propose text; it cannot publish. ⚠️ **No human reviews the text in between.** The
 automated checks catch some errors, not all of them.
 
-**The numeric spine is re-pulled from source APIs each cycle rather than recalled.** This is not
+**The main numeric indicators are re-pulled from source APIs each cycle rather than recalled.** Other figures
+(in §5: the government and donor shares, GDP, and the median across all countries) were read from the same APIs
+on the date shown and are not re-pulled automatically. This is not
 fastidiousness — see the two documented cases below where a recalled or copied number was wrong.
 
 # Primary sources

@@ -102,8 +102,9 @@ successor malaria grant appeared there as of 28 December 2026.
 - **Child vaccination coverage under 1 year: 83%** (National coverage evaluation survey, 2023),
   against a CCS target of ≥90%.
 - A national supplementary immunisation activity raised coverage from **86% to 95%**, tracked in DHIS2.
-- **HPV vaccination rolled out from 22 July 2024**, targeting **61,374 girls aged 11–14**.
-- A **digital immunisation e-tracker launched 4 June 2026**.
+- **HPV vaccine** was [launched on 19 July 2024](https://www.who.int/timorleste/news/detail/19-07-2024-timor-leste-launches-hpv-vaccine-for-11-14-years-girls); [56,350 girls aged 11–14 were vaccinated in three weeks from 23 September 2024](https://www.who.int/timorleste/news/detail/16-10-2024-timor-leste-s-rapid-hpv-vaccine-drive--over-90--girls-immunized-in-just-3-weeks),
+  against a target of 62,000.
+- A [pilot of a digital immunisation e-tracker](https://www.who.int/timorleste/news/detail/04-06-2026-immunization-goes-digital-in-timor-leste-with-launch-of-e-tracker) began in [April 2026](https://en.tatoli.tl/2026/05/11/immunization-goes-digital-in-timor-leste/13/).
 
 Immunisation is one of the better-instrumented parts of the system and one of the clearer recent
 success stories.
@@ -124,8 +125,8 @@ US$19/kg to **US$50/kg**, and alcohol from US$4.45/litre to **US$8.9/litre** (CC
 
 # Overall — and where Timor-Leste stands in its region
 
-- **Life expectancy: 67.9 years** (World Bank, data through 2024) — 9th of the 11 ASEAN members,
-  above Laos and Myanmar. ⚠️ Note WHO's GHO life-expectancy indicator was last refreshed 2024-08-02
+- **Life expectancy: 67.9 years** (World Bank, data through 2024) — 10th of the 11 ASEAN members,
+  above only Myanmar. ⚠️ Note WHO's GHO life-expectancy indicator was last refreshed 2024-08-02
   and is the older of the two.
 - **UHC Service Coverage Index (SDG 3.8.1): 48** (2023, WHO GHED/GHO). ⚠️ WHO's own CCS gives **52**
   for the same measure — a second internal WHO inconsistency, alongside the financing one in §5.

@@ -453,7 +453,7 @@ const CHARTS = {
       ],
     }),
     note: 'The ratio more than doubled while spending per person rose by about a quarter. The rest is the denominator: <b>GDP fell about 42% in two years</b>. Benchmark on <b>US$ per capita</b> and on <b>health as a share of government expenditure</b> instead. The chart starts in 2022 because WHO&rsquo;s December 2026 revision left a break in the series between 2021 and 2022.',
-    source: '<a href="https://ghoapi.azureedge.net/api/GHED_CHEGDP_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27">WHO Global Health Expenditure Database</a>, revised 2026-12-15, queried 2026-12-29. Totals are per-person spending multiplied by <a href="https://api.worldbank.org/v2/country/TLS/indicator/SP.POP.TOTL?format=json">World Bank population</a>.',
+    source: '<a href="https://ghoapi.azureedge.net/api/GHED_CHEGDP_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27">WHO Global Health Expenditure Database</a>, revised (data dated 2026-12-15), queried 2026-12-29. Totals are per-person spending multiplied by <a href="https://api.worldbank.org/v2/country/TLS/indicator/SP.POP.TOTL?format=json">World Bank population</a>.',
   }),
 
   'financing-shares': () => figure({
@@ -471,7 +471,7 @@ const CHARTS = {
         ],
       }),
     note: 'There is <b>no social health insurance</b>, and public care is free at the point of use. <b>If your design assumes user fees, co-payments or reimbursement, it does not fit this country.</b> WHO attributes the small remainder to external funding, a figure that looks too low (see above).',
-    source: 'WHO Global Health Expenditure Database, revised 2026-12-15, queried 2026-12-29: <a href="https://ghoapi.azureedge.net/api/GHED_GGHE-DCHE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27">government share</a>, <a href="https://ghoapi.azureedge.net/api/GHED_OOPSCHE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27">out-of-pocket share</a>.',
+    source: 'WHO Global Health Expenditure Database, revised (data dated 2026-12-15), queried 2026-12-29: <a href="https://ghoapi.azureedge.net/api/GHED_GGHE-DCHE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27">government share</a>, <a href="https://ghoapi.azureedge.net/api/GHED_OOPSCHE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27">out-of-pocket share</a>.',
   }),
 
   'budget-2026': () => figure({

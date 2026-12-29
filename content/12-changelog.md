@@ -16,12 +16,15 @@ live on those dates.
   previously named a human reviewer, whose last review was on 25 August 2026; that claim is withdrawn.
 - **§10 Sources** — a list of every link cited on the page has been added, and direct links were added in §2–§7
   for sources that had been named without one. Links to addresses containing brackets were cut short and are fixed.
-- **§1, §3 and §5** — health-financing figures replaced with the series **WHO revised on 15 December 2026**. For
+- **§1, §3 and §5** — health-financing figures replaced with the series **WHO has since revised** (data dated 15 December 2026). For
   2023: out-of-pocket 6.99% → 15.6%, health spending 9.60% → 5.28% of GDP and US$144 → US$79 per person. The headline
   figures are now for 2024.
 - **§1, §3 and §5** — four statements based on the old figures are withdrawn: that out-of-pocket spending is the
   lowest in ASEAN, that health spending per person is mid-pack in ASEAN, that two WHO products disagree by 60%, and
   that the donor share fell from 30.7% to 15.3%.
+- **§3** — life expectancy corrected to 10th of 11 in ASEAN (it said 9th, above Laos).
+- **§3 and §7 Immunisation** — two statements had no source and wrong dates. HPV vaccine was launched on 19 July 2024
+  (not 22 July), and the immunisation e-tracker is a pilot begun in April 2026 (not a launch on 4 June). Both now cite WHO.
 - **Tetun summary** — the same figures updated, and the sentence saying an editor reviews the text removed. It is
   still an unchecked machine translation.
 

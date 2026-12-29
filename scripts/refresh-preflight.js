@@ -307,6 +307,14 @@ function buildBrief(meta, verdict, results) {
   L.push((results.data && results.data.out ? results.data.out : 'pull-data FAILED — figures are unchecked').trim());
   L.push('```');
   L.push('');
+  if (results.comparators) {
+    L.push('## ASEAN comparators');
+    if (!results.comparators.ok) L.push('⚠️ The comparator pull FAILED. The charts still use the last complete pull; do not treat the ranks as re-checked.');
+    L.push('```');
+    L.push((results.comparators.out || 'no output').trim());
+    L.push('```');
+    L.push('');
+  }
   L.push('## Archive');
   L.push('```');
   L.push((results.archive && results.archive.out ? results.archive.out : 'archive step not run').trim());

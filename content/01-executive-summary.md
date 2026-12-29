@@ -23,8 +23,8 @@ the series in December 2026. §5.
 happened because **GDP fell by about 42%**. Use **US$ per capita** (US$85 in 2024) and **health as a share of
 government expenditure** (5.4%) instead. §5.
 
-**3. Two versions of the financing figures are in circulation.** On 15 December 2026 WHO cut its estimates of
-health spending from 2022 onwards by about half or more; **the World Bank still shows the old figures**. For 2023,
+**3. Two versions of the financing figures are in circulation.** WHO data dated 15 December 2026 cut its estimates
+of health spending from 2022 onwards by about half or more; **the World Bank still showed the old figures on 29 December**. For 2023,
 WHO now gives US$79 per person and the World Bank US$144. The years before 2022 barely changed, so **do not
 read a trend across 2021 and 2022**. §5 sets out both versions.
 
@@ -47,8 +47,8 @@ is not absence of an institution** — a pattern that repeats throughout. ⚠️
 the real one in search, and one of them is **Portugal's** health ministry. §4.
 
 **7. There is no "who does what where" dataset for Timor-Leste** and no health-cluster partner list,
-because the country is not an active humanitarian-cluster operation. The actor map in §8 had to be
-built by hand and is maintained by hand. It is the least complete and most valuable section here.
+because the country is not an active humanitarian-cluster operation. The actor map in §8 was
+therefore pieced together by an AI agent from separate public pages. It is the least complete section here.
 
 **8. The binding workforce constraint is postgraduate and distributional, not headcount.** Workforce
 density is **mid-pack for ASEAN** — ahead of Thailand and Indonesia on physicians per person. Six

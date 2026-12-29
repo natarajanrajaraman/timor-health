@@ -1,11 +1,11 @@
 # ⚠️ Read this before quoting any financing figure
 
-**WHO revised its health-spending series for Timor-Leste on 15 December 2026, and the change is large.** From
+**WHO has revised its health-spending series for Timor-Leste (data dated 15 December 2026), and the change is large.** From
 2022 onwards, estimated spending is about half what WHO published before, or less, and the share households
 pay themselves is more than twice as high. **The World Bank still publishes the old figures** (checked 29 December
 2026). This document uses WHO's revised series.
 
-| 2023 | Before the revision, still shown by the World Bank | WHO, revised 15 December 2026 |
+| 2023 | Before the revision, still shown by the World Bank | WHO, revised (data dated 15 December 2026) |
 |---|---|---|
 | Health spending as % of GDP | 9.60% | **5.28%** |
 | Health spending per person | US$144 | **US$79** |
@@ -32,13 +32,13 @@ It is the standard move and it will lead you to the wrong conclusion here.
 
 The ratio more than doubled while spending per person rose by about a quarter. The rest of the change is in the
 denominator: **GDP fell by about 42% between 2022 and 2024** as oil and gas production ran down. At 6.35%,
-Timor-Leste has the highest ratio in ASEAN and the third-lowest spending per person.
+Timor-Leste has the [highest ratio](https://ghoapi.azureedge.net/api/GHED_CHEGDP_SHA2011?$filter=TimeDim%20eq%202024) in ASEAN and the third-lowest spending per person.
 
 **Use instead:**
 
 - **Current health expenditure per capita: US$84.60 (2024).**
 - **Domestic government health spending as a share of general government expenditure: 5.4% (2024)**, the
-  third-lowest in ASEAN.
+  [third-lowest in ASEAN](https://ghoapi.azureedge.net/api/GHED_GGHE-DGGE_SHA2011?$filter=TimeDim%20eq%202024).
 
 These describe effort and priority. The GDP ratio, in a petroleum economy with a collapsing
 denominator, mostly describes oil and gas.
@@ -56,8 +56,8 @@ Bank republishes WHO's series, so expect it to catch up. **Say which version you
 SEARO SDG profile both publish health expenditure at **11.4% of GDP (2021)**. WHO's own Global Health
 Observatory API returns **4.92%**, matching the World Bank.
 
-The 4.92% figure reproduces from primitives — current health expenditure per capita × population ÷ GDP
-= 4.9192%. The 11.44% figure implies a GDP denominator of about **US$1.56 billion** against an actual
+The 4.92% figure reproduces from primitives — current health expenditure per capita × population ÷ GDP ≈ 4.91%.
+The 11.44% figure implies a GDP denominator of about **US$1.56 billion** against an actual
 **US$3.63 billion** — consistent with someone having used **non-oil GDP**, a known trap in Timorese
 statistics. **Prefer the API figure; state your denominator explicitly whenever you quote a ratio.**
 
@@ -87,7 +87,7 @@ measure of donor dependence.**
 {{chart:financing-shares}}
 
 **Government pays for more than four-fifths of health care, and households for about 15%.** That household
-share is the third-lowest in ASEAN and about half the middle value across all countries (28.7% in 2024). It is
+share is the third-lowest in ASEAN and about half the middle value across all countries ([28.7% in 2024](https://ghoapi.azureedge.net/api/GHED_OOPSCHE_SHA2011?$filter=TimeDim%20eq%202024)). It is
 low, but about twice what the earlier 7% figure suggested. **Timor-Leste has no social health
 insurance and public care is free at the point of delivery**, funded from taxation and petroleum revenue.
 

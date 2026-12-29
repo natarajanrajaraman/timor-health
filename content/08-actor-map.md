@@ -8,7 +8,7 @@ Timor-Leste datasets, so the absence is real, not a broken search. Timor-Leste i
 humanitarian-cluster operation, so the shortcut that produces a partner map in most countries does not
 exist here.
 
-**This map was therefore built by hand and is maintained by hand.** Treat every entry as a **starting
+**An AI agent therefore pieced this map together, entry by entry, from separate public pages.** Treat every entry as a **starting
 point for enquiry**, not a verified current fact. Contact details in particular decay quickly.
 
 **If you are listed here and something is wrong — or you would rather not be listed — please use the
@@ -338,7 +338,7 @@ Global Health URL now returns 404. See §10 for why this matters more than a bro
 
 ⚠️ **IATI returns zero rows for every Timorese national NGO** — it sees donors and international NGOs
 only. La'o Hamutuk covers the donor-flows layer but stopped updating in 2021. **Neither source alone is
-sufficient**, which is a large part of why this section had to be assembled by hand.
+sufficient**, which is a large part of why this section had to be pieced together from separate public pages.
 
 # Method for this section
 

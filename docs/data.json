@@ -124,7 +124,7 @@
       "status": "CONTESTED, and the indicator itself is misleading for Timor-Leste.",
       "values": [
         {
-          "source": "WHO GHED/GHO API, revised 2026-12-15",
+          "source": "WHO GHED/GHO API, revised (data dated 2026-12-15)",
           "figures": "6.35% (2024); 5.28% (2023); 4.92% (2021). Break in the series between 2021 and 2022: do not read a trend across it"
         },
         {
@@ -140,7 +140,7 @@
           "figures": "11.4% (2021) - not reproducible from primitives; implies a non-oil GDP denominator"
         }
       ],
-      "guidance": "Use US$ per capita (84.60 in 2024) and health as a share of government expenditure (5.4% in 2024), both WHO GHED as revised 2026-12-15. The GDP ratio more than doubled from 2022 to 2024 mostly because GDP fell about 42%."
+      "guidance": "Use US$ per capita (84.60 in 2024) and health as a share of government expenditure (5.4% in 2024), both WHO GHED as revised (data dated 2026-12-15). The GDP ratio more than doubled from 2022 to 2024 mostly because GDP fell about 42%."
     },
     {
       "indicator": "UHC service coverage index",
@@ -166,7 +166,7 @@
     {
       "fact": "Out-of-pocket share of current health expenditure",
       "value": "15.4% (2024); 15.6% (2023)",
-      "note": "WHO GHED as revised 2026-12-15. Third-lowest in ASEAN. The World Bank still shows the old 6.99% for 2023. No social health insurance; public care free at point of use."
+      "note": "WHO GHED as revised (data dated 2026-12-15). Third-lowest in ASEAN. The World Bank still shows the old 6.99% for 2023. No social health insurance; public care free at point of use."
     },
     {
       "fact": "Health budget 2026",

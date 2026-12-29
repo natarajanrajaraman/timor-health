@@ -19,7 +19,7 @@ disclosed on the page rather than passed over silently.
 These are not oversights in this document. They are gaps in the public record for Timor-Leste.
 
 1. **No 3W ("who does what where") dataset and no health-cluster partner list.** Confirmed with a
-   positive control. The actor map in §8 exists only because it was assembled by hand.
+   positive control. The actor map in §8 was pieced together by an AI agent from separate public pages.
 2. **No current national HRH plan.** The 2020–2024 plan has expired with no published successor.
 3. **No published bed counts** for any hospital. The HNGV figure in §7 comes from a single academic
    paper, and is the only one found.

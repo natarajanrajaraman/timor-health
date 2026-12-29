@@ -58,6 +58,14 @@ function preflight(opts) {
     reasons.push('docs/index.html is out of date relative to content/ - run: node scripts/build.js');
   }
 
+  // 1b. The regional rank claims in the chart notes must be what the cached figures say.
+  try {
+    execFileSync(process.execPath, [path.join(__dirname, 'lib', 'charts.js'), '--self-test'],
+      { cwd: ROOT, encoding: 'utf8', stdio: 'pipe' });
+  } catch (e) {
+    reasons.push('a chart or its rank claims no longer match the data - run: node scripts/lib/charts.js --self-test');
+  }
+
   // 2. Publishing an UNREVIEWED edition is legitimate - as long as the page says so.
   //
   //    This was a REFUSAL until 2026-08-25 and that was wrong, so the reasoning is recorded rather
