@@ -313,6 +313,16 @@ function comparatorBar(indKey, opts) {
   return { svg, ind, pulled: c.pulled };
 }
 
+/** The financing comparators come from WHO, not the World Bank: see INDICATORS in pull-comparators.js. */
+function whoComparatorSource(keys) {
+  const c = comparators();
+  const inds = keys.map(k => c.indicators.find(i => i.key === k));
+  if (inds.some(i => !i || !i.gho)) throw new Error('financing comparators are not from WHO GHO - run: node scripts/pull-comparators.js');
+  return 'WHO Global Health Expenditure Database, queried ' + esc(c.pulled) + ' (' +
+    inds.map(i => '<a href="' + esc(i.endpoint) + '">' + esc(i.gho) + '</a>, WHO update of ' + esc(i.sourceUpdated)).join('; ') +
+    '). Each bar carries the year of that country&rsquo;s latest available value.';
+}
+
 function comparatorSource(parts) {
   const c = comparators();
   return 'World Bank World Development Indicators, queried ' + esc(c.pulled) + ' (' + parts + '). ' +
@@ -373,11 +383,11 @@ const CHARTS = {
       id: 'asean-oop',
       title: 'Financial protection and spending: Timor-Leste against ASEAN',
       svg: oop.svg + che.svg,
-      note: '<b>Timor-Leste has the LOWEST out-of-pocket share in ASEAN</b> - below Brunei, and under a ' +
-        'tenth of Myanmar&rsquo;s - which is the free-at-point-of-care system showing up in the money. On ' +
-        'spending per person it is 7th of 11, above Indonesia, Cambodia, Myanmar and Laos. Money is not ' +
-        'where Timor-Leste is the regional outlier; &sect;3 shows where it is.',
-      source: comparatorSource('indicators SH.XPD.OOPC.CH.ZS, SH.XPD.CHEX.PC.CD'),
+      note: '<b>Households in Timor-Leste pay the third-lowest share in ASEAN</b>, after Brunei and Thailand, ' +
+        'which fits a system that is free at the point of care. <b>Spending per person is also the ' +
+        'third-lowest</b>: only Myanmar and Laos spend less. Figures published before WHO&rsquo;s December ' +
+        '2026 revision put Timor-Leste lowest on the first measure and mid-table on the second.',
+      source: whoComparatorSource(['oop', 'cheCapita']),
     });
   },
 
@@ -389,9 +399,9 @@ const CHARTS = {
       title: 'Where Timor-Leste IS the regional outlier: child and maternal survival',
       svg: u5.svg + mmr.svg,
       note: '<b>Worst in ASEAN on both, and on under-5 mortality by a wide margin</b> - 47.6 against ' +
-        'next-worst Myanmar&rsquo;s 36.9. Set against mid-pack workforce density (&sect;6), mid-pack ' +
-        'spending and the region&rsquo;s best financial protection (&sect;5), the gap between ordinary ' +
-        'inputs and worst-in-region outcomes is itself the finding. TB incidence (&sect;3) is second ' +
+        'next-worst Myanmar&rsquo;s 36.9. Workforce density is mid-pack (&sect;6), but health ' +
+        'spending per person is the third-lowest in ASEAN (&sect;5). Low spending alone does not explain ' +
+        'the gap: Laos and Myanmar spend less and do better on both. TB incidence (&sect;3) is second ' +
         'only to the Philippines.',
       source: comparatorSource('indicators SH.DYN.MORT, SH.STA.MMRT'),
     });
@@ -435,33 +445,33 @@ const CHARTS = {
     title: 'Why "health spending as a share of GDP" misleads for Timor-Leste',
     svg: smallMultiples({
       id: 'fin', slot: 1,
-      aria: 'Three panels sharing 2021 to 2023. Health spending as a share of GDP rises from 4.92 to 9.60 percent. Spending per capita rises then falls. Total health spending rises then falls. The ratio rises while the dollars fall.',
+      aria: 'Three panels sharing 2022 to 2024. Health spending as a share of GDP rises from 2.88 to 6.35 percent. Spending per person rises from 67 to 85 US dollars. Total health spending rises from about 92 to 118 million US dollars. The ratio more than doubles while spending rises by about a quarter.',
       panels: [
-        { title: 'CHE as % of GDP', values: [[2021, 4.92], [2022, 7.46], [2023, 9.6]], yMin: 0, yMax: 12, fmt: v => N(v) + '%' },
-        { title: 'CHE per capita (US$)', values: [[2021, 132], [2022, 175], [2023, 144]], yMin: 0, yMax: 220, fmt: v => '$' + Math.round(v) },
-        { title: 'Total health spend (US$m)', values: [[2021, 178], [2022, 240], [2023, 200]], yMin: 0, yMax: 300, fmt: v => Math.round(v) },
+        { title: 'CHE as % of GDP', values: [[2022, 2.88], [2023, 5.28], [2024, 6.35]], yMin: 0, yMax: 10, fmt: v => N(v) + '%' },
+        { title: 'CHE per capita (US$)', values: [[2022, 67], [2023, 79], [2024, 85]], yMin: 0, yMax: 110, fmt: v => '$' + Math.round(v) },
+        { title: 'Total health spend (US$m)', values: [[2022, 92], [2023, 110], [2024, 118]], yMin: 0, yMax: 150, fmt: v => Math.round(v) },
       ],
     }),
-    note: 'The ratio nearly doubled while total spending <em>fell</em>. It moved because <b>petroleum GDP fell 43% in two years</b> - the denominator moved, not the numerator. Benchmark on <b>US$ per capita</b> and on <b>health as a share of government expenditure</b> instead.',
-    source: 'WHO Global Health Expenditure Database, queried 2026-08-24; corroborated by <a href="https://api.worldbank.org/v2/country/TLS/indicator/SH.XPD.CHEX.GD.ZS?format=json">World Bank WDI</a>.',
+    note: 'The ratio more than doubled while spending per person rose by about a quarter. The rest is the denominator: <b>GDP fell about 42% in two years</b>. Benchmark on <b>US$ per capita</b> and on <b>health as a share of government expenditure</b> instead. The chart starts in 2022 because WHO&rsquo;s December 2026 revision left a break in the series between 2021 and 2022.',
+    source: '<a href="https://ghoapi.azureedge.net/api/GHED_CHEGDP_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27">WHO Global Health Expenditure Database</a>, revised 2026-12-15, queried 2026-12-29. Totals are per-person spending multiplied by <a href="https://api.worldbank.org/v2/country/TLS/indicator/SP.POP.TOTL?format=json">World Bank population</a>.',
   }),
 
   'financing-shares': () => figure({
     id: 'financing-shares',
-    title: 'Donor dependence is falling fast; out-of-pocket spending is among the lowest in the world',
-    svg: legend([{ slot: 1, label: 'External (donor) share of health spending' }, { slot: 2, label: 'Out-of-pocket share' }]) +
+    title: 'Government pays for more than four-fifths of health care; households pay about 15%',
+    svg: legend([{ slot: 1, label: 'Government share of health spending' }, { slot: 2, label: 'Out-of-pocket share' }]) +
       lineChart({
         id: 'shares', height: 260,
-        aria: 'Donor share of health spending falls from 30.7 percent in 2021 to 15.3 percent in 2023, while out-of-pocket spending stays near 6 to 7 percent.',
-        xDomain: [2020.8, 2023.2], yDomain: [0, 35], yTicks: 3, xTicks: [2021, 2022, 2023],
+        aria: 'The government share of health spending is 80.9 percent in 2022, 83.6 in 2023 and 82.9 in 2024. The out-of-pocket share is 17.4, 15.6 and 15.4 percent.',
+        xDomain: [2021.8, 2024.2], yDomain: [0, 100], yTicks: 4, xTicks: [2022, 2023, 2024],
         yFmt: v => N(v) + '%', ptFmt: v => v + '%',
         series: [
-          { slot: 1, label: 'Donor', points: [[2021, 30.67], [2022, 22.74], [2023, 15.3]] },
-          { slot: 2, label: 'Out-of-pocket', points: [[2021, 5.89], [2022, 5.48], [2023, 6.99]] },
+          { slot: 1, label: 'Government', points: [[2022, 80.9], [2023, 83.6], [2024, 82.9]] },
+          { slot: 2, label: 'Out-of-pocket', points: [[2022, 17.4], [2023, 15.6], [2024, 15.4]] },
         ],
       }),
-    note: 'Out-of-pocket spending near <b>7%</b> is the single most distinctive feature of this system, and follows directly from there being <b>no social health insurance</b> and public care being free at the point of use. <b>If your design assumes user fees, co-payments or reimbursement, it does not fit this country.</b>',
-    source: 'WHO Global Health Expenditure Database, queried 2026-08-24.',
+    note: 'There is <b>no social health insurance</b>, and public care is free at the point of use. <b>If your design assumes user fees, co-payments or reimbursement, it does not fit this country.</b> WHO attributes the small remainder to external funding, a figure that looks too low (see above).',
+    source: 'WHO Global Health Expenditure Database, revised 2026-12-15, queried 2026-12-29: <a href="https://ghoapi.azureedge.net/api/GHED_GGHE-DCHE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27">government share</a>, <a href="https://ghoapi.azureedge.net/api/GHED_OOPSCHE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27">out-of-pocket share</a>.',
   }),
 
   'budget-2026': () => figure({
@@ -480,7 +490,7 @@ const CHARTS = {
       ],
     }),
     note: 'The highlighted line is not an institution - it is <b>US$19.3m, 14% of the entire health budget, spent treating Timorese patients abroad</b>, and it is the second-largest single line in secondary and tertiary care. It is the financial expression of the workforce finding in §6: there is no domestic specialist pipeline of scale, so specialist care is bought overseas.',
-    source: 'General State Budget 2026, Book 1, IX Constitutional Government (approved version), ¶2.35-2.37 - <a href="https://www.mof.gov.tl">Ministry of Finance</a>.',
+    source: '<a href="https://www.laohamutuk.org/econ/OGE26/FinalBooks/Relatorio_ENG.pdf">General State Budget 2026, main report</a> (approved version), ¶2.35-2.37 - Ministry of Finance.',
   }),
 
   'facility-tiers': () => figure({
@@ -570,9 +580,25 @@ if (require.main === module && process.argv.includes('--self-test')) {
     has(h, 'more than 5 years older', 'the source line must explain the star');
   });
   t('ASEAN: source line carries the pull date and the exact indicator codes', () => {
-    const h = render('asean-oop');
+    const h = render('asean-workforce');
     has(h, 'World Bank World Development Indicators, queried 20');
-    has(h, 'SH.XPD.OOPC.CH.ZS');
+    has(h, 'SH.MED.PHYS.ZS');
+  });
+  t('ASEAN: the financing comparators are WHO GHO figures, and say so with the date WHO updated them', () => {
+    const h = render('asean-oop');
+    has(h, 'WHO Global Health Expenditure Database, queried 20');
+    has(h, 'GHED_OOPSCHE_SHA2011');
+    has(h, 'WHO update of 20');
+    if (h.includes('World Bank')) throw new Error('asean-oop must not credit the World Bank');
+  });
+  t('ASEAN: the rank claims written into the notes are what the cache says', () => {
+    const at = (k) => comparators().indicators.find(i => i.key === k).values;
+    const lower = (k) => Object.values(at(k)).filter(v => v.value < at(k).TLS.value).length;
+    const lowerIsos = (k) => Object.entries(at(k)).filter(([, v]) => v.value < at(k).TLS.value).map(([i]) => i).sort().join();
+    eq(lowerIsos('oop'), 'BRN,THA', 'out-of-pocket: third-lowest after Brunei and Thailand');
+    eq(lowerIsos('cheCapita'), 'LAO,MMR', 'per person: only Laos and Myanmar spend less');
+    eq(lower('u5mr'), 10, 'worst under-5 mortality');
+    eq(lower('mmr'), 10, 'worst maternal mortality');
   });
   t('every registered chart renders without throwing', () => {
     for (const id of ids()) { const s = render(id); if (!s || s.length < 200) throw new Error(id + ' produced nothing'); }

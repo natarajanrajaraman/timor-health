@@ -37,6 +37,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { fetchGho } = require('./pull-comparators');
 
 const ROOT = path.join(__dirname, '..');
 const DATA = path.join(ROOT, 'data');
@@ -56,9 +57,10 @@ const INDICATORS = [
   { code: 'SH.DYN.MORT',        key: 'u5mr',        label: 'Under-5 mortality per 1,000 live births',      dp: 1 },
   { code: 'SH.STA.MMRT',        key: 'mmr',         label: 'Maternal mortality per 100,000 live births',   dp: 0 },
   { code: 'SH.TBS.INCD',        key: 'tb',          label: 'Tuberculosis incidence per 100,000',           dp: 0 },
-  { code: 'SH.XPD.CHEX.GD.ZS',  key: 'cheGdp',      label: 'Current health expenditure (% of GDP)',        dp: 1 },
-  { code: 'SH.XPD.CHEX.PC.CD',  key: 'cheCapita',   label: 'Health spending per person (US$)',             dp: 0 },
-  { code: 'SH.XPD.OOPC.CH.ZS',  key: 'oop',         label: 'Out-of-pocket share of health spending (%)',   dp: 1 },
+  // `gho`: pulled from WHO, which owns this series; the World Bank republishes it late (see pull-comparators.js).
+  { code: 'SH.XPD.CHEX.GD.ZS',  gho: 'GHED_CHEGDP_SHA2011',    key: 'cheGdp',    label: 'Current health expenditure (% of GDP)',      dp: 2 },
+  { code: 'SH.XPD.CHEX.PC.CD',  gho: 'GHED_CHE_pc_US_SHA2011', key: 'cheCapita', label: 'Health spending per person (US$)',           dp: 0 },
+  { code: 'SH.XPD.OOPC.CH.ZS',  gho: 'GHED_OOPSCHE_SHA2011',   key: 'oop',       label: 'Out-of-pocket share of health spending (%)', dp: 1 },
   { code: 'SH.MED.PHYS.ZS',     key: 'physicians',  label: 'Physicians per 1,000 people',                  dp: 2 },
   { code: 'SH.MED.NUMW.P3',     key: 'nurses',      label: 'Nurses and midwives per 1,000 people',         dp: 2 },
   { code: 'SH.STA.STNT.ZS',     key: 'stunting',    label: 'Stunting, under-5 (%)',                        dp: 1 },
@@ -80,6 +82,14 @@ async function fetchIndicator(code) {
   if (rows.length === 0) return { value: null, year: null, url };
   const row = rows[0];
   return { value: Number(row.value), year: String(row.date), url };
+}
+
+/** One indicator, from the source that owns it. */
+async function pullOne(ind) {
+  if (!ind.gho) return fetchIndicator(ind.code);
+  const r = await fetchGho(ind.gho, [ISO3]);
+  const v = r.values[ISO3];
+  return { value: v.value, year: String(v.year), url: r.url, sourceUpdated: r.updated };
 }
 
 /** Find every number in the prose that looks like it states this indicator, for drift checking. */
@@ -138,7 +148,7 @@ async function run(argv) {
   for (const ind of INDICATORS) {
     // Sequential on purpose: this is 12 requests once a quarter, and a burst against a public API
     // for no reason is bad manners. Any throw aborts the whole pull - see the header note.
-    const got = await fetchIndicator(ind.code);
+    const got = await pullOne(ind);
     results.push({ ...ind, ...got });
   }
 
@@ -158,7 +168,7 @@ async function run(argv) {
     $comment: 'Written by scripts/pull-data.js. Values are PULLED, never recalled. Year is per indicator.',
     country: ISO3,
     pulledOn: new Date().toISOString().slice(0, 10),
-    source: 'World Bank Indicators API v2 (mrnev=1: most recent non-empty value)',
+    source: 'World Bank Indicators API v2 (mrnev=1: most recent non-empty value); WHO GHO API for the indicators that carry a gho code',
     indicators: results,
   };
   fs.mkdirSync(DATA, { recursive: true });
@@ -207,6 +217,9 @@ function selfTest() {
     new Set(INDICATORS.map((i) => i.key)).size === INDICATORS.length);
   t('every indicator has a World-Bank-shaped code',
     INDICATORS.every((i) => /^[A-Z]{2}\.[A-Z0-9.]+$/.test(i.code)));
+
+  t('the three health-expenditure indicators are pulled from WHO, not the World Bank',
+    ['cheGdp', 'cheCapita', 'oop'].every((k) => /^GHED_/.test(INDICATORS.find((i) => i.key === k).gho || '')));
 
   const texts = { 'a.md': 'Life expectancy is 68.3 years and the population is 1,400,000 people.' };
   t('proseMentions finds a decimal figure at stated precision', proseMentions(texts, 68.3, 1));

@@ -1,5 +1,8 @@
 # What this document cannot do
 
+**It is written by a machine and no human has reviewed it.** Expect some errors of fact and emphasis. Check a
+statement against its source before you rely on it; §10 lists every link.
+
 **It has no official standing.** Nothing here is endorsed by the Ministry of Health, WHO, or any
 government or institution. It is a private compilation of public sources.
 
@@ -41,8 +44,9 @@ Where authoritative sources disagree, this document reports the disagreement rat
 
 - **Skilled birth attendance moves in opposite directions** depending on whether you use the routine
   information system or the household survey (§3). Unresolved, and arguably the most useful thing here.
-- **Two WHO products disagree on health expenditure by roughly 60%**, and a third widely-circulated WHO
-  figure cannot be reproduced from any published primitive (§5).
+- **WHO and the World Bank publish different health-spending figures from 2022 onwards**, since WHO revised its
+  series in December 2026, and one widely-circulated WHO figure for 2021 cannot be reproduced (§5).
+- **WHO's revised donor share is lower than one donor's own disbursement records imply** (§5).
 - **WHO's own UHC service coverage index differs between products** — 48 in the Observatory, 52 in the
   Country Cooperation Strategy (§3).
 - **Level-III community health centre counts differ between two WHO sources** — 9 or 10 (§7).
@@ -65,19 +69,14 @@ Where authoritative sources disagree, this document reports the disagreement rat
 
 # On the translation
 
-The executive summary is provided in **Tetun by machine translation** and is labelled as such. The named
-editor reviews the English text and **does not certify the Tetun**. Where precision matters, use the
-English and consult a human translator.
+The executive summary is provided in **Tetun by machine translation** and is labelled as such. **No
+Tetun speaker has checked it.** Where precision matters, use the English and consult a human translator.
 
 # On the review status
 
-Read the banner at the top of the page. It states whether this edition has been reviewed by the named
-editor, and **flags in words when the text has changed since that review** — which is a normal state for
-this document, not an exceptional one, because updates are permitted to land between reviews.
-
-⚠️ **If that banner says no human has reviewed this edition, then the honest description of what you are
-reading is an automated compilation of cited sources — and the document says so itself rather than
-continuing to call itself a landscape scan.**
+**No human has reviewed this document.** The banner at the top of the page says so, and is generated from the
+document's own metadata. Because of that, the document describes itself as a machine-generated summary of
+published sources, and not as a landscape scan or a review.
 
 # Corrections
 

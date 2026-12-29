@@ -100,7 +100,7 @@ FMGE/NEXT and ECFMG.
   **Anyone considering study there should verify directly with WDOMS and with their own national
   medical regulator, not with an agent.**
 
-**Why this belongs in a landscape scan at all:** a faculty recruiting foreign fee-paying students
+**Why this belongs in this document at all:** a faculty recruiting foreign fee-paying students
 produces graduates who overwhelmingly leave. **A partner planning a workforce intervention off the
 gross output figure will over-estimate domestic supply.** The distinction is stated here; it is not
 quantified, because the numbers needed to quantify it are not published.
@@ -162,15 +162,15 @@ facilities and infrastructure upgrades has been minimal."*
 
 # Sources for this section
 
-- **World Directory of Medical Schools**, `search.wdoms.org` — queried live 2026-08-25. Timor-Leste
+- **[World Directory of Medical Schools](https://search.wdoms.org/)** — queried live 2026-08-25. Timor-Leste
   country code 771. ⚠️ No documented public API; the query used is an undocumented form endpoint and is
   suitable for supervised quarterly refresh only.
 - **WHO Global Health Observatory / National Health Workforce Accounts** — `ghoapi.azureedge.net`,
   country-reported, annual.
 - **[WHO CCS 2026–2030](https://iris.who.int/handle/10665/385106)** §2.3.3 — density, the six institutions, the 800+ figure, distribution,
   the First National Training Policy.
-- **NHSSP II 2020–2030** — the Cuban Brigade, degree fields, the postgraduate constraint.
-- **[Ministry of Health document directory](https://apps.ms.gov.tl/hris/mdoc/)** — PENRUSS, the HR organogram, career structure,
+- **[NHSSP II 2020–2030](https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf)** — the Cuban Brigade, degree fields, the postgraduate constraint.
+- **[Ministry of Health document directory](https://apps.ms.gov.tl/hris/mdoc/)** — [PENRUSS](https://apps.ms.gov.tl/hris/mdoc/PENRUSS_eng.pdf), the HR organogram, career structure,
   scholarship manual (English and Tetun).
-- **Government of Timor-Leste**, 2010-07-09 — historic overseas training cohorts.
+- **Government of Timor-Leste**, 2010-07-09 — historic overseas training cohorts. ⚠️ No working link found.
 - **TL-SG Health Collective** — the INSP-TL approval gate and in-service training format.

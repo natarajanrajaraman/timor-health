@@ -12,7 +12,7 @@ the loop. Never a cron, never headless: a blocked source needs a human in a brow
    is stashed with a `REFUSED` subject, never committed and never lost. Enforced by
    `scripts/refresh-change.js commit`, which re-runs the whole gate itself.
 2. **The Tetun summary `content/01b-executive-summary-tet.md` is frozen** until a native speaker checks it (Raj
-   picks who). Findings for it are carried to the summary as `tetunCarried`; the gate refuses any change to it.
+   picks who). The one exception so far: Raj had its figures updated by hand on 2026-12-29. Findings for it are carried to the summary as `tetunCarried`; the gate refuses any change to it.
 3. **No DOI this cycle** — `conceptDoi` stays null. The gate refuses any `_meta.json` change except the
    `lastUpdatedByAI` stamps.
 4. **Researchers read only reader suggestions Raj has accepted** into `data/suggestions.json` — never the form
@@ -109,10 +109,11 @@ node scripts/publish.js --apply    # the ONLY publisher: commits docs and pushes
 node scripts/archive.js            # Wayback snapshot of the edition just shipped, read back to verify
 ```
 
-If you have reviewed the changed sections, set `lastReviewedByHuman` (top level and per section) yourself before
-`build.js` — the writer may never touch it, so the amber "changed since review" banner stays until you do.
+The page is published as a machine-generated summary with no human review (`reviewer.named` is false, Raj 2026-12-29),
+so no review step is needed before publishing. To go back to a reviewed edition, set `reviewer.named` to true and `lastReviewedByHuman` (top level and per section) yourself before
+`build.js` — the writer may never touch either.
 Renaming the edition (e.g. `2026-Q4`) and its changelog heading is also yours.
-*Done when* `curl -sL https://natarajanrajaraman.github.io/timor-health/ | grep -c "named editor"` prints `1`
+*Done when* `curl -sL https://natarajanrajaraman.github.io/timor-health/ | grep -c "No human has reviewed it"` prints a number above 0
 and `node scripts/refresh-preflight.js --status` shows the next due date 90 days out.
 
 ### 8. Close the loop

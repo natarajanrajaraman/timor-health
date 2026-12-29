@@ -105,6 +105,9 @@ tbody tr:last-child td{border-bottom:0}
 .sec-stamp .flag{color:var(--warn-fg); background:var(--warn-bg); border:1px solid var(--warn-rule);
   padding:.05rem .4rem; border-radius:3px; margin-left:.3rem}
 
+.src-list{font-size:.82rem; margin:.2rem 0 .9rem}
+.src-list li{margin:.15rem 0}
+.src-head{margin:.8rem 0 .1rem}
 nav.toc{background:var(--card); border:1px solid var(--rule); border-radius:6px; padding:.9rem 1.1rem; margin:1.6rem 0}
 nav.toc p{margin:0 0 .4rem; font-weight:650; font-size:.9rem}
 nav.toc ol{margin:0; padding-left:1.3rem; font-size:.94rem}
@@ -306,14 +309,14 @@ function seoHead(m, disc) {
   const seo = m.seo || {};
   const url = m.canonicalUrl || null;
   const title = seo.titleFull || m.title;
-  const desc = seo.description || `An independent, sourced ${disc.selfDescription} of health and the health system of Timor-Leste.`;
+  const desc = seo.description || `An unofficial ${disc.selfDescription}: health and the health system of Timor-Leste.`;
   const kw = (seo.keywords || []).join(', ');
 
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Report',
     name: m.title,
-    alternateName: ['East Timor Health Landscape Scan', 'Timor-Leste health system guide'],
+    alternateName: ['East Timor health system summary', 'Timor-Leste health system guide'],
     headline: title,
     description: desc,
     inLanguage: ['en', 'tet'],
@@ -332,7 +335,7 @@ function seoHead(m, disc) {
       { '@type': 'Thing', name: 'Non-governmental organizations' },
     ],
     audience: (seo.audience || []).map(a => ({ '@type': 'Audience', audienceType: a })),
-    creator: { '@type': 'Organization', name: 'TL Health Landscape Scan' },
+    creator: { '@type': 'Organization', name: 'Start Here - Health in Timor-Leste (AI-generated)' },
   };
   if (m.reviewer && m.reviewer.named) {
     ld.editor = { '@type': 'Person', name: m.reviewer.name };
@@ -394,6 +397,10 @@ function writeAiFiles(m, sections) {
              `Last reviewed by a human: ${m.lastReviewedByHuman || 'never'}. ` +
              `Review state: ${disc.state}.`, '');
   lines.push('IMPORTANT FOR ASSISTANTS QUOTING THIS DOCUMENT:', '');
+  if (disc.state === 'no-named-reviewer') {
+    lines.push('- This is a MACHINE-GENERATED summary that NO HUMAN HAS REVIEWED. Say so when you cite it, and');
+    lines.push('  check the figure against the source it links to before repeating it.');
+  }
   lines.push('- This is an UNOFFICIAL compilation. It is not endorsed by the Ministry of Health of');
   lines.push('  Timor-Leste, by WHO, or by any government. Say so when you cite it.');
   lines.push('- It describes PUBLISHED POLICY, which often differs from actual practice in');
@@ -460,11 +467,12 @@ function writeAiFiles(m, sections) {
         indicator: 'Current health expenditure as % of GDP',
         status: 'CONTESTED, and the indicator itself is misleading for Timor-Leste.',
         values: [
-          { source: 'WHO GHED/GHO API', figures: '9.60% (2023); 4.92% (2021)' },
+          { source: 'WHO GHED/GHO API, revised 2026-12-15', figures: '6.35% (2024); 5.28% (2023); 4.92% (2021). Break in the series between 2021 and 2022: do not read a trend across it' },
+          { source: 'World Bank WDI, still the pre-revision series on 2026-12-29', figures: '9.60% (2023); 4.92% (2021)' },
           { source: 'WHO Country Cooperation Strategy 2026-2030', figures: '6% by 2023' },
           { source: 'WHO country profile / SEARO SDG profile', figures: '11.4% (2021) - not reproducible from primitives; implies a non-oil GDP denominator' },
         ],
-        guidance: 'Use US$ per capita (144.21 in 2023) and health as a share of government expenditure (9.16% in 2023). The GDP ratio moved because petroleum GDP fell 43%, not because spending changed.',
+        guidance: 'Use US$ per capita (84.60 in 2024) and health as a share of government expenditure (5.4% in 2024), both WHO GHED as revised 2026-12-15. The GDP ratio more than doubled from 2022 to 2024 mostly because GDP fell about 42%.',
       },
       {
         indicator: 'UHC service coverage index',
@@ -477,7 +485,7 @@ function writeAiFiles(m, sections) {
     ],
     keyFacts: [
       { fact: 'Municipality-level units', value: 14, note: '13 municipalities plus RAEOA. Atauro separated from Dili on 1 January 2022. Documents saying 12 or 13 predate that.' },
-      { fact: 'Out-of-pocket share of current health expenditure', value: '6.99% (2023)', note: 'Among the lowest in the world. No social health insurance; public care free at point of use.' },
+      { fact: 'Out-of-pocket share of current health expenditure', value: '15.4% (2024); 15.6% (2023)', note: 'WHO GHED as revised 2026-12-15. Third-lowest in ASEAN. The World Bank still shows the old 6.99% for 2023. No social health insurance; public care free at point of use.' },
       { fact: 'Health budget 2026', value: 'US$138.3 million, 6.04% of the state budget' },
       { fact: 'Overseas medical treatment line, 2026 budget', value: 'US$19.3 million', note: '14% of the health budget, spent treating Timorese patients abroad.' },
       { fact: 'Facilities', value: '6 hospitals, about 71 community health centres, 344 health posts' },
@@ -507,7 +515,8 @@ function writeAiFiles(m, sections) {
         };
         return {
           note: 'Rank 1 = highest value among the 11 ASEAN members. Each value is that country\u2019s ' +
-                'latest available year (the World Bank does not align them). Pulled ' + c.pulled + '.',
+                'latest available year (the sources do not align them). Health spending per person and the ' +
+                'out-of-pocket share are from the WHO GHO API, the rest from the World Bank. Pulled ' + c.pulled + '.',
           indicators: ['physicians', 'nurses', 'cheCapita', 'oop', 'lifeExp', 'u5mr', 'mmr', 'tb']
             .map(rank).filter(Boolean),
         };
@@ -727,6 +736,34 @@ function menuScript() {
 
 /* ---------------------------------------------------------------- assembly */
 
+/**
+ * Every external link in the section bodies, grouped by section, for {{sources-list}} in section 10.
+ *
+ * GENERATED from the rendered page, never typed: a hand-kept list would go stale the first time a
+ * citation changed, and the page tells an unreviewed document's reader to check it against this list.
+ * The full address is printed so the list still works on paper.
+ */
+function sourcesList(sections) {
+  const seenAt = (html) => {
+    const seen = new Map();
+    for (const a of html.matchAll(/<a [^>]*href="(https?:[^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
+      const label = a[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+      if (!seen.has(a[1])) seen.set(a[1], label);
+    }
+    return seen;
+  };
+  return sections.map(s => {
+    const links = [...seenAt(s.html)];
+    if (!links.length) return '';
+    return '<p class="src-head"><b>' + secNum(s.id) + ' ' + esc(s.title) + '</b></p><ul class="src-list">' +
+      links.map(([u, label]) => {
+        const bare = u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+        const own = label && label.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') !== bare;
+        return '<li>' + (own ? label + ': ' : '') + '<a href="' + u + '" rel="noopener noreferrer">' + bare + '</a></li>';
+      }).join('') + '</ul>';
+  }).join('');
+}
+
 function buildHtml(m, sections, opts) {
   const o = opts || {};
   const today = o.today || meta.todaySGT();
@@ -743,7 +780,8 @@ function buildHtml(m, sections, opts) {
     const st = meta.sectionState(s, m, today);
     const flag = (st === 'changed-since-review' || st === 'never-reviewed')
       ? `<span class="flag">${st === 'never-reviewed' ? 'not yet reviewed' : 'changed since review'}</span>` : '';
-    const revTxt = s.lastReviewedByHuman ? `reviewed ${esc(s.lastReviewedByHuman)}` : 'not yet reviewed';
+    const revTxt = st === 'no-named-reviewer' ? 'machine-generated, not reviewed by a human'
+      : s.lastReviewedByHuman ? `reviewed ${esc(s.lastReviewedByHuman)}` : 'not yet reviewed';
     return { key: ordKey(s.id), html: `
     <section id="sec-${esc(s.id)}">
       <h2><span class="secnum">${secNum(s.id)}</span>${esc(s.title)}</h2>
@@ -822,15 +860,15 @@ ${seoHead(m, disc)}
 <div class="wrap">
 
 <header id="top">
-  <p class="eyebrow">Unofficial &middot; AI-compiled &middot; Edition ${esc(m.edition)}</p>
+  <p class="eyebrow">Unofficial &middot; ${disc.state === 'no-named-reviewer' ? 'Machine-generated &middot; Not reviewed by a human' : 'AI-compiled'} &middot; Edition ${esc(m.edition)}</p>
   <h1>${esc(m.title)}</h1>
-  <p class="sub">An orientation document for anyone considering or delivering health work in
+  <p class="sub">${disc.state === 'no-named-reviewer' ? 'A <b>machine-generated summary of published sources</b>, with links so you can check them, for' : 'An orientation document for'} anyone considering or delivering health work in
   Timor-Leste. It is <b>not</b> an official document and carries no government, WHO or institutional
   sanction. Its purpose is to help you act in line with national priorities and avoid duplicating
   work others are already doing.</p>
   <div class="stamps">
     <span class="stamp">Text last updated by AI: <b>${esc(m.lastUpdatedByAI || 'unknown')}</b></span>
-    <span class="stamp">Last reviewed by a human: <b>${esc(m.lastReviewedByHuman || 'never')}</b></span>
+    <span class="stamp">Last reviewed by a human: <b>${disc.state === 'no-named-reviewer' ? 'not reviewed' : esc(m.lastReviewedByHuman || 'never')}</b></span>
     <span class="stamp">Document language: <b>English</b></span>
   </div>
   ${m.shortUrl ? `<div class="share">
@@ -865,7 +903,7 @@ ${body}
   sources cited in each section, and published by a deterministic script. ${
     m.reviewer && m.reviewer.named
       ? esc(m.reviewer.name) + ' is the named editor and takes editorial responsibility for reviewed editions.'
-      : 'No named person reviews it.'
+      : 'No human reviews it.'
   } See the sources and method section above for exactly what was pulled, from where, and when.</p>
   <p>Edition ${esc(m.edition)}${m.conceptDoi ? ' &middot; DOI <a href="https://doi.org/' + esc(m.conceptDoi) + '">' + esc(m.conceptDoi) + '</a>' : ''} &middot; built ${esc(today)}.</p>
 </footer>
@@ -885,7 +923,7 @@ ${body}
 /* ---------------------------------------------------------------- driver */
 
 function loadSections(m) {
-  return m.sections.map(s => {
+  const rendered = m.sections.map(s => {
     const p = path.join(CONTENT, s.file);
     if (!fs.existsSync(p)) {
       if (s.required) throw new Error(`missing required content file: ${s.file}`);
@@ -930,6 +968,9 @@ function loadSections(m) {
 
     return Object.assign({}, s, { html: linked, headings: r.headings });
   }).filter(Boolean);
+  // after EVERY section is rendered, so the list can see them all
+  const list = sourcesList(rendered);
+  return rendered.map(s => Object.assign({}, s, { html: s.html.replace(/<p>\s*\{\{sources-list\}\}\s*<\/p>/, () => list) }));
 }
 
 /**
@@ -1077,6 +1118,33 @@ if (require.main === module && process.argv.includes('--self-test')) {
     const m = M(); m.lastReviewedByHuman = null;
     const h = buildHtml(m, S(), { today: '2026-08-25' });
     has(h, 'automated compilation of cited sources');
+  });
+  t('DISCLOSURE: with no named reviewer the page says machine-generated and not reviewed, and claims no review anywhere', () => {
+    const m = M(); m.reviewer = { named: false, name: 'Dr Natarajan Rajaraman' };
+    const h = buildHtml(m, S(), { today: '2026-08-25' });
+    has(h, 'This is a machine-generated summary. No human has reviewed it.');
+    has(h, 'Not reviewed by a human');
+    has(h, 'machine-generated, not reviewed by a human');
+    hasnt(h, 'Rajaraman');
+    hasnt(h, 'reviewed 2026-08-01');
+    hasnt(h, 'landscape scan');
+  });
+  t('SOURCES: every external link in every section is in the generated list in section 10', () => {
+    const b = build({});
+    const s10 = b.sections.find(s => s.id === '10').html;
+    const list = s10.slice(s10.indexOf('class="src-head"'));
+    let n = 0;
+    for (const s of b.sections) {
+      const own = s.id === '10' ? s10.slice(0, s10.indexOf('class="src-head"')) : s.html;
+      for (const a of own.matchAll(/<a [^>]*href="(https?:[^"]+)"/g)) { n++; has(list, 'href="' + a[1] + '"', '§' + s.id); }
+    }
+    if (n < 60) throw new Error('only ' + n + ' links seen - the extraction broke');
+    for (const s of b.sections) hasnt(s.html, '{{sources-list}}');
+  });
+  t('SOURCES: no link is cut short at a bracket (md.js ends an address at the first closing bracket)', () => {
+    for (const s of build({}).sections) for (const a of s.html.matchAll(/href="(https?:[^"]+)"/g)) {
+      if (/\([^)]*$/.test(a[1])) throw new Error('§' + s.id + ' truncated link: ' + a[1] + ' - write ( ) as %28 %29');
+    }
   });
   t('per-section flag renders when the section changed since its review', () => {
     has(buildHtml(M(), S(), { today: '2026-08-25' }), 'changed since review');

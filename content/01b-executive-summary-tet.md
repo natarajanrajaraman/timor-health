@@ -1,11 +1,11 @@
 # ⚠️ Tradusaun makina / Machine translation
 
-**TETUN:** Rezumu ne'e mak **tradusaun makina**. Editór umanu ne'e la konfirma tradusaun ida-ne'e.
+**TETUN:** Rezumu ne'e mak **tradusaun makina**. La iha ema ida mak konfirma tradusaun ida-ne'e.
 Se hakarak informasaun ne'ebé loos, favór ida lee versaun Inglés iha leten. Se ita-boot hetan sala
 iha tradusaun ne'e, favór ida hatete mai ami liu husi ligasaun korresaun iha okos.
 
-**ENGLISH:** This summary is a **machine translation**. The named human editor has **not** verified
-it and does not certify it. Where precision matters, read the English version above. If you find an
+**ENGLISH:** This summary is a **machine translation**. No human has verified
+it. Where precision matters, read the English version above. If you find an
 error in this translation, please tell us via the correction link in the footer.
 
 ---
@@ -26,14 +26,14 @@ Planu nasionál ne'ebé sei válidu mak **Planu Estratéjiku Nasionál Setór Sa
 
 # Buat importante balun
 
-**1. Gastu husi ema rasik (out-of-pocket) mak porsentu 7 de'it** husi gastu saúde totál (2023) —
-ida-ne'e ki'ik tebes kompara ho mundu tomak. **La iha seguru saúde sosiál iha Timor-Leste.** Se
+**1. Gastu husi ema rasik (out-of-pocket) mak besik porsentu 15** husi gastu saúde totál (2024) —
+ida-ne'e ki'ik kompara ho mundu tomak. **La iha seguru saúde sosiál iha Timor-Leste.** Se
 ita-boot nia programa presiza ema selu ba serbisu saúde, programa ne'e la kombina ho sistema ne'e.
 
 **2. Labele uza "gastu saúde nu'udar porsentu husi PIB" atu kompara Timor-Leste ho nasaun seluk.**
-Númeru ne'e sae husi 4.92% ba 9.60% entre 2021 no 2023, maibé sae tanba **PIB petróleu tun ho 43%**,
-la'ós tanba gastu saúde aumenta. Uza **dólar Amerikanu kada ema** (US$144 iha 2023) no **porsentu
-husi gastu governu nian** (9.16%).
+Númeru ne'e sae husi 2.88% ba 6.35% entre 2022 no 2024, maibé sae liuliu tanba **PIB tun ho 42%**,
+la'ós de'it tanba gastu saúde aumenta. Uza **dólar Amerikanu kada ema** (US$85 iha 2024) no **porsentu
+husi gastu governu nian** (5.4%).
 
 **3. Dadus kona-ba partu ho asisténsia profisionál kontraditóriu.** Sistema informasaun rutina hatete
 **92% (2020) tun ba 56.7% (2024)**; peskiza uma-kain (DHS) hatete **60% (2016) sae ba 78% (2025–26)**.
@@ -58,9 +58,7 @@ sira nian iha rai liur.
 **Dokumentu ne'e la'ós dokumentu ofisiál.** Ministériu Saúde, OMS, ka instituisaun governu ida la
 aprova ka la revee dokumentu ne'e. Ne'e kompilasaun privadu husi fonte públiku.
 
-Testu ne'e **ajente AI mak hakerek no atualiza**, no **editór umanu ho naran** mak revee. Aviso iha
-pájina nia leten hatete ita-boot edisaun ida-ne'e nia estadu — inklui bainhira testu muda tiha ona
-maibé editór seidauk revee.
+Testu ne'e **ajente AI mak hakerek no atualiza**. **La iha ema ida mak revee.** Fonte sira iha lista iha §10.
 
 **Se ita-boot hetan sala iha dokumentu ne'e** — liuliu kona-ba ita-boot nia organizasaun rasik — ka
 ita-boot lakohi nia naran iha lista ne'e, favór ida uza ligasaun korresaun iha okos.

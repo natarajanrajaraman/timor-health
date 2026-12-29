@@ -4,10 +4,10 @@
     "edition": "2026-Q3-draft",
     "status": "published",
     "official": false,
-    "lastUpdatedByAI": "2026-12-28",
-    "lastReviewedByHuman": "2026-08-25",
-    "reviewState": "changed-since-review",
-    "selfDescription": "landscape scan",
+    "lastUpdatedByAI": "2026-12-29",
+    "lastReviewedByHuman": null,
+    "reviewState": "no-named-reviewer",
+    "selfDescription": "machine-generated summary of published sources",
     "url": "https://natarajanrajaraman.github.io/timor-health/",
     "conceptDoi": null,
     "caveat": "Describes published policy, which can differ substantially from practice. Check locally."
@@ -16,92 +16,92 @@
     {
       "id": "00",
       "title": "What this is",
-      "lastUpdatedByAI": "2026-08-25",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     },
     {
       "id": "01",
       "title": "Executive summary",
-      "lastUpdatedByAI": "2026-08-25",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     },
     {
       "id": "01b",
       "title": "Rezumu Ezekutivu (Tetun - tradusaun makina / machine translation)",
-      "lastUpdatedByAI": "2026-08-25",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     },
     {
       "id": "02",
       "title": "Country context",
-      "lastUpdatedByAI": "2026-08-25",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     },
     {
       "id": "03",
       "title": "Health status",
-      "lastUpdatedByAI": "2026-12-28",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     },
     {
       "id": "04",
       "title": "Organization and governance",
-      "lastUpdatedByAI": "2026-08-25",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     },
     {
       "id": "05",
       "title": "Financing",
-      "lastUpdatedByAI": "2026-08-28",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     },
     {
       "id": "06",
       "title": "Workforce, education and infrastructure",
-      "lastUpdatedByAI": "2026-08-25",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     },
     {
       "id": "07",
       "title": "Service delivery and priority programmes",
-      "lastUpdatedByAI": "2026-08-25",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     },
     {
       "id": "08",
       "title": "Who is doing what",
-      "lastUpdatedByAI": "2026-08-28",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     },
     {
       "id": "08b",
       "title": "National guidelines, policies and key documents",
       "lastUpdatedByAI": "2026-08-28",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastReviewedByHuman": null
     },
     {
       "id": "10",
       "title": "Sources and method",
-      "lastUpdatedByAI": "2026-08-25",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     },
     {
       "id": "11",
       "title": "Limitations",
-      "lastUpdatedByAI": "2026-08-25",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     },
     {
       "id": "12",
       "title": "What changed this edition",
-      "lastUpdatedByAI": "2026-12-28",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     },
     {
       "id": "13",
       "title": "Suggest an addition or correction",
-      "lastUpdatedByAI": "2026-08-25",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     }
   ],
   "contestedFigures": [
@@ -124,7 +124,11 @@
       "status": "CONTESTED, and the indicator itself is misleading for Timor-Leste.",
       "values": [
         {
-          "source": "WHO GHED/GHO API",
+          "source": "WHO GHED/GHO API, revised 2026-12-15",
+          "figures": "6.35% (2024); 5.28% (2023); 4.92% (2021). Break in the series between 2021 and 2022: do not read a trend across it"
+        },
+        {
+          "source": "World Bank WDI, still the pre-revision series on 2026-12-29",
           "figures": "9.60% (2023); 4.92% (2021)"
         },
         {
@@ -136,7 +140,7 @@
           "figures": "11.4% (2021) - not reproducible from primitives; implies a non-oil GDP denominator"
         }
       ],
-      "guidance": "Use US$ per capita (144.21 in 2023) and health as a share of government expenditure (9.16% in 2023). The GDP ratio moved because petroleum GDP fell 43%, not because spending changed."
+      "guidance": "Use US$ per capita (84.60 in 2024) and health as a share of government expenditure (5.4% in 2024), both WHO GHED as revised 2026-12-15. The GDP ratio more than doubled from 2022 to 2024 mostly because GDP fell about 42%."
     },
     {
       "indicator": "UHC service coverage index",
@@ -161,8 +165,8 @@
     },
     {
       "fact": "Out-of-pocket share of current health expenditure",
-      "value": "6.99% (2023)",
-      "note": "Among the lowest in the world. No social health insurance; public care free at point of use."
+      "value": "15.4% (2024); 15.6% (2023)",
+      "note": "WHO GHED as revised 2026-12-15. Third-lowest in ASEAN. The World Bank still shows the old 6.99% for 2023. No social health insurance; public care free at point of use."
     },
     {
       "fact": "Health budget 2026",
@@ -220,7 +224,7 @@
     }
   ],
   "aseanPosition": {
-    "note": "Rank 1 = highest value among the 11 ASEAN members. Each value is that country’s latest available year (the World Bank does not align them). Pulled 2026-12-28.",
+    "note": "Rank 1 = highest value among the 11 ASEAN members. Each value is that country’s latest available year (the sources do not align them). Health spending per person and the out-of-pocket share are from the WHO GHO API, the rest from the World Bank. Pulled 2026-12-29.",
     "indicators": [
       {
         "indicator": "Physicians per 1,000 people",
@@ -236,15 +240,15 @@
       },
       {
         "indicator": "Health spending per person (US$)",
-        "timorLeste": 144.21452332,
-        "year": 2023,
-        "rankHighToLow": "7 of 11"
+        "timorLeste": 84.60008116,
+        "year": 2024,
+        "rankHighToLow": "9 of 11"
       },
       {
         "indicator": "Out-of-pocket share of health spending (%)",
-        "timorLeste": 6.99333382,
-        "year": 2023,
-        "rankHighToLow": "11 of 11"
+        "timorLeste": 15.44996905,
+        "year": 2024,
+        "rankHighToLow": "9 of 11"
       },
       {
         "indicator": "Life expectancy at birth (years)",
@@ -280,5 +284,5 @@
     "National clinical guidelines largely date from 2004-2010.",
     "Whether the December 2023 national TB prevalence survey results were published is unverified."
   ],
-  "generated": "2026-12-28"
+  "generated": "2026-12-29"
 }

@@ -1,7 +1,7 @@
 {
   "$comment": "ASEAN comparators, pulled from the World Bank API. Each value carries its OWN year - the World Bank does not align country years, and a table that hides that reads as a like-for-like comparison when it is not. Regenerate with node scripts/pull-comparators.js",
-  "source": "World Bank World Development Indicators",
-  "pulled": "2026-12-28",
+  "source": "World Bank World Development Indicators; WHO GHO API for the indicators that carry a gho code",
+  "pulled": "2026-12-29",
   "countries": {
     "BRN": "Brunei",
     "KHM": "Cambodia",
@@ -151,134 +151,138 @@
     },
     {
       "code": "SH.XPD.CHEX.PC.CD",
+      "gho": "GHED_CHE_pc_US_SHA2011",
       "key": "cheCapita",
       "label": "Health spending per person (US$)",
       "dp": 0,
-      "endpoint": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM/indicator/SH.XPD.CHEX.PC.CD?format=json&per_page=2000&mrnev=1",
+      "sourceUpdated": "2026-12-15",
+      "endpoint": "https://ghoapi.azureedge.net/api/GHED_CHE_pc_US_SHA2011?$filter=SpatialDim%20eq%20%27BRN%27%20or%20SpatialDim%20eq%20%27KHM%27%20or%20SpatialDim%20eq%20%27IDN%27%20or%20SpatialDim%20eq%20%27LAO%27%20or%20SpatialDim%20eq%20%27MYS%27%20or%20SpatialDim%20eq%20%27MMR%27%20or%20SpatialDim%20eq%20%27PHL%27%20or%20SpatialDim%20eq%20%27SGP%27%20or%20SpatialDim%20eq%20%27THA%27%20or%20SpatialDim%20eq%20%27TLS%27%20or%20SpatialDim%20eq%20%27VNM%27",
       "values": {
-        "BRN": {
-          "value": 733.00543213,
-          "year": 2023,
-          "stale": false
-        },
-        "IDN": {
-          "value": 131.77729797,
-          "year": 2023,
-          "stale": false
-        },
-        "KHM": {
-          "value": 114.56295776,
-          "year": 2023,
-          "stale": false
-        },
-        "LAO": {
-          "value": 27.41773605,
-          "year": 2023,
-          "stale": false
-        },
         "MMR": {
-          "value": 56.18909836,
-          "year": 2023,
-          "stale": false
-        },
-        "MYS": {
-          "value": 450.33853149,
-          "year": 2023,
-          "stale": false
-        },
-        "PHL": {
-          "value": 194.05484009,
-          "year": 2023,
-          "stale": false
-        },
-        "SGP": {
-          "value": 3921.60253906,
-          "year": 2023,
+          "value": 55.33060864,
+          "year": 2024,
           "stale": false
         },
         "THA": {
-          "value": 326.50482178,
-          "year": 2023,
+          "value": 318.01141727,
+          "year": 2024,
           "stale": false
         },
         "TLS": {
-          "value": 144.21452332,
-          "year": 2023,
+          "value": 84.60008116,
+          "year": 2024,
+          "stale": false
+        },
+        "BRN": {
+          "value": 1402.25595751,
+          "year": 2024,
+          "stale": false
+        },
+        "IDN": {
+          "value": 131.87205233,
+          "year": 2024,
+          "stale": false
+        },
+        "KHM": {
+          "value": 127.76712621,
+          "year": 2024,
+          "stale": false
+        },
+        "LAO": {
+          "value": 25.91464185,
+          "year": 2024,
+          "stale": false
+        },
+        "MYS": {
+          "value": 478.69086565,
+          "year": 2024,
+          "stale": false
+        },
+        "PHL": {
+          "value": 227.17560789,
+          "year": 2024,
+          "stale": false
+        },
+        "SGP": {
+          "value": 4403.01286603,
+          "year": 2024,
           "stale": false
         },
         "VNM": {
-          "value": 197.19210815,
-          "year": 2023,
+          "value": 200.32301938,
+          "year": 2024,
           "stale": false
         }
       },
-      "newestYear": 2023,
+      "newestYear": 2024,
       "spanYears": 0
     },
     {
       "code": "SH.XPD.OOPC.CH.ZS",
+      "gho": "GHED_OOPSCHE_SHA2011",
       "key": "oop",
       "label": "Out-of-pocket share of health spending (%)",
       "dp": 1,
-      "endpoint": "https://api.worldbank.org/v2/country/BRN;KHM;IDN;LAO;MYS;MMR;PHL;SGP;THA;TLS;VNM/indicator/SH.XPD.OOPC.CH.ZS?format=json&per_page=2000&mrnev=1",
+      "sourceUpdated": "2026-12-15",
+      "endpoint": "https://ghoapi.azureedge.net/api/GHED_OOPSCHE_SHA2011?$filter=SpatialDim%20eq%20%27BRN%27%20or%20SpatialDim%20eq%20%27KHM%27%20or%20SpatialDim%20eq%20%27IDN%27%20or%20SpatialDim%20eq%20%27LAO%27%20or%20SpatialDim%20eq%20%27MYS%27%20or%20SpatialDim%20eq%20%27MMR%27%20or%20SpatialDim%20eq%20%27PHL%27%20or%20SpatialDim%20eq%20%27SGP%27%20or%20SpatialDim%20eq%20%27THA%27%20or%20SpatialDim%20eq%20%27TLS%27%20or%20SpatialDim%20eq%20%27VNM%27",
       "values": {
-        "BRN": {
-          "value": 7.41179371,
-          "year": 2023,
-          "stale": false
-        },
-        "IDN": {
-          "value": 31.0836544,
-          "year": 2023,
-          "stale": false
-        },
-        "KHM": {
-          "value": 60.60118866,
-          "year": 2023,
-          "stale": false
-        },
-        "LAO": {
-          "value": 44.84078598,
-          "year": 2023,
-          "stale": false
-        },
         "MMR": {
-          "value": 71.12589264,
-          "year": 2023,
-          "stale": false
-        },
-        "MYS": {
-          "value": 37.09352112,
-          "year": 2023,
-          "stale": false
-        },
-        "PHL": {
-          "value": 44.36006165,
-          "year": 2023,
-          "stale": false
-        },
-        "SGP": {
-          "value": 25.41850281,
-          "year": 2023,
+          "value": 67.30407459,
+          "year": 2024,
           "stale": false
         },
         "THA": {
-          "value": 9.93404865,
-          "year": 2023,
+          "value": 8.51811105,
+          "year": 2024,
           "stale": false
         },
         "TLS": {
-          "value": 6.99333382,
-          "year": 2023,
+          "value": 15.44996905,
+          "year": 2024,
+          "stale": false
+        },
+        "BRN": {
+          "value": 3.8291392,
+          "year": 2024,
+          "stale": false
+        },
+        "IDN": {
+          "value": 30.58628483,
+          "year": 2024,
+          "stale": false
+        },
+        "KHM": {
+          "value": 58.26696751,
+          "year": 2024,
+          "stale": false
+        },
+        "LAO": {
+          "value": 45.80094079,
+          "year": 2024,
+          "stale": false
+        },
+        "MYS": {
+          "value": 39.2767006,
+          "year": 2024,
+          "stale": false
+        },
+        "PHL": {
+          "value": 44.18635377,
+          "year": 2024,
+          "stale": false
+        },
+        "SGP": {
+          "value": 22.82310858,
+          "year": 2024,
           "stale": false
         },
         "VNM": {
-          "value": 39.20284653,
-          "year": 2023,
+          "value": 34.00656003,
+          "year": 2024,
           "stale": false
         }
       },
-      "newestYear": 2023,
+      "newestYear": 2024,
       "spanYears": 0
     },
     {

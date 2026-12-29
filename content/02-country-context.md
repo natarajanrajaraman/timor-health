@@ -73,7 +73,7 @@ citation says so.
 
 - WHO **[Country Cooperation Strategy for Timor-Leste 2026–2030](https://iris.who.int/handle/10665/385106)**, WHO SEARO, published
   2026-03-26, ISBN 9789290222316. The best single current description of the country and system.
-- **National Health Sector Strategic Plan II (2020–2030)** — the operative national plan, hosted in
+- **[National Health Sector Strategic Plan II (2020–2030)](https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf)** — the operative national plan, hosted in
   full in the [Ministry of Health document directory](https://apps.ms.gov.tl/hris/mdoc/) (see §4 and §10).
-- World Bank, *Leveling Up: How ASEAN Membership Can Support Timor-Leste's Economic Transformation*.
+- World Bank, *[Leveling Up: How ASEAN Membership Can Support Timor-Leste's Economic Transformation](https://documents1.worldbank.org/curated/en/099041526055538891/pdf/P513278-2731b35e-378d-4386-ac80-2602afbc0633.pdf)* (April 2026).
 - Constitution of the Democratic Republic of Timor-Leste (language provisions).

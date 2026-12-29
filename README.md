@@ -3,7 +3,7 @@
 Source for a public, quarterly-refreshed orientation document on health and the health system of
 Timor-Leste. Built to a single self-contained HTML page and served from GitHub Pages.
 
-**Status: published and reviewed (2026-08-25). Quarterly refresh trigger live since 2026-09-02; the judgement half
+**Status: published as a machine-generated summary with NO human review (Raj, 2026-12-29; `reviewer.named` is false in `content/_meta.json`). Its last human review was 2026-08-25. Quarterly refresh trigger live since 2026-09-02; the judgement half
 (an attended Workflow behind a deterministic commit gate) built 2026-10-10 - see `SOP-quarterly-refresh.md`.**
 
 ## Quick start
@@ -69,7 +69,8 @@ disclosure discredits everything else. Do not replace it with two dates in a foo
 subtract.
 
 ⚠️ **If `reviewer.named` is false, or no review has happened, the document stops calling itself a
-"landscape scan"** and describes itself as an "automated compilation of cited sources". That switch is
+"landscape scan"** and describes itself as a "machine-generated summary of published sources" (no named reviewer, **the state since
+2026-12-29**) or an "automated compilation of cited sources" (a named reviewer who has not reviewed yet). That switch is
 enforced in `meta.js`, not remembered. The paragraph has to be true.
 
 ## Design rules that are load-bearing
@@ -78,7 +79,8 @@ enforced in `meta.js`, not remembered. The paragraph has to be true.
    the review model meaningful rather than decorative.
 2. **No dependencies.** Not asceticism — this document should still build in 2031 on a machine nobody
    has configured. `md.js` is a ~200-line markdown subset; extend it rather than adding a package.
-3. **Numbers are re-pulled from APIs, never recalled.** Two documented cases where a recalled or
+3. **Numbers are re-pulled from APIs, never recalled**, and from the source that owns them: health-expenditure
+   figures come from WHO's GHO API, because the World Bank republishes them late. Two documented cases where a recalled or
    copied figure was wrong are in the document's own §10.
 4. **Cited pages are fetched and fingerprinted, not pinged.** A former USAID project domain now serves
    a Bitcoin-casino affiliate site and still returns 200. Status codes are not evidence.
@@ -153,7 +155,7 @@ out by angle and return findings that each carry a fetched, verbatim quote; one 
 a time; each change must pass `scripts/refresh-change.js gate` and 2 of 3 adversarial refuters, or it is stashed
 with a `REFUSED` subject. **The commit decision is made in code**: `refresh-change.js commit` re-runs the gate
 itself, so no agent's report can get a change committed. The gate enforces Raj's 2026-10-06 rules: the Tetun
-summary (§01b) is never edited, `_meta.json` may change only its date stamps (so no DOI), the changelog records
+summary (§01b) is never edited by a refresh (Raj had its figures updated by hand on 2026-12-29), `_meta.json` may change only its date stamps (so no DOI), the changelog records
 every change, the page still passes the facts register, and every new citation is fetched and classified.
 
 `data/facts-register.json` + `scripts/check-facts.js` assert the facts that would date the page (INFPM not SAMES,

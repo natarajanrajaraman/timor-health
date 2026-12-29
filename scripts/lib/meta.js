@@ -76,9 +76,9 @@ function disclosure(meta, todayIso) {
       return {
         state,
         severity: 'high',
-        selfDescription: 'automated compilation of cited sources',
-        headline: 'No human reviews each edition of this document.',
-        detail: 'The text is generated and updated by an AI agent from the cited sources. No named person checks it before publication. Treat every statement as unverified and follow the citation.',
+        selfDescription: 'machine-generated summary of published sources',
+        headline: 'This is a machine-generated summary. No human has reviewed it.',
+        detail: 'An AI agent wrote this text from published sources and updates it. Nobody checks it before it is published, so expect some errors. Sources are cited in each section, and every link is listed in §10. Check a statement against its source before you rely on it.',
       };
     case 'never-reviewed':
       return {
@@ -275,7 +275,14 @@ if (require.main === module && process.argv.includes('--self-test')) {
   });
   t('disclosure: unnamed reviewer may NOT call itself a landscape scan', () => {
     const m = base(); m.reviewer = { named: false };
-    eq(disclosure(m, '2026-08-25').selfDescription, 'automated compilation of cited sources');
+    eq(disclosure(m, '2026-08-25').selfDescription, 'machine-generated summary of published sources');
+  });
+  t('disclosure: with no named reviewer the headline says machine-generated AND not reviewed, whatever the dates say', () => {
+    const m = base(); m.reviewer = { named: false, name: 'Dr Natarajan Rajaraman' }; m.lastReviewedByHuman = '2026-08-25';
+    const d = disclosure(m, '2026-08-25');
+    eq(/machine-generated/.test(d.headline) && /No human has reviewed it/.test(d.headline), true, d.headline);
+    eq(d.severity, 'high');
+    eq((d.headline + d.detail).includes('Rajaraman'), false, 'must not name a reviewer');
   });
   t('disclosure: reviewed document may call itself a landscape scan', () => {
     const m = base(); m.lastReviewedByHuman = '2026-08-25';

@@ -119,7 +119,7 @@ Bidau, Santana, Dili
 
 ## Equitech Collective
 
-⚠️ **Conflict of interest: the named editor of this document is involved with this organisation. See
+⚠️ **Conflict of interest: the person who maintains this document is involved with this organisation. See
 the disclosure at the end of this section.**
 
 A **Singapore-based health-technology nonprofit** building human-centred tools for health systems —
@@ -328,7 +328,7 @@ Reducing the Burden of Tuberculosis*. ⚠️ **Both end 31 December 2026.**
 
 **UNFPA** works on sexual and reproductive health and GBV, and its **4th Country Programme Evaluation
 (2021–2025) annexes** are the single best published roster of active Timorese health and GBV civil
-society — [PDF, 253pp](https://www.unfpa.org/sites/default/files/2025-03/Annexes-UNFPA%20Timor-Leste%204th%20Country%20Programme%20Evaluation%20(2021-2025).pdf).
+society — [PDF, 253pp](https://www.unfpa.org/sites/default/files/2025-03/Annexes-UNFPA%20Timor-Leste%204th%20Country%20Programme%20Evaluation%20%282021-2025%29.pdf).
 
 **Australia's National Critical Care and Trauma Response Centre** partners with INSP-TL on critical care
 training, alongside the Regional Emergency Care Systems Improvement initiative.
@@ -364,7 +364,7 @@ named individual's personal mobile number or personal email address, it has been
 
 # ⚠️ Conflict of interest
 
-**The named editor of this document is involved with Equitech Collective**, which is listed above as an
+**The person who maintains this document is involved with Equitech Collective**, which is listed above as an
 actor in Timorese health.
 
 It is listed because it is genuinely relevant — it works with SABEH, the Ministry of Health and WHO on
@@ -372,7 +372,7 @@ clinical decision support for primary care, and a reader mapping who does what i
 would want to know that. **Omitting it to avoid the appearance of self-interest would make the map
 less accurate, which is the wrong trade.**
 
-But a document whose entire claim is epistemic honesty cannot list its own editor's organisation
+But a document whose entire claim is epistemic honesty cannot list its own maintainer's organisation
 silently. So: **the entry is written to the same standard as every other — what the organisation says
 about itself, with its source — and it carries no assessment of quality, reach or effectiveness that
 is not applied equally to the others.** §9, which would rank where partners are most needed, remains

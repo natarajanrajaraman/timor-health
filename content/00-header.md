@@ -14,8 +14,8 @@ institution. It is a private compilation of public sources.
 
 **Not a health system profile or review.** Those terms belong to institutional series — WHO's country
 profiles, and the European Observatory's *Health Systems in Transition* — which imply peer review and
-completeness this cannot claim. This is a **landscape scan**: shorter, current, and explicit about its
-limits.
+completeness this cannot claim. This is a **machine-generated summary of published sources**: shorter,
+current, and explicit about its limits.
 
 **Not a substitute for talking to Timorese counterparts.** It tells you enough to ask better
 questions, not what a particular municipality needs this year.
@@ -35,15 +35,18 @@ sharply to governance (§4) and to the approval requirements in §6.
 
 # How it is made
 
-The text is **drafted and updated by an AI agent** from the sources cited in each section, then
-**reviewed by a named human editor**. The banner above tells you which state this edition is in —
-including, honestly, when the text has changed since the last review.
+**This is a machine-generated summary. No human has reviewed it.** An AI agent finds the sources, writes the
+text and updates it. Nobody checks the wording or the figures before they are published, so expect some
+errors.
+
+**The sources are given so that you can check it yourself.** They are cited in each section, and every
+link on the page is also listed in one place in §10. Before you rely on a statement, open its source.
 
 Refreshed roughly **every 90 days**. Numeric indicators are re-pulled from source APIs each cycle
 rather than recalled; cited pages are re-fetched and compared rather than pinged. §10 explains why
 both distinctions turned out to matter.
 
-**Every substantive claim carries its source.** Unverifiable claims are marked **UNVERIFIED** rather
+Unverifiable claims are marked **UNVERIFIED** rather
 than quietly asserted or dropped. Where two authoritative sources disagree, both are given and the
 disagreement is reported as a finding — which happens more often here than you would expect, and in
 one case (§3) is more useful than either number.
@@ -51,7 +54,7 @@ one case (§3) is more useful than either number.
 # Language
 
 Written in **English**, with the executive summary also in **Tetun by machine translation**, labelled
-as such. The named editor reviews the English only.
+as such. No human has checked either language.
 
 Where a source exists only in **Tetun, Portuguese or Indonesian**, the citation says so. Surfacing
 material unavailable in English is part of the point: much of the Timorese policy record is published

@@ -27,10 +27,10 @@ Each carries a status so you can see how far it has been checked:
 
 | Status | Meaning |
 |---|---|
-| **New** | Published as received. **Not yet checked by the editor.** |
+| **New** | Published as received. **Not yet checked by the maintainer.** |
 | **Verified** | Checked against a source and it holds. |
 | **Incorporated** | The document text has been updated to reflect it. |
-| **Disputed** | Published, but the editor could not confirm it, or found contrary evidence. |
+| **Disputed** | Published, but the maintainer could not confirm it, or found contrary evidence. |
 
 ⚠️ **A suggestion marked "new" carries no more authority than the person who sent it.** It is published
 so the information is not lost and so others can see it, not because this document vouches for it.
@@ -45,7 +45,7 @@ claim about a named organisation sits directly beneath a page that partners use 
 programme decisions. The moderation step exists to protect the people listed in §8, not to filter
 criticism.
 
-**Nothing is rejected for disagreeing with the document.** A suggestion the editor cannot confirm is
+**Nothing is rejected for disagreeing with the document.** A suggestion the maintainer cannot confirm is
 published as **disputed**, with the reason — not deleted.
 
 # Published suggestions

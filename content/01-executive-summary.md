@@ -12,24 +12,26 @@ published March 2026.
 
 # The twelve things most worth knowing
 
-**1. Out-of-pocket spending is about 7% of current health expenditure** (2023) — **the lowest in
-ASEAN** and among the lowest anywhere in the world. Public care is genuinely free at the point of use. If your intervention design
-assumes user fees, cost-recovery or insurance, it does not fit this country. There is **no social
-health insurance**.
+**1. Households pay about 15% of health spending themselves** (15.4% in 2024): **the third-lowest share in
+ASEAN**, after Brunei and Thailand, and about half the middle value across all countries. Public care is free
+at the point of use, and there is **no social health insurance**. If your intervention design assumes user
+fees, cost-recovery or insurance, it does not fit this country. ⚠️ Older documents say about 7%; WHO revised
+the series in December 2026. §5.
 
-**2. Do not benchmark Timor-Leste on health spending as a share of GDP.** The ratio moved 4.92% →
-7.46% → 9.60% across 2021–2023 while total health spending went US$178M → $240M → $200M. It moved
-almost entirely because **petroleum GDP fell 43%**, not because health spending changed. Use **US$ per
-capita** (US$144 in 2023) and **health as a share of government expenditure** (9.16%) instead. §5.
+**2. Do not benchmark Timor-Leste on health spending as a share of GDP.** The ratio rose from 2.88% to
+6.35% between 2022 and 2024, while spending per person rose only from US$67 to US$85. Most of the rise
+happened because **GDP fell by about 42%**. Use **US$ per capita** (US$85 in 2024) and **health as a share of
+government expenditure** (5.4%) instead. §5.
 
-**3. Two WHO products disagree about health spending by roughly 60%**, and one WHO figure in wide
-circulation (11.4% of GDP) cannot be reproduced from any published primitive. §5 sets out which to
-use and why.
+**3. Two versions of the financing figures are in circulation.** On 15 December 2026 WHO cut its estimates of
+health spending from 2022 onwards by about half or more; **the World Bank still shows the old figures**. For 2023,
+WHO now gives US$79 per person and the World Bank US$144. The years before 2022 barely changed, so **do not
+read a trend across 2021 and 2022**. §5 sets out both versions.
 
-**4. Outcomes, not inputs, are where Timor-Leste is the regional outlier.** It has ASEAN's worst
-under-5 mortality (47.6 — next worst 36.9) and maternal mortality (192), against mid-pack spending
-and workforce density and the region's best financial protection. The gap between ordinary inputs
-and worst-in-region outcomes is itself the finding. §3.
+**4. Outcomes are where Timor-Leste is the regional outlier.** It has ASEAN's worst under-5 mortality
+(47.6 — next worst 36.9) and maternal mortality (192). Workforce density is mid-pack, but health spending per
+person is the **third-lowest in ASEAN**. Low spending alone does not explain the gap: Laos and Myanmar spend
+less per person, and both have lower child and maternal mortality. §3.
 
 **5. The single most useful data finding in this document is a contradiction.** Skilled birth
 attendance is reported by the routine health information system as **92% (2020) falling to 56.7%

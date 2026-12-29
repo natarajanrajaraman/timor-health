@@ -272,7 +272,7 @@ function buildBrief(meta, verdict, results) {
   const L = [];
   L.push(`# TL Health Scan — quarterly refresh ${verdict.daysUntilDue >= 0 ? 'due soon' : 'OVERDUE'}`);
   L.push('');
-  L.push(`Edition **${meta.edition}** · text last changed **${meta.lastUpdatedByAI}** · last human review **${meta.lastReviewedByHuman}**`);
+  L.push(`Edition **${meta.edition}** · text last changed **${meta.lastUpdatedByAI}** · last human review **${meta.lastReviewedByHuman || 'none (published as unreviewed)'}**`);
   L.push(`Refresh due **${verdict.dueOn}** (${verdict.reason}). Page: ${meta.canonicalUrl}`);
   L.push('');
   L.push('The deterministic groundwork below has already been done. What is left is judgement:');

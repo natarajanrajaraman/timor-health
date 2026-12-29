@@ -295,12 +295,12 @@ functioning DHIS2 instance does not by itself resolve data-quality questions.
 
 - **[WHO CCS 2026–2030](https://iris.who.int/handle/10665/385106)** §2.3 — tier structure, facility
   counts, the four additional outreach platforms, the private-sector count, the stakeholder annex.
-- **NHSSP II 2020–2030** §5.1 — Saúde na Família, Family Health Teams, SISCa, the planned municipal
+- **[NHSSP II 2020–2030](https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf)** §5.1 — Saúde na Família, Family Health Teams, SISCa, the planned municipal
   hospital tier (§4). In the [Ministry of Health document directory](https://apps.ms.gov.tl/hris/mdoc/).
 - **[National Health Sector Nutrition Strategic Plan 2022–2026](https://www.unicef.org/timorleste/media/4766/file/unicef%20National%20Health%20Sector%20Nutrition%20Strategic%20Plan%202022-2026%20Eng-low%20res.pdf)** — growth-monitoring cadence and platform.
 - **[WHO NCD and facility-readiness survey 2023](https://iris.who.int/handle/10665/386866)** — facility
   totals corroboration.
-- **General State Budget 2026** — HNGV construction, programme budget splits.
-- Salendo J et al., *Medicine* 101(50), 2022 — the HNGV bed figure.
+- **[General State Budget 2026](https://www.laohamutuk.org/econ/OGE26/FinalBooks/Relatorio_ENG.pdf)** — HNGV construction, programme budget splits.
+- [Salendo J et al., *Medicine* 101(50), 2022](https://doi.org/10.1097/md.0000000000032113) — the HNGV bed figure.
 - [dhis2.org Timor-Leste immunisation case study](https://dhis2.org/timor-leste-immunization/).
-- Tatoli, 2021-09-29 — Saúde na Família household coverage.
+- [Tatoli, 2021-09-29](https://en.tatoli.tl/?p=13447) — Saúde na Família household coverage.

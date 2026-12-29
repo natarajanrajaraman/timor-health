@@ -1,7 +1,7 @@
 # The Ministry of Health, and how to find it
 
 The health system is led by the **Ministry of Health (Ministériu Saúde)**. Its legal basis is the
-**Organic Law of the IX Constitutional Government, Decree-Law No. 46/2023 of 28 July**.
+**[Organic Law of the IX Constitutional Government, Decree-Law No. 46/2023 of 28 July](https://faolex.fao.org/docs/pdf/tim221893.pdf)** (in Portuguese).
 
 ⚠️ **The Ministry has no functioning public informational website.** This is a verified finding, not an
 assumption, and it shapes everything about how partners find information here.

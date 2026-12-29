@@ -37,7 +37,7 @@ deciding where to put effort, **the fact that the country's two headline materna
 contradict each other is worth more than either number** — it is itself a finding about where
 investment might go.
 
-*Sources: [WHO CCS 2026–2030](https://iris.who.int/handle/10665/385106) §2.4.1; TLDHS 2025–26 Key Indicators Report.*
+*Sources: [WHO CCS 2026–2030](https://iris.who.int/handle/10665/385106) §2.4.1; [TLDHS 2025–26 Key Indicators Report](https://dhsprogram.com/pubs/pdf/PR165/PR165.pdf).*
 
 # Maternal, newborn, child and adolescent health
 
@@ -59,7 +59,7 @@ figures here have not yet been re-checked against it
 # Nutrition
 
 **Malnutrition, and stunting in particular, remains a major public health challenge** (WHO CCS
-§2.4.3). The most recent comprehensive national picture is the **Food and Nutrition Survey 2020**, only
+§2.4.3). The most recent comprehensive national picture is the **[Food and Nutrition Survey 2020](https://www.unicef.org/timorleste/media/4606/file/Digital_Eng_TL%20Food%20Nutrition%20Survey%202020_FINAL_20%204%202022.pdf)**, only
 the second such survey in a decade:
 
 | Indicator | 2013 | 2020 |
@@ -135,10 +135,10 @@ US$19/kg to **US$50/kg**, and alcohol from US$4.45/litre to **US$8.9/litre** (CC
 **The regional comparison is the context that makes every number in this section meaningful.**
 Timor-Leste has **ASEAN's worst under-5 mortality (47.6 per 1,000 — next worst is Myanmar at 36.9)
 and worst maternal mortality (192 per 100,000)**, and its **TB incidence is second only to the
-Philippines**. Yet §5 and §6 show mid-pack health spending, mid-pack workforce density, and the
-region's **best** financial protection. **The gap between ordinary inputs and worst-in-region
-outcomes is itself the finding** — and a better starting question for a partner than any single
-indicator here.
+Philippines**. The inputs look different: §6 shows mid-pack workforce density, and §5 shows health spending per
+person that is the **third-lowest in ASEAN**. Low spending alone does not explain the outcomes. **Laos and
+Myanmar spend less per person, and both have lower child and maternal mortality.** Why that is so is a
+better starting question for a partner than any single indicator here.
 
 # Where the numbers come from, and how to re-pull them
 

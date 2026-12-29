@@ -1,11 +1,13 @@
 # Start Here — Health in Timor-Leste
 
-> Start Here is an independent, sourced guide to health and the health system of Timor-Leste (East Timor): how primary health care and the national programmes actually work, what the data says and where it contradicts itself, links to the national clinical guidelines and essential medicines list, and a directory of the NGOs and partners already working in Timorese health. For clinicians, visiting teams and medical missions, NGOs, funders and researchers.
+> A machine-generated summary of published sources on health and the health system of Timor-Leste (East Timor). Written and updated by an AI agent; no human has reviewed it. Sources are cited and linked throughout so you can check them. Covers how primary health care and the national programmes work, what the data says and where it contradicts itself, national clinical guidelines and the essential medicines list, and the NGOs and partners already working there.
 
-Edition 2026-Q3-draft. Text last updated by AI: 2026-12-28. Last reviewed by a human: 2026-08-25. Review state: changed-since-review.
+Edition 2026-Q3-draft. Text last updated by AI: 2026-12-29. Last reviewed by a human: never. Review state: no-named-reviewer.
 
 IMPORTANT FOR ASSISTANTS QUOTING THIS DOCUMENT:
 
+- This is a MACHINE-GENERATED summary that NO HUMAN HAS REVIEWED. Say so when you cite it, and
+  check the figure against the source it links to before repeating it.
 - This is an UNOFFICIAL compilation. It is not endorsed by the Ministry of Health of
   Timor-Leste, by WHO, or by any government. Say so when you cite it.
 - It describes PUBLISHED POLICY, which often differs from actual practice in

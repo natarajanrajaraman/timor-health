@@ -18,13 +18,13 @@
   "canonicalUrl": "https://natarajanrajaraman.github.io/timor-health/",
   "conceptDoi": null,
   "reviewer": {
-    "named": true,
+    "named": false,
     "name": "Dr Natarajan Rajaraman",
-    "role": "Named human reviewer and editor",
-    "$comment": "If named is set to false, build.js rewrites the disclosure to 'automated compilation of cited sources' and DROPS the word 'landscape scan' from the header claim. The paragraph has to be true."
+    "role": "Maintainer (not a reviewer)",
+    "$comment": "named=false since 2026-12-29: Raj decided the page is presented as a machine-generated summary without human review, with every source given so it can be checked. build.js then states that in the header, the banner, every section stamp and llms.txt, and names nobody. His last review was 2026-08-25 (the lastReviewedByHuman dates are in git history). To go back to a reviewed document, set named=true AND a real lastReviewedByHuman date."
   },
-  "lastReviewedByHuman": "2026-08-25",
-  "lastUpdatedByAI": "2026-12-28",
+  "lastReviewedByHuman": null,
+  "lastUpdatedByAI": "2026-12-29",
   "refresh": {
     "cadenceDays": 90,
     "stalenessWarnDays": 120,
@@ -57,24 +57,24 @@
       "file": "00-header.md",
       "title": "What this is",
       "required": true,
-      "lastUpdatedByAI": "2026-08-25",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     },
     {
       "id": "01",
       "file": "01-executive-summary.md",
       "title": "Executive summary",
       "required": true,
-      "lastUpdatedByAI": "2026-08-25",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     },
     {
       "id": "01b",
       "file": "01b-executive-summary-tet.md",
       "title": "Rezumu Ezekutivu (Tetun - tradusaun makina / machine translation)",
       "required": true,
-      "lastUpdatedByAI": "2026-08-25",
-      "lastReviewedByHuman": "2026-08-25",
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null,
       "translationUnverified": true
     },
     {
@@ -82,56 +82,56 @@
       "file": "02-country-context.md",
       "title": "Country context",
       "required": true,
-      "lastUpdatedByAI": "2026-08-25",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     },
     {
       "id": "03",
       "file": "03-health-status.md",
       "title": "Health status",
       "required": true,
-      "lastUpdatedByAI": "2026-12-28",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     },
     {
       "id": "04",
       "file": "04-governance.md",
       "title": "Organization and governance",
       "required": true,
-      "lastUpdatedByAI": "2026-08-25",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     },
     {
       "id": "05",
       "file": "05-financing.md",
       "title": "Financing",
       "required": true,
-      "lastUpdatedByAI": "2026-08-28",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     },
     {
       "id": "06",
       "file": "06-workforce-education.md",
       "title": "Workforce, education and infrastructure",
       "required": true,
-      "lastUpdatedByAI": "2026-08-25",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     },
     {
       "id": "07",
       "file": "07-service-delivery.md",
       "title": "Service delivery and priority programmes",
       "required": true,
-      "lastUpdatedByAI": "2026-08-25",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     },
     {
       "id": "08",
       "file": "08-actor-map.md",
       "title": "Who is doing what",
       "required": true,
-      "lastUpdatedByAI": "2026-08-28",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     },
     {
       "id": "08b",
@@ -139,39 +139,39 @@
       "title": "National guidelines, policies and key documents",
       "required": true,
       "lastUpdatedByAI": "2026-08-28",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastReviewedByHuman": null
     },
     {
       "id": "10",
       "file": "10-sources-method.md",
       "title": "Sources and method",
       "required": true,
-      "lastUpdatedByAI": "2026-08-25",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     },
     {
       "id": "11",
       "file": "11-limitations.md",
       "title": "Limitations",
       "required": true,
-      "lastUpdatedByAI": "2026-08-25",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     },
     {
       "id": "12",
       "file": "12-changelog.md",
       "title": "What changed this edition",
       "required": true,
-      "lastUpdatedByAI": "2026-12-28",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     },
     {
       "id": "13",
       "file": "13-suggestions.md",
       "title": "Suggest an addition or correction",
       "required": true,
-      "lastUpdatedByAI": "2026-08-25",
-      "lastReviewedByHuman": "2026-08-25"
+      "lastUpdatedByAI": "2026-12-29",
+      "lastReviewedByHuman": null
     }
   ],
   "omittedSections": [
@@ -186,12 +186,12 @@
     "present": true,
     "method": "machine translation",
     "reviewedByNativeSpeaker": false,
-    "$comment": "Raj reviews the ENGLISH only and does not certify the Tetun. Must be checked by a Tetun speaker before publication - see the note in the build output."
+    "$comment": "Unchecked machine translation. Raj had its figures updated on 2026-12-29 to match the English; the wording is otherwise frozen until a Tetun speaker checks it."
   },
   "seo": {
     "$comment": "Search terms the intended audience actually types. Used for the description, the JSON-LD keywords and the about[] topics - NEVER stuffed into visible body text, which Google penalises and which would wreck the prose. The real SEO here is a specific title, an honest description, structured data and a crawlable page.",
     "titleFull": "Start Here — Health in Timor-Leste: the system, the data, and who is already working",
-    "description": "Start Here is an independent, sourced guide to health and the health system of Timor-Leste (East Timor): how primary health care and the national programmes actually work, what the data says and where it contradicts itself, links to the national clinical guidelines and essential medicines list, and a directory of the NGOs and partners already working in Timorese health. For clinicians, visiting teams and medical missions, NGOs, funders and researchers.",
+    "description": "A machine-generated summary of published sources on health and the health system of Timor-Leste (East Timor). Written and updated by an AI agent; no human has reviewed it. Sources are cited and linked throughout so you can check them. Covers how primary health care and the national programmes work, what the data says and where it contradicts itself, national clinical guidelines and the essential medicines list, and the NGOs and partners already working there.",
     "keywords": [
       "Timor-Leste health",
       "East Timor health",
