@@ -1,7 +1,7 @@
 # What this document cannot do
 
 **It is written by a machine and no human has reviewed it.** Expect some errors of fact and emphasis. Check a
-statement against its source before you rely on it; §10 lists every link.
+statement against its source before you rely on it; §10 lists every cited link.
 
 **It has no official standing.** Nothing here is endorsed by the Ministry of Health, WHO, or any
 government or institution. It is a private compilation of public sources.

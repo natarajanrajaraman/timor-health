@@ -14,7 +14,7 @@ script.** The agent can propose text; it cannot publish. ⚠️ **No human revie
 automated checks catch some errors, not all of them.
 
 **The main numeric indicators are re-pulled from source APIs each cycle rather than recalled.** Other figures
-(in §5: the government and donor shares, GDP, and the median across all countries) were read from the same APIs
+(in §5: the government and donor shares, health as a share of government expenditure, GDP, and the median across all countries) were read from the same APIs
 on the date shown and are not re-pulled automatically. This is not
 fastidiousness — see the two documented cases below where a recalled or copied number was wrong.
 

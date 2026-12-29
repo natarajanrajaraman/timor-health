@@ -177,7 +177,8 @@ Timorese children remain stunted.
 ## Immunisation
 
 **The best-instrumented programme in the system.** Delivered through facilities and SISCa, tracked in
-**DHIS2**. A [pilot of a digital immunisation e-tracker](https://www.who.int/timorleste/news/detail/04-06-2026-immunization-goes-digital-in-timor-leste-with-launch-of-e-tracker) began in [April 2026](https://en.tatoli.tl/2026/05/11/immunization-goes-digital-in-timor-leste/13/).
+**DHIS2**. A digital immunisation e-tracker was [introduced in April 2026](https://en.tatoli.tl/2026/05/11/immunization-goes-digital-in-timor-leste/13/) and is
+being piloted: [staff from 12 facilities were trained in May](https://www.who.int/timorleste/news/detail/04-06-2026-immunization-goes-digital-in-timor-leste-with-launch-of-e-tracker).
 
 A national supplementary immunisation activity raised coverage **86% → 95%**. **HPV vaccine** was
 [launched on 19 July 2024](https://www.who.int/timorleste/news/detail/19-07-2024-timor-leste-launches-hpv-vaccine-for-11-14-years-girls); [56,350 girls aged 11–14 were vaccinated in three weeks from 23 September 2024](https://www.who.int/timorleste/news/detail/16-10-2024-timor-leste-s-rapid-hpv-vaccine-drive--over-90--girls-immunized-in-just-3-weeks), against a target of 62,000. Routine coverage under 1 year is **83%**

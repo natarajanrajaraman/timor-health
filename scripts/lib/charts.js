@@ -597,6 +597,11 @@ if (require.main === module && process.argv.includes('--self-test')) {
     const lowerIsos = (k) => Object.entries(at(k)).filter(([, v]) => v.value < at(k).TLS.value).map(([i]) => i).sort().join();
     eq(lowerIsos('oop'), 'BRN,THA', 'out-of-pocket: third-lowest after Brunei and Thailand');
     eq(lowerIsos('cheCapita'), 'LAO,MMR', 'per person: only Laos and Myanmar spend less');
+    eq(lowerIsos('lifeExp'), 'MMR', 'life expectancy: 10th of 11, above only Myanmar');
+    eq(lower('tb'), 9, 'TB incidence: second only to the Philippines');
+    eq(at('tb').PHL.value > at('tb').TLS.value, true, 'the Philippines is the one above on TB');
+    eq(10 - lower('physicians') + 1, 7, 'physicians: 7th of 11');
+    eq(10 - lower('nurses') + 1, 7, 'nurses: 7th of 11');
     eq(lower('u5mr'), 10, 'worst under-5 mortality');
     eq(lower('mmr'), 10, 'worst maternal mortality');
   });

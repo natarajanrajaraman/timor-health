@@ -24,7 +24,7 @@ live on those dates.
   that the donor share fell from 30.7% to 15.3%.
 - **§3** — life expectancy corrected to 10th of 11 in ASEAN (it said 9th, above Laos).
 - **§3 and §7 Immunisation** — two statements had no source and wrong dates. HPV vaccine was launched on 19 July 2024
-  (not 22 July), and the immunisation e-tracker is a pilot begun in April 2026 (not a launch on 4 June). Both now cite WHO.
+  (not 22 July), and the immunisation e-tracker was introduced in April 2026 as a pilot (not launched on 4 June). Both now cite their sources.
 - **Tetun summary** — the same figures updated, and the sentence saying an editor reviews the text removed. It is
   still an unchecked machine translation.
 

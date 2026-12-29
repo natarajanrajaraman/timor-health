@@ -449,7 +449,8 @@ successor malaria grant appeared there as of 28 December 2026.
 - A national supplementary immunisation activity raised coverage from **86% to 95%**, tracked in DHIS2.
 - **HPV vaccine** was [launched on 19 July 2024](https://www.who.int/timorleste/news/detail/19-07-2024-timor-leste-launches-hpv-vaccine-for-11-14-years-girls); [56,350 girls aged 11–14 were vaccinated in three weeks from 23 September 2024](https://www.who.int/timorleste/news/detail/16-10-2024-timor-leste-s-rapid-hpv-vaccine-drive--over-90--girls-immunized-in-just-3-weeks),
   against a target of 62,000.
-- A [pilot of a digital immunisation e-tracker](https://www.who.int/timorleste/news/detail/04-06-2026-immunization-goes-digital-in-timor-leste-with-launch-of-e-tracker) began in [April 2026](https://en.tatoli.tl/2026/05/11/immunization-goes-digital-in-timor-leste/13/).
+- A digital immunisation e-tracker was [introduced in April 2026](https://en.tatoli.tl/2026/05/11/immunization-goes-digital-in-timor-leste/13/) and is
+  being piloted: [staff from 12 facilities were trained in May](https://www.who.int/timorleste/news/detail/04-06-2026-immunization-goes-digital-in-timor-leste-with-launch-of-e-tracker).
 
 Immunisation is one of the better-instrumented parts of the system and one of the clearer recent
 success stories.
@@ -1228,7 +1229,8 @@ Timorese children remain stunted.
 ## Immunisation
 
 **The best-instrumented programme in the system.** Delivered through facilities and SISCa, tracked in
-**DHIS2**. A [pilot of a digital immunisation e-tracker](https://www.who.int/timorleste/news/detail/04-06-2026-immunization-goes-digital-in-timor-leste-with-launch-of-e-tracker) began in [April 2026](https://en.tatoli.tl/2026/05/11/immunization-goes-digital-in-timor-leste/13/).
+**DHIS2**. A digital immunisation e-tracker was [introduced in April 2026](https://en.tatoli.tl/2026/05/11/immunization-goes-digital-in-timor-leste/13/) and is
+being piloted: [staff from 12 facilities were trained in May](https://www.who.int/timorleste/news/detail/04-06-2026-immunization-goes-digital-in-timor-leste-with-launch-of-e-tracker).
 
 A national supplementary immunisation activity raised coverage **86% → 95%**. **HPV vaccine** was
 [launched on 19 July 2024](https://www.who.int/timorleste/news/detail/19-07-2024-timor-leste-launches-hpv-vaccine-for-11-14-years-girls); [56,350 girls aged 11–14 were vaccinated in three weeks from 23 September 2024](https://www.who.int/timorleste/news/detail/16-10-2024-timor-leste-s-rapid-hpv-vaccine-drive--over-90--girls-immunized-in-just-3-weeks), against a target of 62,000. Routine coverage under 1 year is **83%**
@@ -1750,7 +1752,7 @@ correction this document particularly wants to receive.
 
 ## Section 08b — National guidelines, policies and key documents
 
-(text updated 2026-08-28; NOT reviewed by a human)
+(text updated 2026-12-29; NOT reviewed by a human)
 
 # ⚠️ The national documents exist, and almost nobody can find them
 
@@ -1966,7 +1968,7 @@ script.** The agent can propose text; it cannot publish. ⚠️ **No human revie
 automated checks catch some errors, not all of them.
 
 **The main numeric indicators are re-pulled from source APIs each cycle rather than recalled.** Other figures
-(in §5: the government and donor shares, GDP, and the median across all countries) were read from the same APIs
+(in §5: the government and donor shares, health as a share of government expenditure, GDP, and the median across all countries) were read from the same APIs
 on the date shown and are not re-pulled automatically. This is not
 fastidiousness — see the two documented cases below where a recalled or copied number was wrong.
 
@@ -2014,8 +2016,8 @@ survey in §3 is one. Treat those statements as unverified.
 - Global Fund's data: https://data-service.theglobalfund.org/iati/activities-xml/TLS-C-MOH
 - launched on 19 July 2024: https://www.who.int/timorleste/news/detail/19-07-2024-timor-leste-launches-hpv-vaccine-for-11-14-years-girls
 - 56,350 girls aged 11–14 were vaccinated in three weeks from 23 September 2024: https://www.who.int/timorleste/news/detail/16-10-2024-timor-leste-s-rapid-hpv-vaccine-drive--over-90--girls-immunized-in-just-3-weeks
-- pilot of a digital immunisation e-tracker: https://www.who.int/timorleste/news/detail/04-06-2026-immunization-goes-digital-in-timor-leste-with-launch-of-e-tracker
-- April 2026: https://en.tatoli.tl/2026/05/11/immunization-goes-digital-in-timor-leste/13/
+- introduced in April 2026: https://en.tatoli.tl/2026/05/11/immunization-goes-digital-in-timor-leste/13/
+- staff from 12 facilities were trained in May: https://www.who.int/timorleste/news/detail/04-06-2026-immunization-goes-digital-in-timor-leste-with-launch-of-e-tracker
 - record: https://iris.who.int/handle/10665/386866
 
 **§4 Organization and governance**
@@ -2066,8 +2068,8 @@ survey in §3 is one. Treat those statements as unverified.
 
 - WHO CCS 2026–2030: https://iris.who.int/handle/10665/385106
 - WHO NCD and facility-readiness survey 2023: https://iris.who.int/handle/10665/386866
-- pilot of a digital immunisation e-tracker: https://www.who.int/timorleste/news/detail/04-06-2026-immunization-goes-digital-in-timor-leste-with-launch-of-e-tracker
-- April 2026: https://en.tatoli.tl/2026/05/11/immunization-goes-digital-in-timor-leste/13/
+- introduced in April 2026: https://en.tatoli.tl/2026/05/11/immunization-goes-digital-in-timor-leste/13/
+- staff from 12 facilities were trained in May: https://www.who.int/timorleste/news/detail/04-06-2026-immunization-goes-digital-in-timor-leste-with-launch-of-e-tracker
 - launched on 19 July 2024: https://www.who.int/timorleste/news/detail/19-07-2024-timor-leste-launches-hpv-vaccine-for-11-14-years-girls
 - 56,350 girls aged 11–14 were vaccinated in three weeks from 23 September 2024: https://www.who.int/timorleste/news/detail/16-10-2024-timor-leste-s-rapid-hpv-vaccine-drive--over-90--girls-immunized-in-just-3-weeks
 - NHSSP II 2020–2030: https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf
@@ -2276,7 +2278,7 @@ document a false disclosure would discredit everything else.
 # What this document cannot do
 
 **It is written by a machine and no human has reviewed it.** Expect some errors of fact and emphasis. Check a
-statement against its source before you rely on it; §10 lists every link.
+statement against its source before you rely on it; §10 lists every cited link.
 
 **It has no official standing.** Nothing here is endorsed by the Ministry of Health, WHO, or any
 government or institution. It is a private compilation of public sources.
@@ -2392,7 +2394,7 @@ live on those dates.
   that the donor share fell from 30.7% to 15.3%.
 - **§3** — life expectancy corrected to 10th of 11 in ASEAN (it said 9th, above Laos).
 - **§3 and §7 Immunisation** — two statements had no source and wrong dates. HPV vaccine was launched on 19 July 2024
-  (not 22 July), and the immunisation e-tracker is a pilot begun in April 2026 (not a launch on 4 June). Both now cite WHO.
+  (not 22 July), and the immunisation e-tracker was introduced in April 2026 as a pilot (not launched on 4 June). Both now cite their sources.
 - **Tetun summary** — the same figures updated, and the sentence saying an editor reviews the text removed. It is
   still an unchecked machine translation.
 
