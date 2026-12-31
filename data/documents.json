@@ -1,0 +1,175 @@
+{
+  "documents": [
+    {
+      "id": "nhssp2",
+      "title": "National Health Sector Strategic Plan II (2020–2030)",
+      "url": "https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf",
+      "patterns": [
+        "NHSSP II",
+        "PENSS II",
+        "National Health Sector Strategic Plan II"
+      ]
+    },
+    {
+      "id": "penruss",
+      "title": "PENRUSS, National Strategic Plan for Human Resources for Health 2020–2024",
+      "url": "https://apps.ms.gov.tl/hris/mdoc/PENRUSS_eng.pdf",
+      "patterns": [
+        "PENRUSS",
+        "National Strategic Plan for Human Resources for Health 2020–2024"
+      ]
+    },
+    {
+      "id": "ccs",
+      "title": "WHO Country Cooperation Strategy 2026–2030",
+      "url": "https://iris.who.int/handle/10665/385106",
+      "patterns": [
+        "WHO CCS 2026–2030",
+        "WHO Country Cooperation Strategy 2026–2030",
+        "WHO's 2026–2030 strategy",
+        "WHO's 2026 strategy",
+        "WHO's strategy to 2030",
+        "Country Cooperation Strategy 2026–2030"
+      ]
+    },
+    {
+      "id": "tldhs",
+      "title": "Timor-Leste Demographic and Health Survey 2025–26, final report",
+      "url": "https://dhsprogram.com/pubs/pdf/FR405/FR405.pdf",
+      "patterns": [
+        "Demographic and Health Survey 2025–26",
+        "TLDHS 2025–26"
+      ]
+    },
+    {
+      "id": "ncd",
+      "title": "WHO survey of NCDs and facility readiness, 2023",
+      "url": "https://iris.who.int/handle/10665/386866",
+      "patterns": [
+        "WHO's 2023 facility survey",
+        "2023 facility survey"
+      ]
+    },
+    {
+      "id": "budget",
+      "title": "General State Budget 2026",
+      "url": "https://www.laohamutuk.org/econ/OGE26/FinalBooks/Relatorio_ENG.pdf",
+      "patterns": [
+        "General State Budget 2026"
+      ]
+    },
+    {
+      "id": "dl46",
+      "title": "Decree-Law No. 46/2023",
+      "url": "https://faolex.fao.org/docs/pdf/tim221893.pdf",
+      "patterns": [
+        "Decree-Law No. 46/2023"
+      ]
+    },
+    {
+      "id": "dl84",
+      "title": "Decree-Law No. 84/2022",
+      "url": "https://www.mj.gov.tl/jornal/public/docs/2022/serie_1/SERIE_I_NO_47.pdf",
+      "patterns": [
+        "Decree-Law No. 84/2022"
+      ]
+    },
+    {
+      "id": "nutrition-plan",
+      "title": "National Health Sector Nutrition Strategic Plan 2022–2026",
+      "url": "https://www.unicef.org/timorleste/media/4766/file/unicef%20National%20Health%20Sector%20Nutrition%20Strategic%20Plan%202022-2026%20Eng-low%20res.pdf",
+      "patterns": [
+        "National Health Sector Nutrition Strategic Plan 2022–2026"
+      ]
+    },
+    {
+      "id": "hiv-plan",
+      "title": "National Strategic Plan for HIV, STIs and Viral Hepatitis 2022–2026",
+      "url": "https://cdn.who.int/media/docs/default-source/timor-leste-docs/8_timor-leste-hhs-nsp_08-may-2023.pdf",
+      "patterns": [
+        "National Strategic Plan for HIV, STIs and Viral Hepatitis 2022–2026"
+      ]
+    },
+    {
+      "id": "tb-plan",
+      "title": "National Strategic Plan for Ending TB, 2020–2024",
+      "url": "https://reliefweb.int/report/timor-leste/national-strategic-plan-ending-tb-2020-2024",
+      "patterns": [
+        "National Strategic Plan for Ending TB, 2020–2024"
+      ]
+    },
+    {
+      "id": "old-plan",
+      "title": "National Health Sector Strategic Plan 2011–2030 (superseded)",
+      "url": "https://aidsdatahub.org/resource/national-health-sector-strategic-plan-2011-2030",
+      "patterns": [
+        "2011–2030 plan",
+        "NHSSP 2011–2030"
+      ]
+    },
+    {
+      "id": "partnership",
+      "title": "Ministry of Health Partnership Manual (2022)",
+      "url": "https://drive.google.com/file/d/1iaBFMu0xZHt3sWb0o5tu4kI3TtE4Z9zm/view",
+      "patterns": [
+        "Partnership Manual"
+      ]
+    },
+    {
+      "id": "esp",
+      "title": "Essential Service Package for Primary Health Care",
+      "url": "https://drive.google.com/file/d/1aIBFOLqOWVitOLFEBQrtpfQlNKNKERJ_/view",
+      "patterns": [
+        "Essential Service Package for Primary Health Care"
+      ]
+    },
+    {
+      "id": "stg2022",
+      "title": "Standard Treatment Guidelines for Primary Healthcare, 2022",
+      "url": "https://drive.google.com/file/d/1R-SDhG2JbJKd-AA0Gidl4Beb9Kz4xA_H/view",
+      "patterns": [
+        "2022 edition of the primary-care STG"
+      ]
+    },
+    {
+      "id": "pen",
+      "title": "WHO PEN package, Timor-Leste protocols",
+      "url": "https://drive.google.com/file/d/1CYrT62a7PodEUa8ZYipeHmhyxeRocdA8/view",
+      "patterns": [
+        "WHO's PEN package"
+      ]
+    },
+    {
+      "id": "gbv-plan",
+      "title": "GBV National Action Plan 2022–2032",
+      "url": "https://drive.google.com/file/d/1iT2h0jn7d-ChYJBENsyoNygUQKuqFCSz/view",
+      "patterns": [
+        "GBV National Action Plan 2022–2032"
+      ]
+    },
+    {
+      "id": "fns",
+      "title": "Food and Nutrition Survey 2020",
+      "url": "https://www.unicef.org/timorleste/media/4606/file/Digital_Eng_TL%20Food%20Nutrition%20Survey%202020_FINAL_20%204%202022.pdf",
+      "patterns": [
+        "Food and Nutrition Survey 2020"
+      ]
+    },
+    {
+      "id": "eml",
+      "title": "Essential Medicines List 2025",
+      "url": "https://apps.ms.gov.tl/dnfm/docs/doc/EMLTL%202025,%20Approved.pdf",
+      "patterns": [
+        "Essential Medicines List 2025"
+      ]
+    },
+    {
+      "id": "nutrition-action-plan",
+      "title": "National Multisector Nutrition Action Plan 2024–2030",
+      "url": "https://www.unicef.org/timorleste/reports/national-multisector-nutrition-action-plan-2024-2030",
+      "patterns": [
+        "National Multisector Nutrition Action Plan 2024–2030"
+      ]
+    }
+  ]
+}

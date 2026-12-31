@@ -15,9 +15,9 @@
  *
  * Usage:
  *   node scripts/publish.js                  show what would happen, change nothing
- *   node scripts/publish.js --apply          commit and push
+ *   node scripts/publish.js --apply          commit what changed, and push it with any commits already waiting
  *   node scripts/publish.js --apply --no-push  commit locally only
- *   node scripts/publish.js --self-test
+ *   node scripts/publish.js --self-test      git behaviour is tested in a temporary repo with a local remote
  */
 
 const fs = require('fs');
@@ -25,16 +25,28 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..');
-const STATE = path.join(ROOT, 'state');
-const LIVENESS = path.join(STATE, 'last-publish.json');
 
-function git(args, opts) {
-  return execFileSync('git', args, Object.assign({ cwd: ROOT, encoding: 'utf8' }, opts || {})).trim();
+function git(args, root) {
+  return execFileSync('git', args, { cwd: root || ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 }
 
-function tryGit(args) {
-  try { return { ok: true, out: git(args) }; }
+function tryGit(args, root) {
+  try { return { ok: true, out: git(args, root) }; }
   catch (e) { return { ok: false, out: String((e.stderr || e.stdout || e.message) || '').trim() }; }
+}
+
+/**
+ * Commits waiting to be pushed, oldest last. A clean tree says nothing about these: text committed
+ * by hand or by refresh-change.js is not published until it is pushed (this script once reported
+ * "nothing to publish" with 14 commits waiting). Compared with the last known state of the upstream;
+ * nothing is fetched, and a push that the remote has moved past fails on its own.
+ */
+function waiting(root) {
+  const up = tryGit(['rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{upstream}'], root);
+  if (!up.ok) return { ok: false, why: up.out };
+  const log = tryGit(['log', '--format=%h %s', '@{upstream}..HEAD'], root);
+  if (!log.ok) return { ok: false, why: log.out };
+  return { ok: true, upstream: up.out, commits: log.out.split(/\r?\n/).filter(Boolean) };
 }
 
 /**
@@ -103,62 +115,83 @@ function main() {
   const apply = args.includes('--apply');
   const noPush = args.includes('--no-push');
   const allowPrototype = args.includes('--allow-prototype');
+  process.exitCode = publish({ apply, noPush, allowPrototype });
+}
 
-  const { reasons, warnings, meta } = preflight({ allowPrototype });
+/** The whole run; returns the exit code. `root` and `check` exist so the self-test can use a throwaway repo. */
+function publish({ apply, noPush, allowPrototype, root = ROOT, check = preflight }) {
+  const { reasons, warnings, meta } = check({ allowPrototype });
   if (reasons.length) {
     console.error('PUBLISH REFUSED:');
     for (const r of reasons) console.error('  - ' + r);
-    process.exit(2);
+    return 2;
   }
-  const NL = String.fromCharCode(10);
-  for (const w of (warnings || [])) console.log(NL + '  !! ' + w + NL);
+  for (const w of (warnings || [])) console.log('\n  !! ' + w + '\n');
 
-  const status = tryGit(['status', '--porcelain']);
-  if (!status.ok) { console.error('git status failed: ' + status.out); process.exit(1); }
+  const status = tryGit(['status', '--porcelain'], root);
+  if (!status.ok) { console.error('git status failed: ' + status.out); return 1; }
   const changed = status.out.split('\n').filter(Boolean);
+  const ahead = waiting(root);
 
-  if (!changed.length) { console.log('nothing to publish - working tree is clean'); return; }
+  // Before anything is committed: a push from here could carry commits nobody has been shown.
+  if (!ahead.ok && !(noPush && changed.length)) {
+    console.error('CANNOT TELL which commits are waiting to be published: the upstream branch is unknown or unreadable (' + ahead.why + '). Nothing was committed or pushed.');
+    console.error('Fix it with: git fetch origin, then git branch --set-upstream-to=origin/<branch>, and re-run.');
+    return 1;
+  }
+  if (!changed.length && !ahead.commits.length) { console.log('nothing to publish - working tree is clean'); return 0; }
 
-  console.log(`edition ${meta.edition} - ${changed.length} changed path(s):`);
-  for (const c of changed.slice(0, 40)) console.log('  ' + c);
-  if (changed.length > 40) console.log(`  ... and ${changed.length - 40} more`);
+  if (changed.length) {
+    console.log(`edition ${meta.edition} - ${changed.length} changed path(s):`);
+    for (const c of changed.slice(0, 40)) console.log('  ' + c);
+    if (changed.length > 40) console.log(`  ... and ${changed.length - 40} more`);
+  }
+  if (ahead.ok && ahead.commits.length) {
+    console.log(`${ahead.commits.length} commit(s) already made and waiting to be pushed to ${ahead.upstream}:`);
+    for (const c of ahead.commits) console.log('  ' + c);
+  }
 
   const msg = `Publish edition ${meta.edition} (text updated ${meta.lastUpdatedByAI})`;
 
   if (!apply) {
-    console.log('\nDRY RUN - nothing written. Would commit with message:');
-    console.log('  ' + msg);
-    console.log(noPush ? '  (and not push)' : '  (and push to origin)');
+    console.log('\nDRY RUN - nothing written.' + (changed.length ? ' Would commit with message:\n  ' + msg : ''));
+    console.log(noPush ? '  (and not push)' : `  --apply will push ${changed.length ? 'that commit' + (ahead.ok && ahead.commits.length ? ' and the waiting ones' : '') : 'the waiting commits'} to origin`);
     console.log('\nRe-run with --apply to publish.');
-    return;
+    return 0;
   }
 
-  // Stage deliberately: content, docs, data, scripts, the refresh workflow + SOP, and the repo files. Never `git add -A`.
-  for (const p of ['content', 'docs', 'data', 'scripts', 'state', 'workflows', 'README.md', 'SOP-quarterly-refresh.md', '.gitignore']) {
-    if (fs.existsSync(path.join(ROOT, p))) tryGit(['add', '--', p]);
+  if (changed.length) {
+    // Stage deliberately: content, docs, data, scripts, the refresh workflow + SOP, and the repo files. Never `git add -A`.
+    for (const p of ['content', 'docs', 'data', 'scripts', 'state', 'workflows', 'README.md', 'SOP-quarterly-refresh.md', '.gitignore']) {
+      if (fs.existsSync(path.join(root, p))) tryGit(['add', '--', p], root);
+    }
+
+    const commit = tryGit(['commit', '-m', msg], root);
+    if (!commit.ok && !/nothing to commit/i.test(commit.out)) {
+      console.error('commit failed: ' + commit.out); return 1;
+    }
+    console.log('committed.');
   }
 
-  const commit = tryGit(['commit', '-m', msg]);
-  if (!commit.ok && !/nothing to commit/i.test(commit.out)) {
-    console.error('commit failed: ' + commit.out); process.exit(1);
-  }
-  console.log('committed.');
-
-  if (!noPush) {
-    const push = tryGit(['push']);
+  if (noPush) {
+    console.log('not pushed (--no-push).');
+    if (!changed.length) return 0;
+  } else {
+    const push = tryGit(['push'], root);
     if (!push.ok) {
       console.error('PUSH FAILED (the commit is safe locally): ' + push.out);
       console.error('If no remote is configured yet, add one and re-run, or use --no-push.');
-      process.exit(1);
+      return 1;
     }
     console.log('pushed.');
   }
 
   // Liveness stamp. A quarterly job is invisible for 89 days at a time; something has to be able to
   // notice that it stopped. Written on the SUCCESS path only, so a failed publish does not look live.
-  fs.mkdirSync(STATE, { recursive: true });
-  const prev = fs.existsSync(LIVENESS) ? JSON.parse(fs.readFileSync(LIVENESS, 'utf8')) : {};
-  fs.writeFileSync(LIVENESS, JSON.stringify({
+  const liveness = path.join(root, 'state', 'last-publish.json');
+  fs.mkdirSync(path.dirname(liveness), { recursive: true });
+  const prev = fs.existsSync(liveness) ? JSON.parse(fs.readFileSync(liveness, 'utf8')) : {};
+  fs.writeFileSync(liveness, JSON.stringify({
     lastPublish: new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10), // SGT-pinned
     edition: meta.edition,
     lastUpdatedByAI: meta.lastUpdatedByAI,
@@ -166,9 +199,10 @@ function main() {
     previousPublish: prev.lastPublish || null,
   }, null, 2));
   console.log('liveness stamped: state/last-publish.json');
+  return 0;
 }
 
-module.exports = { preflight };
+module.exports = { preflight, waiting, publish };
 
 /* ------------------------------------------------------------------ self-test */
 if (require.main === module && process.argv.includes('--self-test')) {
@@ -254,6 +288,95 @@ if (require.main === module && process.argv.includes('--self-test')) {
     eq(/Never .git add -A./.test(raw), true, 'the phrase must exist in this file as prose');
     eq(/Never .git add -A./.test(CODE), false, 'and must NOT survive into the searched code');
   });
+
+  // --- git behaviour, in a throwaway repo whose "origin" is a bare repo beside it. Never the real remote.
+  {
+    const os = require('os');
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tlpub-'));
+    const bare = path.join(tmp, 'remote.git'), R = path.join(tmp, 'repo');
+    const who = ['-c', 'user.name=t', '-c', 'user.email=t@localhost'];
+    const meta = { edition: 'E1', lastUpdatedByAI: '2026-08-25', lastReviewedByHuman: null };
+    const pass0 = () => ({ reasons: [], warnings: [], meta });
+    const run = (o) => {
+      const out = [], log = console.log, err = console.error;
+      console.log = console.error = (x) => out.push(String(x));
+      try { return { code: publish(Object.assign({ root: R, check: pass0 }, o)), out: out.join('\n') }; }
+      finally { console.log = log; console.error = err; }
+    };
+    const has = (r, x) => { if (!r.out.includes(x)) throw new Error('expected ' + JSON.stringify(x) + ' in: ' + r.out); };
+    const hasnt = (r, x) => { if (r.out.includes(x)) throw new Error('did not expect ' + JSON.stringify(x) + ' in: ' + r.out); };
+    const remoteHead = () => git(['rev-parse', 'refs/heads/main'], bare);
+    const head = () => git(['rev-parse', 'HEAD'], R);
+    const commitFile = (name, subject) => {
+      fs.writeFileSync(path.join(R, 'content', name), subject);
+      git(['add', '--', 'content'], R); git(who.concat(['commit', '-q', '-m', subject]), R);
+    };
+    const NEVER = 'nothing to publish';
+    try {
+      fs.mkdirSync(path.join(R, 'content'), { recursive: true });
+      git(['init', '-q', '--bare', '-b', 'main', bare], tmp);
+      git(['init', '-q', '-b', 'main'], R);
+      git(['config', 'user.name', 't'], R); git(['config', 'user.email', 't@localhost'], R);
+      fs.writeFileSync(path.join(R, '.gitignore'), 'state/\n'); git(['add', '--', '.gitignore'], R);
+      commitFile('a.md', 'first');
+
+      t('git: no upstream -> says it cannot tell, exits non-zero, never "nothing to publish"', () => {
+        for (const apply of [false, true]) { const r = run({ apply }); eq(r.code, 1); has(r, 'CANNOT TELL'); hasnt(r, NEVER); }
+      });
+      git(['remote', 'add', 'origin', bare], R); git(['push', '-q', '-u', 'origin', 'main'], R);
+      t('git: clean and level with the upstream -> "nothing to publish", exit 0', () => {
+        const r = run({ apply: true }); eq(r.code, 0); has(r, NEVER);
+      });
+      commitFile('a.md', 'second change'); commitFile('b.md', 'third change');
+      const before = remoteHead();
+      t('git: clean but AHEAD, dry run -> lists each waiting commit, says --apply pushes them, pushes nothing', () => {
+        const r = run({}); eq(r.code, 0); hasnt(r, NEVER);
+        has(r, '2 commit(s) already made and waiting'); has(r, git(['rev-parse', '--short', 'HEAD'], R) + ' third change'); has(r, 'second change');
+        has(r, '--apply will push the waiting commits'); eq(remoteHead(), before);
+      });
+      t('git: clean but ahead, --apply with a failing pre-publish check -> refused, nothing pushed', () => {
+        const r = run({ apply: true, check: () => ({ reasons: ['stale page'], warnings: [], meta }) });
+        eq(r.code, 2); has(r, 'stale page'); eq(remoteHead(), before);
+      });
+      t('git: clean but ahead, --apply --no-push -> not pushed, and no liveness stamp', () => {
+        const r = run({ apply: true, noPush: true }); eq(r.code, 0); eq(remoteHead(), before);
+        eq(fs.existsSync(path.join(R, 'state', 'last-publish.json')), false);
+      });
+      t('git: clean but ahead, --apply -> PUSHES the waiting commits, adds none, stamps liveness', () => {
+        const h = head(), r = run({ apply: true });
+        eq(r.code, 0); eq(head(), h); eq(remoteHead(), h); has(r, 'pushed.');
+        eq(JSON.parse(fs.readFileSync(path.join(R, 'state', 'last-publish.json'), 'utf8')).edition, 'E1');
+      });
+      commitFile('a.md', 'fourth'); fs.writeFileSync(path.join(R, 'content', 'c.md'), 'uncommitted');
+      t('git: dirty AND ahead -> the dry run lists both, --apply commits and pushes both', () => {
+        const d = run({}); has(d, 'content/c.md'); has(d, 'fourth'); has(d, 'and the waiting ones');
+        const r = run({ apply: true }); eq(r.code, 0); eq(remoteHead(), head());
+        eq(git(['log', '-1', '--format=%s'], R), 'Publish edition E1 (text updated 2026-08-25)');
+      });
+      commitFile('a.md', 'fifth'); git(['remote', 'set-url', 'origin', path.join(tmp, 'gone.git')], R);
+      t('git: a push that fails exits non-zero and leaves the liveness stamp alone', () => {
+        const f = path.join(R, 'state', 'last-publish.json'); fs.writeFileSync(f, '{"mark":1}');
+        const r = run({ apply: true }); eq(r.code, 1); has(r, 'PUSH FAILED'); eq(fs.readFileSync(f, 'utf8'), '{"mark":1}');
+      });
+      git(['update-ref', '-d', 'refs/remotes/origin/main'], R);
+      t('git: an upstream that is configured but unreadable -> non-zero, never "nothing to publish"', () => {
+        const r = run({}); eq(r.code, 1); has(r, 'CANNOT TELL'); hasnt(r, NEVER);
+      });
+      git(['remote', 'set-url', 'origin', bare], R);
+      git(['config', 'remote.origin.fetch', '+refs/heads/none:refs/remotes/origin/none'], R);
+      fs.writeFileSync(path.join(R, 'content', 'd.md'), 'uncommitted');
+      t('git: unknown upstream with a DIRTY tree -> refused before committing, nothing pushed', () => {
+        const h = head(), rh = remoteHead();
+        for (const apply of [false, true]) { const r = run({ apply }); eq(r.code, 1); has(r, 'CANNOT TELL'); }
+        eq(head(), h, 'no commit'); eq(remoteHead(), rh, 'no push');
+      });
+      t('git: unknown upstream, dirty, --no-push -> may still commit locally', () => {
+        const h = head(), rh = remoteHead(), r = run({ apply: true, noPush: true });
+        eq(r.code, 0); eq(head() !== h, true); eq(remoteHead(), rh);
+      });
+    } catch (e) { t('git behaviour ran to completion', () => { throw e; }); }
+    finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+  }
 
   console.log(`publish: ${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);

@@ -4,7 +4,7 @@
     "edition": "2026-Q3-draft",
     "status": "published",
     "official": false,
-    "lastUpdatedByAI": "2026-12-29",
+    "lastUpdatedByAI": "2026-12-31",
     "lastReviewedByHuman": null,
     "reviewState": "no-named-reviewer",
     "selfDescription": "machine-generated summary of published sources",
@@ -15,14 +15,14 @@
   "sections": [
     {
       "id": "00",
-      "title": "What this is",
-      "lastUpdatedByAI": "2026-12-29",
+      "title": "About this page",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
       "id": "01",
       "title": "Executive summary",
-      "lastUpdatedByAI": "2026-12-29",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
@@ -34,73 +34,79 @@
     {
       "id": "02",
       "title": "Country context",
-      "lastUpdatedByAI": "2026-12-29",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
       "id": "03",
       "title": "Health status",
-      "lastUpdatedByAI": "2026-12-29",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
       "id": "04",
-      "title": "Organization and governance",
-      "lastUpdatedByAI": "2026-12-29",
+      "title": "Governance",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
       "id": "05",
-      "title": "Financing",
-      "lastUpdatedByAI": "2026-12-29",
+      "title": "How health services are organised and delivered",
+      "lastUpdatedByAI": "2026-12-31",
+      "lastReviewedByHuman": null
+    },
+    {
+      "id": "05b",
+      "title": "How services are performing, and where the gaps are",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
       "id": "06",
-      "title": "Workforce, education and infrastructure",
-      "lastUpdatedByAI": "2026-12-29",
+      "title": "Workforce and training",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
       "id": "07",
-      "title": "Service delivery and priority programmes",
-      "lastUpdatedByAI": "2026-12-29",
+      "title": "Financing",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
       "id": "08",
       "title": "Who is doing what",
-      "lastUpdatedByAI": "2026-12-29",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
       "id": "08b",
       "title": "National guidelines, policies and key documents",
-      "lastUpdatedByAI": "2026-12-29",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
       "id": "10",
       "title": "Sources and method",
-      "lastUpdatedByAI": "2026-12-29",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
       "id": "11",
       "title": "Limitations",
-      "lastUpdatedByAI": "2026-12-29",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
       "id": "12",
-      "title": "What changed this edition",
-      "lastUpdatedByAI": "2026-12-29",
+      "title": "What has changed",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
       "id": "13",
       "title": "Suggest an addition or correction",
-      "lastUpdatedByAI": "2026-12-29",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     }
   ],
@@ -284,5 +290,5 @@
     "National clinical guidelines largely date from 2004-2010.",
     "Whether the December 2023 national TB prevalence survey results were published is unverified."
   ],
-  "generated": "2026-12-29"
+  "generated": "2026-12-31"
 }

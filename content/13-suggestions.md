@@ -1,7 +1,6 @@
 # Tell us what we have missed or got wrong
 
-**This document is incomplete by construction, and the actor map in §8 is the part most likely to be
-wrong about you.** If you know something it does not, say so — no account, no login, no sign-up.
+If you know something this page does not, or it is wrong about you, tell us. You do not need an account.
 
 Especially welcome:
 
@@ -11,10 +10,8 @@ Especially welcome:
   **Tetun, Portuguese or Indonesian**.
 - **A correction to a figure**, ideally with the source you would use instead.
 - **Where published policy differs from actual practice** — which requirements are genuinely enforced
-  and which are not. This is the most valuable thing you can tell us and the hardest for a desk review
-  to find.
-- **Answers to the open questions in §11**, such as whether the 2023 national TB prevalence survey
-  results were published, or the legal basis of the INSP-TL approval requirement.
+  and which are not.
+- **Answers to the open questions in §11**.
 
 {{suggestions-form}}
 
@@ -27,26 +24,13 @@ Each carries a status so you can see how far it has been checked:
 
 | Status | Meaning |
 |---|---|
-| **New** | Published as received. **Not yet checked by the maintainer.** |
+| **New** | Screened for publication. **The facts have not been checked yet.** |
 | **Verified** | Checked against a source and it holds. |
 | **Incorporated** | The document text has been updated to reflect it. |
 | **Disputed** | Published, but the maintainer could not confirm it, or found contrary evidence. |
 
-⚠️ **A suggestion marked "new" carries no more authority than the person who sent it.** It is published
-so the information is not lost and so others can see it, not because this document vouches for it.
-
-# ⚠️ Why suggestions are published rather than posted instantly
-
-There is a moderation step between submitting and appearing here, and it is deliberate.
-
-This document names real organisations and real institutions. An unmoderated public comment box
-attached to it would be, within weeks, a spam surface — and, at worst, a place where an unfounded
-claim about a named organisation sits directly beneath a page that partners use to make funding and
-programme decisions. The moderation step exists to protect the people listed in §8, not to filter
-criticism.
-
-**Nothing is rejected for disagreeing with the document.** A suggestion the maintainer cannot confirm is
-published as **disputed**, with the reason — not deleted.
+Suggestions are screened before they appear, to keep out spam and unfounded claims about named organisations. The facts are checked separately. **None is rejected for
+disagreeing with the page.** One that cannot be confirmed is published as disputed, with the reason.
 
 # Published suggestions
 

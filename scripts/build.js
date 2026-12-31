@@ -6,7 +6,10 @@
  * with the same inputs produces byte-identical output except for the build stamp, which is why
  * --check can diff it in CI or in a pre-publish gate.
  *
- * The disclosure banner and every freshness stamp are GENERATED from content/_meta.json. They are
+ * Optional inputs, each absent = feature off: data/photos.json ({{photo:id}} figures and the header
+ * photo) and data/documents.json (official documents, linked where the text names them).
+ *
+ * The disclosure and every freshness stamp are GENERATED from content/_meta.json. They are
  * never authored in a content file, because a sentence a human has to remember to update is a
  * sentence that will eventually be false - and on this document the disclosure being false is the
  * one failure that discredits everything else.
@@ -14,7 +17,7 @@
  * Usage:
  *   node scripts/build.js              build to docs/index.html
  *   node scripts/build.js --check      build to memory and fail if docs/index.html differs
- *   node scripts/build.js --self-test  run assertions
+ *   node scripts/build.js --self-test  run assertions (on a throwaway site; a few read the real one)
  */
 
 const fs = require('fs');
@@ -24,9 +27,13 @@ const md = require('./lib/md');
 const charts = require('./lib/charts');
 
 const ROOT = path.join(__dirname, '..');
-const CONTENT = path.join(ROOT, 'content');
-const DOCS = path.join(ROOT, 'docs');
-const DATA = path.join(ROOT, 'data');
+/** The three trees a build reads or writes. A parameter so the self-test can build a throwaway root. */
+function pathsFor(root) {
+  return { content: path.join(root, 'content'), docs: path.join(root, 'docs'), data: path.join(root, 'data') };
+}
+const LIVE = pathsFor(ROOT);
+const DOCS = LIVE.docs;
+const DATA = LIVE.data;
 
 const esc = md.escapeHtml;
 
@@ -108,10 +115,43 @@ tbody tr:last-child td{border-bottom:0}
 .src-list{font-size:.82rem; margin:.2rem 0 .9rem}
 .src-list li{margin:.15rem 0}
 .src-head{margin:.8rem 0 .1rem}
-nav.toc{background:var(--card); border:1px solid var(--rule); border-radius:6px; padding:.9rem 1.1rem; margin:1.6rem 0}
-nav.toc p{margin:0 0 .4rem; font-weight:650; font-size:.9rem}
-nav.toc ol{margin:0; padding-left:1.3rem; font-size:.94rem}
+nav.toc{background:var(--card); border:1px solid var(--rule); border-radius:6px; padding:.6rem 1.1rem; margin:1.4rem 0}
+nav.toc summary{font-weight:650; font-size:.9rem; cursor:pointer}
+nav.toc ol{margin:.5rem 0 0; padding-left:1.3rem; font-size:.94rem}
 nav.toc li{margin:.22rem 0}
+
+/* ---- header: photo, one line of purpose, one line of status, two ways in ---- */
+figure.hero{margin:0 0 1.1rem}
+figure.hero img{display:block; width:100%; height:auto; max-height:40vh; object-fit:cover; border-radius:6px}
+.credit{font-size:.75rem; color:var(--muted); margin:.3rem 0 0}
+.credit a{color:inherit}
+.tagline{font-size:1.08rem; margin:.2rem 0 0}
+.status{font-size:.85rem; color:var(--muted); margin:.6rem 0 0}
+.quick{display:flex; flex-wrap:wrap; gap:.6rem; margin:1rem 0 0}
+.about{font-size:.92rem}
+
+/* ---- collapsed detail: notes in the text, footnotes, whole folded sections ---- */
+details.more{border:1px solid var(--rule); border-radius:6px; background:var(--card); padding:0 .95rem; margin:1rem 0}
+details.more>summary,details.notes>summary{cursor:pointer; padding:.55rem 0; font-weight:600; font-size:.92rem; color:var(--accent)}
+details.more[open]{padding-bottom:.5rem}
+details.more>.table-wrap{background:var(--bg)}
+details.notes{margin:1.2rem 0 .6rem; font-size:.86rem; color:var(--muted)}
+details.notes>ol{margin:.1rem 0 .6rem}
+sup.fnref{font-size:.72em; line-height:0; margin-left:.08em}
+sup.fnref a{text-decoration:none; padding:0 .12em}
+sup.fnref+sup.fnref::before{content:","}
+a.fnback{text-decoration:none}
+details.sec-fold{margin:2.6rem 0 0; padding-top:1.2rem; border-top:1px solid var(--rule)}
+details.sec-fold>summary{cursor:pointer}
+details.sec-fold>summary h2{display:inline; margin:0; padding:0; border:0}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:3px}
+
+/* official documents, linked where the text names them */
+a.doc{text-decoration-thickness:1px; text-underline-offset:.16em}
+
+figure.photo{margin:1.6rem 0}
+figure.photo img{display:block; border-radius:6px}
+figure.photo figcaption{font-size:.88rem; color:var(--muted); margin:.4rem 0 0}
 
 footer{margin-top:3rem; padding-top:1.2rem; border-top:1px solid var(--rule); font-size:.88rem; color:var(--muted)}
 .tetun{background:var(--card); border:1px solid var(--rule); border-radius:6px; padding:.2rem 1rem 1rem; margin:1.4rem 0}
@@ -161,6 +201,7 @@ svg.chart .nowlab{font-size:10px; fill:var(--muted)}
 .btn{display:inline-block; background:var(--accent); color:var(--bg); text-decoration:none;
   padding:.6rem 1.1rem; border-radius:6px; font-weight:650; font-size:.95rem}
 .btn:hover{filter:brightness(1.1)}
+.btn-2{background:var(--card); color:var(--accent); border:1px solid var(--rule)}
 .cta-sub{font-size:.82rem; color:var(--muted); margin:.35rem 0 0}
 ul.sugg{list-style:none; padding:0; margin:1rem 0}
 .sg{border:1px solid var(--rule); border-radius:6px; padding:.8rem 1rem; margin:.7rem 0; background:var(--card)}
@@ -181,6 +222,9 @@ ul.sugg{list-style:none; padding:0; margin:1rem 0}
   figure.fig{break-inside:avoid}
   h2{break-after:avoid}
   a[href^="http"]::after{content:" (" attr(href) ")"; font-size:.75em; color:#555; word-break:break-all}
+  /* the same few documents are named all over the text; \u00a710 prints each address once */
+  a.doc[href^="http"]::after,.credit a[href^="http"]::after{content:none}
+  figure.hero img{max-height:7cm}
   body{font-size:11pt}
 }
 /* ---- navigation (2026-08-25 usability audit) ----
@@ -188,7 +232,7 @@ ul.sugg{list-style:none; padding:0; margin:1rem 0}
    TOC's auto-numbering (1-15) contradicted the section numbers every cross-reference uses (0-13). */
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-section[id],div[id],figure[id]{scroll-margin-top:3.6rem}
+section[id],div[id],figure[id],li[id],sup[id],h3[id],h4[id]{scroll-margin-top:3.6rem}
 /* the ONE element that made the page body scroll sideways on a phone was an unbreakable inline URL */
 code{overflow-wrap:anywhere}
 .wrap a{overflow-wrap:anywhere}
@@ -210,7 +254,7 @@ code{overflow-wrap:anywhere}
 .tb-list a{display:block;padding:.28rem .6rem .28rem 3.2em;text-indent:-2.6em;border-radius:5px;
   text-decoration:none;color:var(--fg)}
 .tb-list a:hover{background:var(--card)}
-.tnum{display:inline-block;min-width:2.6em;color:var(--muted);font-weight:600}
+.tnum{display:inline-block;text-indent:0;min-width:2.6em;color:var(--muted);font-weight:600}
 .toc-omitted{color:var(--muted);padding:.28rem .6rem .28rem 3.2em;text-indent:-2.6em}
 nav.toc ol{list-style:none;padding-left:.2rem}
 .secnum{color:var(--muted);font-weight:600;margin-right:.55rem;font-size:.92em}
@@ -240,7 +284,8 @@ a.xref{text-decoration:none;border-bottom:1px dotted var(--accent)}
 .sn-list a:hover{background:var(--card);color:var(--fg)}
 .sn-list a.sn-active{background:var(--card);color:var(--accent);font-weight:650}
 .sn-list .tnum{min-width:2.2em}
-.sn-list .toc-omitted{padding:.26rem .55rem}
+.sn-list .toc-omitted{padding:.26rem .55rem .26rem 3.1em; text-indent:-2.55em}
+.sn-list .toc-omitted a,.tb-list .toc-omitted a{display:inline; padding:0}
 
 /* ---- share line in the header ---- */
 .share{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.7rem 0 0;font-size:.85rem}
@@ -257,7 +302,7 @@ a.xref{text-decoration:none;border-bottom:1px dotted var(--accent)}
 .fig-scroll svg.chart{min-width:560px}
 .fig-panel{font-size:.85rem;font-weight:650;color:var(--muted);margin:.9rem 0 .2rem}
 
-@media (max-width:34rem){ h1{font-size:1.55rem} .wrap{padding:1rem .9rem 3rem} }
+@media (max-width:34rem){ h1{font-size:1.55rem} .wrap{padding:1rem .9rem 3rem} figure.hero img{max-height:30vh} }
 `.trim();
 }
 
@@ -384,7 +429,7 @@ ${url ? `<meta property="og:url" content="${esc(url)}">` : ''}
  * paraphrase it wrongly. An assistant that can read a clean number with its source attached is far
  * likelier to reproduce the source than one guessing from rendered HTML.
  */
-function writeAiFiles(m, sections) {
+function llmsTxt(m, sections) {
   const url = m.canonicalUrl;
   const base = url ? url.replace(/\/[^/]*$/, '/') : '';
   const disc = meta.disclosure(m);
@@ -421,9 +466,12 @@ function writeAiFiles(m, sections) {
   lines.push(`- [Complete document as markdown](${base}llms-full.txt): the entire text, clean, no HTML`);
   lines.push(`- [Structured data](${base}data.json): edition metadata, section freshness, key figures`);
   lines.push('');
-  fs.writeFileSync(path.join(DOCS, 'llms.txt'), lines.join('\n'));
+  return lines.join('\n');
+}
 
-  // --- llms-full.txt : the whole document as markdown, straight from source
+/** llms-full.txt : the whole document as markdown, straight from source. Sections in page order. */
+function llmsFullTxt(m, sections, documents) {
+  const disc = meta.disclosure(m);
   const full = [];
   full.push(`# ${m.title}`, '');
   full.push(`Edition ${m.edition} | text updated by AI ${m.lastUpdatedByAI} | ` +
@@ -431,19 +479,26 @@ function writeAiFiles(m, sections) {
   full.push(`${disc.headline} ${disc.detail}`, '');
   full.push('UNOFFICIAL. Not endorsed by the Ministry of Health of Timor-Leste, WHO, or any government.', '');
   full.push('---', '');
-  for (const s of m.sections) {
-    const p = path.join(CONTENT, s.file);
-    if (!fs.existsSync(p)) continue;
+  for (const s of sections) {
     full.push(`## Section ${s.id} — ${s.title}`, '');
     full.push(`(text updated ${s.lastUpdatedByAI || 'unknown'}; ` +
               `${s.lastReviewedByHuman ? 'reviewed ' + s.lastReviewedByHuman : 'NOT reviewed by a human'})`, '');
-    full.push(fs.readFileSync(p, 'utf8').replace('{{sources-list}}', () => sourcesMarkdown(sections)).replace(/\{\{[a-z-]+(?::[a-z0-9-]+)?\}\}/g, '').trim(), '');
+    full.push(s.plain.replace('{{sources-list}}', () => sourcesMarkdown(sections)).replace(/\{\{[a-z-]+(?::[a-z0-9-]+)?\}\}/g, '').trim(), '');
     full.push('---', '');
   }
-  fs.writeFileSync(path.join(DOCS, 'llms-full.txt'), full.join('\n'));
+  if ((documents || []).length) {
+    full.push('## Official documents named on this page', '');
+    for (const d of documents) full.push(`- ${d.title}: ${d.url}`);
+    full.push('');
+  }
+  return full.join('\n');
+}
 
-  // --- data.json : the figures, each with its source, so they can be quoted exactly
-  const data = {
+/** data.json : the figures, each with its source, so they can be quoted exactly. */
+function dataJson(m) {
+  const url = m.canonicalUrl;
+  const disc = meta.disclosure(m);
+  return {
     document: {
       title: m.title, edition: m.edition, status: m.status,
       official: false,
@@ -532,7 +587,12 @@ function writeAiFiles(m, sections) {
     ],
     generated: meta.todaySGT(),
   };
-  fs.writeFileSync(path.join(DOCS, 'data.json'), JSON.stringify(data, null, 2));
+}
+
+function writeAiFiles(b) {
+  fs.writeFileSync(path.join(DOCS, 'llms.txt'), llmsTxt(b.meta, b.sections));
+  fs.writeFileSync(path.join(DOCS, 'llms-full.txt'), llmsFullTxt(b.meta, b.sections, b.documents));
+  fs.writeFileSync(path.join(DOCS, 'data.json'), JSON.stringify(dataJson(b.meta), null, 2));
 }
 
 /** robots.txt + sitemap.xml, so the page is actually crawlable rather than merely indexable. */
@@ -576,9 +636,9 @@ function writeCrawlFiles(m) {
  * the ONLY place on the page where text written by a stranger is rendered, so it is the one place an
  * injection could land.
  */
-function suggestionsBlock(m) {
+function suggestionsBlock(m, dataDir) {
   let list = { suggestions: [] };
-  const p = path.join(DATA, 'suggestions.json');
+  const p = path.join(dataDir || DATA, 'suggestions.json');
   if (fs.existsSync(p)) list = JSON.parse(fs.readFileSync(p, 'utf8'));
   const items = (list.suggestions || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
@@ -644,14 +704,17 @@ function tooltipScript() {
 /** '§3' from id '03', '§8b' from '08b', '§10' from '10'. The display number every cross-reference
  *  in the prose already uses - the TOC used to auto-number 1..15 against it, which made "Health
  *  status" section 3 in the text and item 5 in the contents. */
-function secNum(id) { return '\u00a7' + String(id).replace(/^0/, ''); }
+function secNum(id) { return String(id) === '00' ? '' : '\u00a7' + String(id).replace(/^0/, ''); }   // "About this page" has no number
 
 /** ordering key so omitted-section notices can be interleaved at their true position:
- *  '08b' -> 8.5 sits between '08' -> 8 and '10' -> 10, with the omitted '09' -> 9 between them. */
+ *  '08b' sits between '08' -> 8 and '10' -> 10, with the omitted '09' -> 9 after it.
+ *  '00' ("About this page") goes LAST: a reader wants the health system first, and the header's one
+ *  status line links down to it. */
 function ordKey(id) {
+  if (String(id) === '00') return 1000;
   const mch = /^(\d+)([a-z])?$/.exec(String(id));
   if (!mch) return 999;
-  return parseInt(mch[1], 10) + (mch[2] ? 0.5 : 0);
+  return parseInt(mch[1], 10) + (mch[2] ? (mch[2].charCodeAt(0) - 96) / 27 : 0);
 }
 
 /** One list of navigation entries - sections plus omitted placeholders - used by BOTH the sticky
@@ -734,6 +797,243 @@ function menuScript() {
 })();`.trim();
 }
 
+/** Opens whatever collapsed block a link points into, and everything for printing.
+ *  Enhancement only: with JS off every <details> still opens by hand, and browsers that implement the
+ *  HTML "reveal" rules open the ancestors of a #target themselves.
+ *  A click is NOT intercepted: the details are opened first, then the browser follows the link as
+ *  usual, so history, focus and "open in new tab" keep working. */
+function detailsScript() {
+  return `
+(function(){
+  function reveal(hash){
+    var id=hash.slice(1); try{ id=decodeURIComponent(id); }catch(e){}
+    var t=id&&document.getElementById(id); if(!t) return null;
+    var opened=false;
+    function open(d){ if(!d.open){ d.open=true; opened=true; } }
+    for(var e=t;e;e=e.parentElement){ if(e.tagName==='DETAILS') open(e); }
+    for(var i=0;i<t.children.length;i++){
+      var c=t.children[i];
+      if(c.tagName==='DETAILS'&&c.classList.contains('sec-fold')) open(c);
+    }
+    return opened?t:null;
+  }
+  function follow(){ var t=location.hash?reveal(location.hash):null; if(t) t.scrollIntoView(); }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');
+    if(a) reveal(a.getAttribute('href'));
+  });
+  window.addEventListener('hashchange',follow);
+  follow();
+  var shut=[];
+  window.addEventListener('beforeprint',function(){
+    document.querySelectorAll('details:not(.tb-menu)').forEach(function(d){ if(!d.open){ d.open=true; shut.push(d); } });
+  });
+  window.addEventListener('afterprint',function(){ shut.forEach(function(d){ d.open=false; }); shut=[]; });
+})();`.trim();
+}
+
+/* ------------------------------------------------------- optional data files */
+
+function readJsonIf(p) {
+  if (!fs.existsSync(p)) return null;
+  try { return JSON.parse(fs.readFileSync(p, 'utf8')); }
+  catch (e) { throw new Error(`${path.basename(p)} is not valid JSON: ${e.message}`); }
+}
+
+const isHttp = (u) => typeof u === 'string' && /^https?:\/\/[^\s"<>]+$/i.test(u);
+
+/**
+ * data/photos.json. Every entry is checked, used or not: these are other people's photographs, and a
+ * missing credit or licence is a licence breach on a public page, not a cosmetic gap.
+ */
+function loadPhotos(paths) {
+  const j = readJsonIf(path.join(paths.data, 'photos.json'));
+  if (!j) return { byId: new Map(), hero: null };
+  if (!Array.isArray(j.photos)) throw new Error('photos.json has no photos[] array');
+  const imgDir = path.join(paths.docs, 'img');
+  // readdir, not existsSync: Windows ignores case in a file name and the web server does not.
+  const files = new Set(fs.existsSync(imgDir) ? fs.readdirSync(imgDir) : []);
+  const byId = new Map();
+  for (const p of j.photos) {
+    const where = `photos.json, photo ${JSON.stringify(p && p.id)}`;
+    if (!p || !/^[a-z0-9-]+$/.test(String(p.id || ''))) throw new Error(`${where}: id must be lower-case letters, digits and -`);
+    if (byId.has(p.id)) throw new Error(`${where}: duplicate id`);
+    for (const k of ['file', 'alt', 'credit', 'licence', 'sourceUrl']) {
+      if (typeof p[k] !== 'string' || !p[k].trim()) throw new Error(`${where}: ${k} is missing`);
+    }
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(p.file)) throw new Error(`${where}: file must be a bare file name inside docs/img/, got ${JSON.stringify(p.file)}`);
+    if (!files.has(p.file)) throw new Error(`${where}: docs/img/${p.file} does not exist (the name is case-sensitive)`);
+    if (!isHttp(p.sourceUrl)) throw new Error(`${where}: sourceUrl must be an http(s) address`);
+    if (p.licenceUrl && !isHttp(p.licenceUrl)) throw new Error(`${where}: licenceUrl must be an http(s) address`);
+    for (const k of ['width', 'height']) {
+      if (p[k] !== undefined && !(Number.isInteger(p[k]) && p[k] > 0)) throw new Error(`${where}: ${k} must be a whole number of pixels`);
+    }
+    byId.set(p.id, p);
+  }
+  if (j.hero && !byId.has(j.hero)) throw new Error(`photos.json: hero ${JSON.stringify(j.hero)} is not a photo id in the file`);
+  return { byId, hero: j.hero ? byId.get(j.hero) : null };
+}
+
+function getPhoto(photos, id) {
+  const p = photos.byId.get(id);
+  if (!p) throw new Error(`unknown photo id "${id}" - not in data/photos.json`);
+  return p;
+}
+
+function photoImg(p, lazy) {
+  return `<img src="img/${esc(p.file)}" alt="${esc(p.alt)}"` +
+    (p.width && p.height ? ` width="${p.width}" height="${p.height}"` : '') + (lazy ? ' loading="lazy" decoding="async"' : '') + '>';
+}
+
+function photoCredit(p) {
+  const link = (u, text) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
+  return `Photo: ${link(p.sourceUrl, p.credit)}, ${p.licenceUrl ? link(p.licenceUrl, p.licence) : esc(p.licence)}` +
+    (p.changes ? `. ${esc(p.changes.replace(/\.$/, ''))}` : '') + '.';
+}
+
+function photoFigure(p) {
+  return `<figure class="photo">${photoImg(p, true)}<figcaption>` +
+    (p.caption ? `${esc(p.caption)}` : '') + `<div class="credit">${photoCredit(p)}</div></figcaption></figure>`;
+}
+
+/** One line for llms-full.txt. */
+function photoLine(p) {
+  return `[Photo: ${String(p.caption || p.alt).trim().replace(/\.$/, '')}. ${p.credit}, ${p.licence}]`;
+}
+
+/** data/documents.json -> [{ id, title, url, patterns: [{ text, re }] }]. */
+function loadDocuments(paths) {
+  const j = readJsonIf(path.join(paths.data, 'documents.json'));
+  if (!j) return [];
+  if (!Array.isArray(j.documents)) throw new Error('documents.json has no documents[] array');
+  const ids = new Set(), owner = new Map();
+  return j.documents.map((d) => {
+    const where = `documents.json, document ${JSON.stringify(d && d.id)}`;
+    if (!d || typeof d.id !== 'string' || !d.id.trim()) throw new Error(`${where}: id is missing`);
+    if (ids.has(d.id)) throw new Error(`${where}: duplicate id`);
+    ids.add(d.id);
+    if (typeof d.title !== 'string' || !d.title.trim()) throw new Error(`${where}: title is missing`);
+    if (!isHttp(d.url)) throw new Error(`${where}: url must be an http(s) address, got ${JSON.stringify(d.url)}`);
+    if (!Array.isArray(d.patterns) || !d.patterns.length) throw new Error(`${where}: patterns[] is empty`);
+    const patterns = [...new Set(d.patterns)].map((text) => {
+      if (typeof text !== 'string' || text !== text.trim() || !/[\p{L}\p{N}]/u.test(text)) throw new Error(`${where}: bad pattern ${JSON.stringify(text)}`);
+      if (owner.has(text)) throw new Error(`documents.json: the pattern ${JSON.stringify(text)} is claimed by both "${owner.get(text)}" and "${d.id}"`);
+      owner.set(text, d.id);
+      return { text, re: patternRe(text) };
+    });
+    return { id: d.id, title: d.title.trim(), url: d.url, patterns };
+  });
+}
+
+/** Whole words, where a word may contain accents (JavaScript's \b treats the u-acute of "Sa\u00fade" as a gap). */
+function patternRe(text) {
+  const W = '[\\p{L}\\p{M}\\p{N}_]';
+  const lit = esc(text).replace(/[.*+?^${}()|[\]\\/]/g, '\\$&').replace(/&#39;/g, "(?:&#39;|')");
+  const isW = (c) => /[\p{L}\p{M}\p{N}_]/u.test(c);
+  const chars = [...text];
+  return new RegExp((isW(chars[0]) ? `(?<!${W})` : '') + lit + (isW(chars[chars.length - 1]) ? `(?!${W})` : ''), 'gu');
+}
+
+/* ------------------------------------------------------- linking inside rendered HTML */
+
+const TOKEN = /<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1\s*>|<\/?[a-zA-Z](?:"[^"]*"|'[^']*'|[^'">])*>|[^<]+|</g;
+const VOID = new Set(['img', 'br', 'hr', 'input', 'wbr', 'col', 'source', 'path', 'line', 'rect', 'circle']);
+
+/**
+ * Rewrite the TEXT of an HTML fragment and nothing else: tags pass through byte for byte, so an
+ * attribute can never be altered, and text inside any `skip` element is left alone.
+ * onTag(name, closing, tag) sees every tag that is not inside a skipped element.
+ */
+function mapText(html, skip, onText, onTag) {
+  let inside = null, depth = 0;
+  return html.replace(TOKEN, (tok, opaque) => {
+    if (opaque) return tok;
+    const m = /^<(\/?)([a-zA-Z][a-zA-Z0-9]*)/.exec(tok);
+    if (!m) return inside || tok.startsWith('<!--') ? tok : onText(tok);
+    const name = m[2].toLowerCase(), closing = m[1] === '/';
+    const single = VOID.has(name) || /\/>$/.test(tok);
+    if (inside) {
+      if (name === inside && !single) { depth += closing ? -1 : 1; if (depth === 0) inside = null; }
+      return tok;
+    }
+    if (!closing && !single && skip.has(name)) { inside = name; depth = 1; }
+    if (onTag && !single) onTag(name, closing, tok);
+    return tok;
+  });
+}
+
+const DOC_SKIP = new Set(['a', 'code', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'summary', 'figcaption', 'svg']);
+const DOC_BLOCKS = new Set(['p', 'li', 'td', 'th']);
+
+/**
+ * Which stretches of one text node name a document. Longest pattern first across the whole node, so
+ * "Plan 2030" never claims part of a longer title that merely starts later. Entities are opaque.
+ */
+function documentSpans(text, documents) {
+  const all = [];
+  for (const d of documents) for (const p of d.patterns) {
+    for (const m of text.matchAll(p.re)) all.push({ d, len: p.text.length, at: m.index, end: m.index + m[0].length });
+  }
+  if (!all.length) return all;
+  const entities = [...text.matchAll(/&(?:#\d+|#x[0-9a-f]+|[a-z][a-z0-9]*);/gi)].map(m => [m.index, m.index + m[0].length]);
+  const cuts = (i) => entities.some(([a, b]) => i > a && i < b);
+  const taken = [];
+  for (const c of all.sort((x, y) => y.len - x.len || x.at - y.at)) {
+    if (cuts(c.at) || cuts(c.end) || taken.some(t => c.at < t.end && t.at < c.end)) continue;
+    taken.push(c);
+  }
+  return taken.sort((x, y) => x.at - y.at);
+}
+
+/**
+ * Link the first mention of each official document in each block. A block that already links the
+ * document's address by hand BEFORE naming it is left as it is. Adds the id of every document linked to `named`.
+ */
+function linkDocuments(html, documents, named) {
+  if (!documents.length) return html;
+  const byHref = new Map(documents.map(d => [esc(d.url), d]));
+  const blocks = [];
+  return mapText(html, DOC_SKIP, (text) => {
+    if (!blocks.length) return text;
+    const done = blocks[blocks.length - 1];
+    let out = '', at = 0;
+    for (const s of documentSpans(text, documents)) {
+      if (done.has(s.d.id)) continue;
+      done.add(s.d.id);
+      if (named) named.add(s.d.id);
+      out += text.slice(at, s.at) + `<a class="doc" href="${esc(s.d.url)}" target="_blank" rel="noopener noreferrer">${text.slice(s.at, s.end)}</a>`;
+      at = s.end;
+    }
+    return out + text.slice(at);
+  }, (name, closing, tag) => {
+    if (DOC_BLOCKS.has(name)) { if (closing) blocks.pop(); else blocks.push(new Set()); }
+    if (name === 'a' && !closing) {
+      const d = byHref.get((/\shref="([^"]*)"/.exec(tag) || [])[1]);
+      if (d) { if (named) named.add(d.id); if (blocks.length) blocks[blocks.length - 1].add(d.id); }
+    }
+  });
+}
+
+const XREF_SKIP = new Set(['a', 'code', 'pre', 'summary', 'svg']);
+
+/**
+ * Make the cross-references (\u00a78, \u00a75b...) actual links. External document references are never
+ * linkified: they are always decimal-suffixed ("CCS \u00a72.3.1", "NHSSP II \u00a75.1"), which the
+ * negative lookahead excludes. \u00a79 links to the omitted-section notice; a number with no matching
+ * section is left as plain text rather than becoming a broken link.
+ */
+function linkCrossRefs(html, m) {
+  const secIds = new Set(m.sections.map(x => x.id));
+  const omIds = new Set((m.omittedSections || []).filter(x => x.renderNotice).map(x => x.id));
+  return mapText(html, XREF_SKIP, (text) =>
+    text.replace(/(?:\u00a7|&sect;)(\d{1,2}(?:[a-z](?![a-zA-Z0-9]))?)(?![a-zA-Z]?\.?\d)/g, (m0, num) => {
+      const id = /^\d(?!\d)/.test(num) ? '0' + num : num;
+      if (secIds.has(id)) return `<a class="xref" href="#sec-${id}">\u00a7${num}</a>`;
+      if (omIds.has(id)) return `<a class="xref" href="#omitted-${id}">\u00a7${num}</a>`;
+      return m0;
+    }));
+}
+
 /* ---------------------------------------------------------------- assembly */
 
 /**
@@ -741,13 +1041,16 @@ function menuScript() {
  *
  * GENERATED from the rendered page, never typed: a hand-kept list would go stale the first time a
  * citation changed, and the page tells an unreviewed document's reader to check it against this list.
- * The full address is printed so the list still works on paper.
+ * The full address is printed so the list still works on paper. An official document is listed under its
+ * title from documents.json, not under whichever short name the text happened to use first.
  */
-function citedLinks(html) {
+function citedLinks(html, documents) {
+  const titles = new Map((documents || []).map(d => [esc(d.url), esc(d.title)]));
   const seen = new Map();
-  for (const a of html.matchAll(/<a [^>]*href="(https?:[^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
+  // a photo's credit links say where the photograph came from, not where a statement did
+  for (const a of html.replace(/<figure class="photo"[\s\S]*?<\/figure>/g, '').matchAll(/<a [^>]*href="(https?:[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
     const label = a[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-    if (!seen.has(a[1])) seen.set(a[1], label);
+    if (!seen.has(a[1])) seen.set(a[1], titles.get(a[1]) || label);
   }
   return [...seen];
 }
@@ -763,7 +1066,7 @@ function sourcesMarkdown(sections) {
 
 function sourcesList(sections) {
   return sections.map(s => {
-    const links = citedLinks(s.html);
+    const links = s.cited;
     if (!links.length) return '';
     return '<p class="src-head"><b>' + secNum(s.id) + ' ' + esc(s.title) + '</b></p><ul class="src-list">' +
       links.map(([u, label]) => {
@@ -774,11 +1077,75 @@ function sourcesList(sections) {
   }).join('');
 }
 
+const TAGLINE = 'How health care in Timor-Leste is organised and delivered, how it is performing, and who is already working on what. For anyone planning or doing health work there.';
+
+/** The disclosures the light header moves out of the reader's way, at the top of "About this page". */
+function aboutBlock(m, disc) {
+  return `<div class="about">
+      <p>This is <b>not</b> an official document. It carries no government, WHO or institutional sanction.</p>
+      <p>${esc(disc.headline)} ${esc(disc.detail)}</p>
+      <p>Edition ${esc(m.edition)}. Text last updated by AI: ${esc(m.lastUpdatedByAI || 'unknown')}. Last reviewed by a human: not reviewed. Document language: English.${
+        m.conceptDoi ? ` DOI: <a href="https://doi.org/${esc(m.conceptDoi)}">${esc(m.conceptDoi)}</a>.` : ''}</p>
+    </div>`;
+}
+
+function shareRow(m) {
+  return m.shortUrl ? `<div class="share">
+    <span class="sh-label">Share this page:</span>
+    <a href="${esc(m.shortUrl)}"><code>${esc(m.shortUrl.replace(/^https?:\/\//, ''))}</code></a>
+    <button type="button" id="copylink" data-url="${esc(m.shortUrl)}">Copy link</button>
+  </div>` : '';
+}
+
+/**
+ * The top of the page. An edition with no named reviewer - the normal state since 2026-12-29 - gets a
+ * light header: one quiet line says unofficial, written by AI, not reviewed by a person, and when; the
+ * rest of the disclosure is in "About this page". States that name a reviewer keep the banner, because
+ * there it carries news the reader cannot infer: which text has changed since that person signed off.
+ */
+function headerHtml(m, sections, disc, hero) {
+  const heroFig = hero
+    ? `<figure class="hero">${photoImg(hero, false)}<figcaption class="credit">${photoCredit(hero)}</figcaption></figure>` : '';
+  if (disc.state === 'no-named-reviewer') {
+    const go = (id, label, cls) => sections.some(s => s.id === id) ? `<a class="${cls}" href="#sec-${id}">${label}</a>` : '';
+    return `
+<header id="top">
+  ${heroFig}
+  <h1>${esc(m.title)}</h1>
+  <p class="tagline">${esc(m.tagline || TAGLINE)}</p>
+  <p class="status">Unofficial. Written by AI from published sources and not reviewed by a person. Updated ${esc(m.lastUpdatedByAI || 'unknown')}. <a href="#sec-00">About this page</a></p>
+  <p class="quick">${go('01', 'Executive summary', 'btn')} ${go('01b', 'Rezumu iha Tetun', 'btn btn-2')}</p>
+  ${shareRow(m)}
+</header>`;
+  }
+  return `
+<header id="top">
+  ${heroFig}
+  <p class="eyebrow">Unofficial &middot; AI-compiled &middot; Edition ${esc(m.edition)}</p>
+  <h1>${esc(m.title)}</h1>
+  <p class="sub">An orientation document for anyone considering or delivering health work in
+  Timor-Leste. It is <b>not</b> an official document and carries no government, WHO or institutional
+  sanction. Its purpose is to help you act in line with national priorities and avoid duplicating
+  work others are already doing.</p>
+  <div class="stamps">
+    <span class="stamp">Text last updated by AI: <b>${esc(m.lastUpdatedByAI || 'unknown')}</b></span>
+    <span class="stamp">Last reviewed by a human: <b>${esc(m.lastReviewedByHuman || 'never')}</b></span>
+    <span class="stamp">Document language: <b>English</b></span>
+  </div>
+  ${shareRow(m)}
+</header>
+
+<div class="notice sev-${esc(disc.severity)}">
+  <p class="n-head">${esc(disc.headline)}</p>
+  <p>${esc(disc.detail)}</p>
+</div>`;
+}
+
 function buildHtml(m, sections, opts) {
   const o = opts || {};
   const today = o.today || meta.todaySGT();
   const disc = meta.disclosure(m, today);
-  const stale = meta.staleness(m, today);
+  const light = disc.state === 'no-named-reviewer';
 
   const toc = navEntries(m, sections);
 
@@ -790,15 +1157,33 @@ function buildHtml(m, sections, opts) {
     const st = meta.sectionState(s, m, today);
     const flag = (st === 'changed-since-review' || st === 'never-reviewed')
       ? `<span class="flag">${st === 'never-reviewed' ? 'not yet reviewed' : 'changed since review'}</span>` : '';
-    const revTxt = st === 'no-named-reviewer' ? 'machine-generated, not reviewed by a human'
-      : s.lastReviewedByHuman ? `reviewed ${esc(s.lastReviewedByHuman)}` : 'not yet reviewed';
-    return { key: ordKey(s.id), html: `
+    const revTxt = s.lastReviewedByHuman ? `reviewed ${esc(s.lastReviewedByHuman)}` : 'not yet reviewed';
+    const stamp = st === 'no-named-reviewer' ? `Updated ${esc(s.lastUpdatedByAI || 'unknown')}`
+      : `Text updated ${esc(s.lastUpdatedByAI || 'unknown')} &middot; ${revTxt}${flag}`;
+    const h2 = `<h2><span class="secnum">${secNum(s.id)}</span>${esc(s.title)}</h2>`;
+    const inner = `<p class="sec-stamp">${stamp}</p>
+      ${light && s.id === '00' ? aboutBlock(m, disc) : ''}
+      ${s.html}`;
+    // the Tetun machine translation is one click away, for the readers who want it
+    return { key: ordKey(s.id), html: s.id === '01b' ? `
     <section id="sec-${esc(s.id)}">
-      <h2><span class="secnum">${secNum(s.id)}</span>${esc(s.title)}</h2>
-      <p class="sec-stamp">Text updated ${esc(s.lastUpdatedByAI || 'unknown')} &middot; ${revTxt}${flag}</p>
-      ${s.html}
+      <details class="sec-fold"><summary>${h2}</summary>
+      ${inner}
+      </details>
+    </section>` : `
+    <section id="sec-${esc(s.id)}">
+      ${h2}
+      ${inner}
     </section>` };
   });
+  // the header's "About this page" link and the disclosures behind it must exist whatever the content does
+  if (light && !sections.some(s => s.id === '00')) {
+    flow.push({ key: ordKey('00'), html: `
+    <section id="sec-00">
+      <h2>About this page</h2>
+      ${aboutBlock(m, disc)}
+    </section>` });
+  }
   for (const om of (m.omittedSections || []).filter(x => x.renderNotice)) {
     flow.push({ key: ordKey(om.id), html: `
     <div class="notice" id="omitted-${esc(om.id)}">
@@ -869,38 +1254,17 @@ ${seoHead(m, disc)}
 </nav>
 <div class="wrap">
 
-<header id="top">
-  <p class="eyebrow">Unofficial &middot; ${disc.state === 'no-named-reviewer' ? 'Machine-generated &middot; Not reviewed by a human' : 'AI-compiled'} &middot; Edition ${esc(m.edition)}</p>
-  <h1>${esc(m.title)}</h1>
-  <p class="sub">${disc.state === 'no-named-reviewer' ? 'A <b>machine-generated summary of published sources</b>, with links so you can check them, for' : 'An orientation document for'} anyone considering or delivering health work in
-  Timor-Leste. It is <b>not</b> an official document and carries no government, WHO or institutional
-  sanction. Its purpose is to help you act in line with national priorities and avoid duplicating
-  work others are already doing.</p>
-  <div class="stamps">
-    <span class="stamp">Text last updated by AI: <b>${esc(m.lastUpdatedByAI || 'unknown')}</b></span>
-    <span class="stamp">Last reviewed by a human: <b>${disc.state === 'no-named-reviewer' ? 'not reviewed' : esc(m.lastReviewedByHuman || 'never')}</b></span>
-    <span class="stamp">Document language: <b>English</b></span>
-  </div>
-  ${m.shortUrl ? `<div class="share">
-    <span class="sh-label">Share this page:</span>
-    <a href="${esc(m.shortUrl)}"><code>${esc(m.shortUrl.replace(/^https?:\/\//, ''))}</code></a>
-    <button type="button" id="copylink" data-url="${esc(m.shortUrl)}">Copy link</button>
-  </div>` : ''}
-</header>
-
-<div class="notice sev-${esc(disc.severity)}">
-  <p class="n-head">${esc(disc.headline)}</p>
-  <p>${esc(disc.detail)}</p>
-</div>
+${headerHtml(m, sections, disc, o.hero)}
 
 <div id="staleness" class="notice" style="display:none"></div>
 <div id="tip" role="status" aria-live="polite"></div>
 
 <nav class="toc" aria-label="Contents">
-  <p>Contents</p>
+  <details><summary>Contents</summary>
   <ol>
       ${toc}
   </ol>
+  </details>
 </nav>
 
 ${body}
@@ -923,6 +1287,7 @@ ${body}
 <script>${stalenessScript(m)}</script>
 <script>${tooltipScript()}</script>
 <script>${menuScript()}</script>
+<script>${detailsScript()}</script>
 <script>${scrollspyScript()}</script>
 <script>${copyLinkScript()}</script>
 </body>
@@ -932,9 +1297,14 @@ ${body}
 
 /* ---------------------------------------------------------------- driver */
 
-function loadSections(m) {
+function loadSections(m, opts) {
+  const o = opts || {};
+  const paths = o.paths || LIVE;
+  const photos = o.photos || loadPhotos(paths);
+  const documents = o.documents || loadDocuments(paths);
+  const named = o.named || new Set();
   const rendered = m.sections.map(s => {
-    const p = path.join(CONTENT, s.file);
+    const p = path.join(paths.content, s.file);
     if (!fs.existsSync(p)) {
       if (s.required) throw new Error(`missing required content file: ${s.file}`);
       return null;
@@ -944,7 +1314,11 @@ function loadSections(m) {
       throw new Error(`content file ${s.file} is effectively empty (${raw.trim().length} chars) but is marked required`);
     }
     // section files start their own headings at h3 - the h2 is the section title we emit
-    const r = md.render(raw, { headingOffset: 2, slugPrefix: 's' + s.id });
+    let r, plain;
+    try {
+      r = md.render(raw, { headingOffset: 2, slugPrefix: 's' + s.id, footnotePrefix: s.id });
+      plain = md.plain(raw);
+    } catch (e) { throw new Error(`${s.file}: ${e.message}`); }
 
     // {{chart:id}} -> the rendered figure. Substituted AFTER markdown so the SVG is never mangled
     // by the inline formatter, and an unknown id THROWS rather than leaving a placeholder visible
@@ -952,35 +1326,27 @@ function loadSections(m) {
     // The placeholder sits alone in its own paragraph, so markdown wraps it as <p>{{chart:x}}</p>.
     // Absorb that wrapper: a <figure> inside a <p> is invalid HTML and browsers silently close the
     // paragraph early, which breaks the surrounding layout in ways that are tedious to trace back.
-    // Make the ~96 cross-references (\u00a78, \u00a75...) actual links. External document references are
-    // never linkified: they are always decimal-suffixed ("CCS \u00a72.3.1", "NHSSP II \u00a75.1"), which the
-    // negative lookahead excludes - verified against every \u00a7-pattern in the content before this was
-    // enabled. \u00a79 links to the omitted-section notice; a number with no matching section is left as
-    // plain text rather than becoming a broken link.
-    const secIds = new Set(m.sections.map(x => x.id));
-    const omIds = new Set((m.omittedSections || []).map(x => x.id));
-    const pad = n => { const mm = /^(\d+)([a-z])?$/.exec(n); return (mm[1].length < 2 ? '0' + mm[1] : mm[1]) + (mm[2] || ''); };
-    const linkify = h => h.replace(/(?:\u00a7|&sect;)(\d{1,2}[ab]?)(?!\.?\d)/g, (m0, num) => {
-      const id = pad(num);
-      if (secIds.has(id)) return `<a class="xref" href="#sec-${id}">\u00a7${num}</a>`;
-      if (omIds.has(id)) return `<a class="xref" href="#omitted-${id}">\u00a7${num}</a>`;
-      return m0;
-    });
 
-    const sg = suggestionsBlock(m);
+    const sg = suggestionsBlock(m, paths.data);
     const html = r.html
       .replace(/<p>\s*\{\{chart:([a-z0-9-]+)\}\}\s*<\/p>/g, (m0, id) => charts.render(id))
       .replace(/\{\{chart:([a-z0-9-]+)\}\}/g, (m0, id) => charts.render(id))
+      .replace(/<p>\s*\{\{photo:([a-z0-9-]+)\}\}\s*<\/p>/g, (m0, id) => photoFigure(getPhoto(photos, id)))
       .replace(/<p>\s*\{\{suggestions-form\}\}\s*<\/p>/g, () => sg.cta)
       .replace(/<p>\s*\{\{suggestions-list\}\}\s*<\/p>/g, () => sg.body);
-    const linked = linkify(html);
-    if (/\{\{chart:/.test(linked)) throw new Error(`${s.file}: a malformed chart placeholder survived rendering`);
+    // the Tetun summary is frozen until a native speaker checks it: nothing outside its own file may change it
+    const linked = linkCrossRefs(s.id === '01b' ? html : linkDocuments(html, documents, named), m);
+    if (/\{\{\s*(?:charts?|photos?)\b/i.test(linked.replace(/<code>[\s\S]*?<\/code>/g, ''))) throw new Error(`${s.file}: a malformed chart or photo placeholder survived rendering - write {{photo:some-id}} or {{chart:some-id}}, alone in its own paragraph`);
 
-    return Object.assign({}, s, { html: linked, headings: r.headings });
-  }).filter(Boolean);
+    return Object.assign({}, s, {
+      html: linked, headings: r.headings,
+      plain: plain.replace(/\{\{photo:([a-z0-9-]+)\}\}/g, (m0, id) => photoLine(getPhoto(photos, id))),
+    });
+  }).filter(Boolean).sort((a, b) => ordKey(a.id) - ordKey(b.id));   // page order, so "00" is last in every list
   // after EVERY section is rendered, so the list can see them all
+  for (const s of rendered) s.cited = citedLinks(s.html, documents);
   const list = sourcesList(rendered);
-  return rendered.map(s => Object.assign({}, s, { cited: citedLinks(s.html), html: s.html.replace(/<p>\s*\{\{sources-list\}\}\s*<\/p>/, () => list) }));
+  return rendered.map(s => Object.assign({}, s, { html: s.html.replace(/<p>\s*\{\{sources-list\}\}\s*<\/p>/, () => list) }));
 }
 
 /**
@@ -998,8 +1364,8 @@ function loadSections(m) {
  * is what a reader actually receives - a name reintroduced by a chart label, a data file or a
  * generated block is caught just the same as one typed into the prose.
  */
-function assertSuppressionHonoured(html) {
-  const p = path.join(DATA, 'suppression.json');
+function assertSuppressionHonoured(html, dataDir) {
+  const p = path.join(dataDir || DATA, 'suppression.json');
   if (!fs.existsSync(p)) return [];
   const supp = JSON.parse(fs.readFileSync(p, 'utf8')).suppressed || [];
   const hay = html.toLowerCase();
@@ -1026,17 +1392,30 @@ function assertSuppressionHonoured(html) {
 
 function build(opts) {
   const o = opts || {};
-  const m = meta.load(path.join(CONTENT, '_meta.json'), { today: o.today });
-  const sections = loadSections(m);
-  const html = buildHtml(m, sections, o);
+  const paths = o.root ? pathsFor(o.root) : LIVE;
+  const m = meta.load(path.join(paths.content, '_meta.json'), { today: o.today });
+  const photos = loadPhotos(paths);
+  const documents = loadDocuments(paths);
+  const named = new Set();
+  const sections = loadSections(m, { paths, photos, documents, named });
+  const html = buildHtml(m, sections, Object.assign({ hero: photos.hero }, o));
 
-  const violations = assertSuppressionHonoured(html);
+  const violations = assertSuppressionHonoured(html, paths.data);
   if (violations.length) {
     throw new Error('SUPPRESSION VIOLATED - refusing to build:\n  - ' + violations.join('\n  - ') +
       '\nRemove them from the content and from data/actors.json. Do NOT edit data/suppression.json to silence this.');
   }
 
-  return { html, meta: m, sections };
+  const dead = deadAnchors(html);
+  if (dead.length) throw new Error('these links point to a place that is not on the page: ' + dead.join(', '));
+
+  return { html, meta: m, sections, documents: documents.filter(d => named.has(d.id)) };
+}
+
+/** In-page links whose target does not exist: they look fine and do nothing when a reader taps them. */
+function deadAnchors(html) {
+  const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(x => x[1]));
+  return [...new Set([...html.matchAll(/<a [^>]*href="#([^"]+)"/g)].map(x => x[1]).filter(x => !ids.has(x)).map(x => '#' + x))];
 }
 
 function main() {
@@ -1063,7 +1442,7 @@ function main() {
   fs.writeFileSync(out, r.html);
   fs.writeFileSync(path.join(DOCS, '.nojekyll'), '');
   writeCrawlFiles(r.meta);
-  writeAiFiles(r.meta, r.sections);
+  writeAiFiles(r);
 
   const words = r.sections.reduce((n, s) =>
     n + s.html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length, 0);
@@ -1111,6 +1490,52 @@ if (require.main === module && process.argv.includes('--self-test')) {
   });
   const S = () => [{ id: '01', title: 'Executive summary', lastUpdatedByAI: '2026-08-25', lastReviewedByHuman: '2026-08-01', html: '<p>x</p>' }];
 
+  const throws = (fn, re) => {
+    let msg = null;
+    try { fn(); } catch (e) { msg = e.message; }
+    if (msg === null) throw new Error('expected a throw, got none');
+    if (!re.test(msg)) throw new Error('throw did not match ' + re + ': ' + msg);
+  };
+  const count = (h, n) => h.split(n).length - 1;
+
+  // A throwaway site, so these tests neither read nor touch the real content, data or docs.
+  const os = require('os');
+  const NL = '\n';
+  const roots = [];
+  const PHOTO = () => ({ id: 'clinic', file: 'clinic.jpg', alt: 'A health post & its garden', caption: 'A health post in Ermera.', credit: 'J. Doe', licence: 'CC BY 4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by/4.0/', sourceUrl: 'https://commons.example/clinic', changes: 'Cropped.', width: 1200, height: 800 });
+  const CONTENT_FX = () => ({
+    '00': '# How it is made' + NL + NL + 'Sources are listed in §10.',
+    '01': 'The summary. PRADET works in Dili.',
+    '01b': 'Rezumu badak.',
+    '02': 'Context, see §5b, §8b and §9. But CCS §2.3.1 and NHSSP II §5.1 are other documents, as is §77.',
+    '05': 'Money[^a].' + NL + NL + ':::note How it was counted' + NL + '## Inside' + NL + 'Detail with [a source](https://src.example/x).' + NL + ':::' + NL + NL + '[^a]: From [the budget](https://budget.example/2026).',
+    '05b': 'More money[^a].' + NL + NL + '[^a]: Another note.',
+    '08': 'Actors.', '08b': 'Guidelines.',
+    '10': 'Method.' + NL + NL + '{{sources-list}}',
+  });
+  function site(over) {
+    const v = Object.assign({ content: CONTENT_FX(), meta: {}, photos: null, documents: null, suppression: null, suggestions: null }, over || {});
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'tlbuild-'));
+    roots.push(root);
+    const p = pathsFor(root);
+    for (const d of [p.content, p.data, path.join(p.docs, 'img')]) fs.mkdirSync(d, { recursive: true });
+    const m = Object.assign(M(), { reviewer: { named: false, name: 'Dr Natarajan Rajaraman' }, lastReviewedByHuman: null, shortUrl: 'https://tinyurl.com/x',
+      sections: Object.keys(v.content).sort().map(id => ({ id, file: id + '.md', title: 'Title ' + id, required: false, lastUpdatedByAI: '2026-08-25', lastReviewedByHuman: null })) }, v.meta);
+    fs.writeFileSync(path.join(p.content, '_meta.json'), JSON.stringify(m));
+    for (const [id, text] of Object.entries(v.content)) fs.writeFileSync(path.join(p.content, id + '.md'), text);
+    fs.writeFileSync(path.join(p.docs, 'img', 'clinic.jpg'), 'x');
+    for (const k of ['photos', 'documents', 'suppression', 'suggestions']) if (v[k]) fs.writeFileSync(path.join(p.data, k + '.json'), JSON.stringify(v[k]));
+    return root;
+  }
+  const make = (over) => build({ root: site(over), today: '2026-08-25' });
+  /** the fixture with one section's text replaced */
+  const withText = (id, text, over) => Object.assign({ content: Object.assign(CONTENT_FX(), { [id]: text }) }, over || {});
+  const secOf = (b, id) => b.sections.find(x => x.id === id).html;
+  const FULL = (b) => llmsFullTxt(b.meta, b.sections, b.documents);
+  let liveBuild = null;
+  const live = () => liveBuild || (liveBuild = build({}));
+
   t('divergence banner appears in the page, in words', () => {
     const h = buildHtml(M(), S(), { today: '2026-08-25' });
     has(h, 'NOT been reviewed by the named editor');
@@ -1129,38 +1554,283 @@ if (require.main === module && process.argv.includes('--self-test')) {
     const h = buildHtml(m, S(), { today: '2026-08-25' });
     has(h, 'automated compilation of cited sources');
   });
-  t('DISCLOSURE: with no named reviewer the page says machine-generated and not reviewed, and claims no review anywhere', () => {
+  t('DISCLOSURE: with no named reviewer the header says unofficial, AI-written, not reviewed, and when - and nothing claims a review', () => {
     const m = M(); m.reviewer = { named: false, name: 'Dr Natarajan Rajaraman' };
     const h = buildHtml(m, S(), { today: '2026-08-25' });
-    has(h, 'This is a machine-generated summary. No human has reviewed it.');
-    has(h, 'Not reviewed by a human');
-    has(h, 'machine-generated, not reviewed by a human');
+    const head = h.slice(h.indexOf('<header id="top">'), h.indexOf('</header>'));
+    has(head, 'Unofficial. Written by AI from published sources and not reviewed by a person. Updated 2026-08-25. <a href="#sec-00">About this page</a>');
     hasnt(h, 'Rajaraman');
     hasnt(h, 'reviewed 2026-08-01');
     hasnt(h, 'landscape scan');
   });
+  t('DISCLOSURE: the full statement, edition and DOI move to section 00, which exists even if the content file does not', () => {
+    const m = M(); m.reviewer = { named: false }; m.conceptDoi = '10.5281/zenodo.1';
+    for (const sections of [S(), S().concat({ id: '00', title: 'About this page', lastUpdatedByAI: '2026-08-25', html: '<p>own text</p>' })]) {
+      const h = buildHtml(m, sections, { today: '2026-08-25' });
+      eq(count(h, 'id="sec-00"'), 1);
+      const about = h.slice(h.indexOf('id="sec-00"'), h.indexOf('<footer>'));
+      has(about, 'This is a machine-generated summary. No human has reviewed it.');
+      has(about, 'not</b> an official document');
+      has(about, 'Last reviewed by a human: not reviewed');
+      has(about, 'Edition E1'); has(about, 'https://doi.org/10.5281/zenodo.1');
+      hasnt(h.slice(0, h.indexOf('id="sec-00"')).replace(/<head>[\s\S]*<\/head>/, ''), 'No human has reviewed it');
+    }
+  });
+  t('HEADER: light for no-named-reviewer - no coloured box, and the summary is the next thing after the collapsed Contents', () => {
+    const h = make().html;
+    const top = h.slice(h.indexOf('<header id="top">'), h.indexOf('id="sec-01"'));
+    hasnt(top, 'class="notice sev-'); hasnt(top, 'eyebrow'); hasnt(top, 'class="stamps"');
+    has(top, '<a class="btn" href="#sec-01">Executive summary</a>');
+    has(top, '<a class="btn btn-2" href="#sec-01b">Rezumu iha Tetun</a>');
+    has(top, 'class="share"');
+    has(top, '<div id="staleness" class="notice" style="display:none">');
+    has(top, '<nav class="toc" aria-label="Contents">\n  <details><summary>Contents</summary>');
+    eq(count(top, '<section'), 1, 'only section 01 itself may open here:');
+  });
+  t('HEADER: the tagline comes from _meta.json, escaped, with a fallback', () => {
+    has(make({ meta: { tagline: 'For <practitioners>' } }).html, '<p class="tagline">For &lt;practitioners&gt;</p>');
+    has(make().html, '<p class="tagline">' + TAGLINE);
+  });
+  t('HEADER: no Tetun section, no Tetun button', () => {
+    const c = CONTENT_FX(); delete c['01b'];
+    hasnt(make({ content: c }).html, 'Rezumu iha Tetun');
+  });
+  t('HEADER: every state that names a reviewer keeps its banner and its section stamps', () => {
+    for (const [doc, sec, sev] of [['2026-08-01', '2026-08-01', 'sev-medium'], [null, null, 'sev-high'], ['2026-08-25', '2026-08-25', 'sev-none']]) {
+      const m = M(); m.lastReviewedByHuman = doc;
+      const s = S(); s[0].lastReviewedByHuman = sec;
+      const h = buildHtml(m, s, { today: '2026-08-25' });
+      has(h, '<div class="notice ' + sev + '">'); has(h, 'class="eyebrow"'); has(h, 'Text updated 2026-08-25 &middot;');
+      hasnt(h, 'class="tagline"'); hasnt(h, 'class="about"');
+    }
+  });
+  t('STAMP: just the date when nobody is named as reviewer', () => {
+    const b = make().html;
+    has(b, '<p class="sec-stamp">Updated 2026-08-25</p>'); hasnt(b, 'Text updated');
+  });
+  t('ORDER: section 00 is last on the page, after the omitted notice and every section, and last in all three lists', () => {
+    const h = make().html;
+    const at = [...h.matchAll(/id="((?:sec|omitted)-[0-9a-z]+)"/g)].map(x => x[1]);
+    eq(at.join(), 'sec-01,sec-01b,sec-02,sec-05,sec-05b,sec-08,sec-08b,omitted-09,sec-10,sec-00');
+    const lists = [...h.matchAll(/<ol(?: class="(?:tb|sn)-list")?>\s*<li><a href="#sec-01">[\s\S]*?<\/ol>/g)].map(x => [...x[0].matchAll(/<li[^>]*>[\s\S]*?href="#([^"]+)"/g)].map(y => y[1]).join());
+    eq(lists.length, 3);
+    for (const l of lists) eq(l, at.join());
+  });
+  t('ORDER: lettered ids sort after their number and before the next, in letter order', () => {
+    eq(['10', '05c', '00', '06', '05b', '05'].sort((a, b) => ordKey(a) - ordKey(b)).join(), '05,05b,05c,06,10,00');
+  });
+  t('FOLD: 01b is a closed details whose summary is its title, inside an element that carries the id', () => {
+    const h = make().html;
+    has(h, '<section id="sec-01b">\n      <details class="sec-fold"><summary><h2><span class="secnum">\u00a71b</span>Title 01b</h2></summary>');
+    eq(count(h, 'class="sec-fold"'), 1);
+  });
+  t('NOTES: a :::note and footnotes render per section, anchors unique across the page, headings out of the lists', () => {
+    const b = make();
+    has(b.html, '<details class="more"><summary>How it was counted</summary>');
+    has(b.html, 'id="fn-05-1"'); has(b.html, 'id="fn-05b-1"');
+    const ids = [...b.html.matchAll(/ id="([^"]+)"/g)].map(x => x[1]);
+    eq(ids.filter((x, i) => ids.indexOf(x) !== i).join(), '', 'duplicate ids:');
+    eq(b.sections.find(x => x.id === '05').headings.length, 0);
+    has(secOf(b, '10'), 'https://budget.example/2026', 'a source cited in a footnote must reach the source list');
+    has(secOf(b, '10'), 'https://src.example/x', 'a source cited in a note must reach the source list');
+  });
+  t('NOTES: a content error names the file', () => {
+    throws(() => make(withText('05', ':::note Open' + NL + 'x')), /^05\.md: :::note "Open" is never closed/);
+  });
+
+  // --- photos
+  const photoSite = (p, over) => withText('05', 'Before.' + NL + NL + '{{photo:clinic}}' + NL + NL + 'After.', Object.assign({ photos: { photos: [p], hero: 'clinic' } }, over || {}));
+  t('PHOTO: figure with size, lazy loading, caption, credit, licence and changes', () => {
+    const x = secOf(make(photoSite(PHOTO())), '05');
+    has(x, '<p>Before.</p>\n<figure class="photo"><img src="img/clinic.jpg" alt="A health post &amp; its garden" width="1200" height="800" loading="lazy"');
+    has(x, 'A health post in Ermera.');
+    has(x, 'Photo: <a href="https://commons.example/clinic" target="_blank" rel="noopener noreferrer">J. Doe</a>, <a href="https://creativecommons.org/licenses/by/4.0/"');
+    has(x, 'CC BY 4.0</a>. Cropped.');
+    hasnt(x, '<p><figure');
+  });
+  t('PHOTO: the hero is in the header, above the title, not lazy, with its credit', () => {
+    const h = make(photoSite(PHOTO())).html;
+    const head = h.slice(h.indexOf('<header id="top">'), h.indexOf('</header>'));
+    has(head, '<figure class="hero"><img src="img/clinic.jpg"'); hasnt(head, 'loading="lazy"'); has(head, 'J. Doe</a>');
+    eq(head.indexOf('class="hero"') < head.indexOf('<h1>'), true);
+  });
+  t('PHOTO: no photos.json, no photos - and the page still builds', () => { hasnt(make().html, '<figure class="hero"'); });
+  t('PHOTO: missing credit, licence, alt, source or file, a wrong-case file, a path, a bad address and an unknown id all THROW', () => {
+    const bad = (k, v) => () => { const p = PHOTO(); if (v === undefined) delete p[k]; else p[k] = v; return make(photoSite(p)); };
+    for (const k of ['alt', 'credit', 'licence', 'sourceUrl', 'file']) throws(bad(k), new RegExp('"clinic": ' + k + ' is missing'));
+    throws(bad('credit', '  '), /credit is missing/);
+    throws(bad('file', 'gone.jpg'), /docs\/img\/gone\.jpg does not exist/);
+    throws(bad('file', 'Clinic.JPG'), /case-sensitive/);
+    throws(bad('file', '../index.html'), /bare file name/);
+    throws(bad('sourceUrl', 'javascript:alert(1)'), /sourceUrl must be an http/);
+    throws(bad('licenceUrl', 'ftp://x'), /licenceUrl must be an http/);
+    throws(bad('width', '1200'), /width must be a whole number/);
+    throws(() => make(withText('05', '{{photo:nope}}')), /unknown photo id "nope"/);
+    throws(() => make(photoSite(PHOTO(), { photos: { photos: [PHOTO()], hero: 'nope' } })), /hero "nope" is not/);
+    throws(() => make(photoSite(PHOTO(), { photos: { photos: [PHOTO(), PHOTO()] } })), /duplicate id/);
+    throws(() => make(withText('05', 'text {{photo:clinic}} text', { photos: { photos: [PHOTO()] } })), /alone in its own paragraph/);
+  });
+  t('PHOTO: credit links stay out of the source list; llms-full gets one line', () => {
+    const b = make(photoSite(PHOTO()));
+    hasnt(secOf(b, '10'), 'commons.example');
+    hasnt(FULL(b), 'commons.example');
+    has(FULL(b), NL + '[Photo: A health post in Ermera. J. Doe, CC BY 4.0]' + NL);
+  });
+
+  // --- official documents
+  const DOCSET = () => [
+    { id: 'plan', title: 'National Health Sector Strategic Plan 2020-2030', url: 'https://ms.example/plan.pdf?a=1&b=2', patterns: ['NHSSP II', 'Strategic Plan 2020-2030'] },
+    { id: 'law', title: 'Decree-Law on the health system', url: 'https://ms.example/law', patterns: ['Sa\u00fade', "Lei Ra'es"] },
+    { id: 'longer', title: 'Longer', url: 'https://ms.example/longer', patterns: ['National NHSSP II Review'] },
+  ];
+  const docHtml = (text, docs) => secOf(make(withText('02', text, { documents: { documents: docs || DOCSET() } })), '02');
+  const A = (u, x) => '<a class="doc" href="' + u + '" target="_blank" rel="noopener noreferrer">' + x + '</a>';
+  const PLAN = 'https://ms.example/plan.pdf?a=1&amp;b=2';
+  t('DOCS: the first mention in each paragraph, list item and cell is linked, and only the first', () => {
+    has(docHtml('The NHSSP II and the NHSSP II again.'), '<p>The ' + A(PLAN, 'NHSSP II') + ' and the NHSSP II again.</p>');
+    eq(count(docHtml('NHSSP II' + NL + NL + '- NHSSP II' + NL + '- NHSSP II' + NL + NL + '| h |' + NL + '|---|' + NL + '| NHSSP II |'), 'class="doc"'), 4);
+    eq(count(docHtml('NHSSP II, or Strategic Plan 2020-2030'), 'class="doc"'), 1, 'two patterns of ONE document are one mention');
+  });
+  t('DOCS: the longest pattern wins, even when a shorter one starts inside it', () => {
+    const x = docHtml('The National NHSSP II Review came later. NHSSP II itself did not change.');
+    has(x, A('https://ms.example/longer', 'National NHSSP II Review'));
+    has(x, '. ' + A(PLAN, 'NHSSP II') + ' itself');
+    const y = docHtml('Old Plan for Health 2030', [{ id: 'a', title: 'a', url: 'https://a.example', patterns: ['Old Plan'] }, { id: 'b', title: 'b', url: 'https://b.example', patterns: ['Plan for Health 2030'] }]);
+    has(y, 'Old ' + A('https://b.example', 'Plan for Health 2030')); hasnt(y, 'a.example');
+  });
+  t('DOCS: whole words only, accents included, case-sensitive, apostrophes match', () => {
+    hasnt(docHtml('NHSSP III, xNHSSP II, NHSSP IIb, nhssp ii'), 'class="doc"');
+    hasnt(docHtml('Sa\u00fades \u00e9Sa\u00fade Sa\u00fade\u0301'), 'class="doc"');
+    has(docHtml('a Sa\u00fade.'), '>Sa\u00fade</a>.');
+    has(docHtml("the Lei Ra'es here"), '>Lei Ra&#39;es</a> here');
+  });
+  t('DOCS: never inside a link, code, heading, note title or caption, and never in an attribute', () => {
+    hasnt(docHtml('[the NHSSP II page](https://other.example) and `NHSSP II`'), 'class="doc"');
+    hasnt(docHtml('## NHSSP II'), 'class="doc"');
+    hasnt(docHtml('```' + NL + 'NHSSP II' + NL + '```'), 'class="doc"');
+    const n = docHtml(':::note NHSSP II' + NL + 'about NHSSP II' + NL + ':::');
+    has(n, '<summary>NHSSP II</summary>'); eq(count(n, 'class="doc"'), 1);
+    const p = PHOTO(); p.alt = p.caption = 'NHSSP II';
+    hasnt(secOf(make(photoSite(p, { documents: { documents: DOCSET() } })), '05'), 'class="doc"');
+    const svg = '<p data-tip="NHSSP II">x</p><svg><text>NHSSP II</text></svg><ul><li><summary>NHSSP II</summary><h4>NHSSP II</h4></li></ul><p>NHSSP II</p>';
+    eq(linkDocuments(svg, loadDocuments(pathsFor(site({ documents: { documents: DOCSET() } }))), new Set()),
+      '<p data-tip="NHSSP II">x</p><svg><text>NHSSP II</text></svg><ul><li><summary>NHSSP II</summary><h4>NHSSP II</h4></li></ul><p>' + A(PLAN, 'NHSSP II') + '</p>');
+  });
+  t('DOCS: the frozen Tetun summary never gains a link from documents.json', () => {
+    const b = make(withText('01b', 'About NHSSP II here.', { documents: { documents: DOCSET() } }));
+    hasnt(secOf(b, '01b'), 'class="doc"');
+  });
+  t('PLACEHOLDERS: a mistyped chart or photo placeholder fails the build, one shown as code does not', () => {
+    for (const x of ['{{ photo:clinic }}', '{{Photo:clinic}}', '{{ chart:facility-tiers }}']) throws(() => make(withText('05', x)), /malformed chart or photo placeholder/);
+    make(withText('05', 'Write `{{ photo:x }}` for a photo.'));
+  });
+  t('SOURCES: an address written in capitals is still listed', () => {
+    eq(citedLinks('<p><a href="HTTPS://loud.example/x">x</a></p>', []).length, 1);
+  });
+  t('LINKS: a link to a place that is not on the page fails the build', () => {
+    throws(() => make(withText('05', 'See [this](#s13).')), /not on the page: #s13/);
+    make(withText('05', 'See [this](#sec-02).'));
+  });
+  t('DOCS: a pattern never matches inside an HTML entity', () => {
+    const x = docHtml('salt & pepper', [{ id: 'a', title: 'a', url: 'https://a.example', patterns: ['amp'] }]);
+    has(x, 'salt &amp; pepper'); hasnt(x, 'class="doc"');
+  });
+  t('DOCS: a block that already links the document by hand gets no second link', () => {
+    eq(count(docHtml('[NHSSP II](https://ms.example/plan.pdf?a=1&b=2) says so; NHSSP II again.'), PLAN), 1);
+  });
+  t('DOCS: a pattern claimed twice, a bad address, an empty pattern list and a duplicate id THROW', () => {
+    const d = (over) => Object.assign({ id: 'z', title: 'Z', url: 'https://z.example', patterns: ['Zed'] }, over);
+    throws(() => docHtml('x', [d(), d({ id: 'y' })]), /"Zed" is claimed by both "z" and "y"/);
+    throws(() => docHtml('x', [d({ url: 'javascript:alert(1)' })]), /url must be an http/);
+    throws(() => docHtml('x', [d({ patterns: [] })]), /patterns\[\] is empty/);
+    throws(() => docHtml('x', [d({ patterns: [' '] })]), /bad pattern/);
+    throws(() => docHtml('x', [d(), d({ patterns: ['Other'] })]), /duplicate id/);
+  });
+  t('DOCS: once per section in the source list, and only the documents named in llms-full', () => {
+    const b = make(withText('02', 'NHSSP II' + NL + NL + 'NHSSP II', { documents: { documents: DOCSET() } }));
+    eq(count(secOf(b, '10'), PLAN), 1);
+    has(secOf(b, '10'), '<li>National Health Sector Strategic Plan 2020-2030: <a href="' + PLAN, 'listed under its title:');
+    const tail = FULL(b).slice(FULL(b).indexOf('## Official documents named on this page'));
+    has(tail, '- National Health Sector Strategic Plan 2020-2030: https://ms.example/plan.pdf?a=1&b=2');
+    hasnt(tail, 'https://ms.example/law');
+    hasnt(FULL(make()), 'Official documents named');
+  });
+  t('AI: llms-full.txt has no note, footnote or placeholder syntax, follows page order, and keeps its disclosures', () => {
+    const x = FULL(make(photoSite(PHOTO())));
+    const y = FULL(make());
+    for (const z of [x, y]) { hasnt(z, ':::'); hasnt(z, '[^'); hasnt(z, '{{'); has(z, 'UNOFFICIAL'); has(z, 'No human has reviewed it.'); }
+    has(y, '**How it was counted**'); has(y, 'Money (note 1).'); has(y, '1. From [the budget](https://budget.example/2026).');
+    eq(y.indexOf('## Section 10') < y.indexOf('## Section 00'), true);
+  });
+
+  // --- the client script, run against a stand-in DOM
+  const dom = () => {
+    const el = (tag, id, cls, kids) => {
+      const e = { tagName: tag, id, open: false, scrolled: 0, children: kids || [], parentElement: null, classList: { contains: c => (cls || '').split(' ').includes(c) }, scrollIntoView() { this.scrolled++; } };
+      for (const k of e.children) k.parentElement = e;
+      return e;
+    };
+    const note = el('LI', 'fn-05-1'), notes = el('DETAILS', '', 'notes', [el('OL', '', '', [note])]);
+    const more = el('DETAILS', '', 'more'), s05 = el('SECTION', 'sec-05', '', [more, notes]);
+    const fold = el('DETAILS', '', 'sec-fold'), s01b = el('SECTION', 'sec-01b', '', [fold]);
+    const all = [note, notes, more, s05, fold, s01b];
+    const on = {};
+    const add = (n, f) => { (on[n] = on[n] || []).push(f); };
+    const run = (hash) => {
+      const document = { getElementById: id => all.find(e => e.id === id) || null, addEventListener: add, querySelectorAll: () => all.filter(e => e.tagName === 'DETAILS') };
+      require('vm').runInNewContext(detailsScript(), { document, window: { addEventListener: add }, location: { hash }, decodeURIComponent });
+    };
+    const click = (href) => on.click[0]({ target: { closest: () => ({ getAttribute: () => href }) } });
+    return { note, notes, more, fold, s01b, s05, on, run, click };
+  };
+  t('JS: loading with a hash opens every collapsed ancestor and scrolls; an unknown hash does nothing', () => {
+    const d = dom(); d.run('#fn-05-1');
+    eq(d.notes.open, true); eq(d.note.scrolled, 1); eq(d.more.open, false);
+    const e = dom(); e.run('#nope'); e.run('#%E0%A4%A'); e.run('');
+    eq(e.notes.open || e.more.open || e.fold.open, false);
+  });
+  t('JS: #sec-01b opens its own fold; #sec-05 does not open the notes it contains', () => {
+    const d = dom(); d.run(''); d.click('#sec-01b'); eq(d.fold.open, true);
+    d.click('#sec-05'); eq(d.more.open || d.notes.open, false);
+    d.click('#fn-05-1'); eq(d.notes.open, true);
+  });
+  t('JS: printing opens everything and then restores exactly what was closed', () => {
+    const d = dom(); d.run(''); d.more.open = true;
+    d.on.beforeprint[0](); eq(d.more.open && d.notes.open && d.fold.open, true);
+    d.on.afterprint[0](); eq(d.more.open, true); eq(d.notes.open || d.fold.open, false);
+    has(detailsScript(), 'details:not(.tb-menu)');
+    has(make().html, detailsScript());
+  });
+  t('CSS: hero is capped at 40vh and 30vh on phones, links have a visible focus ring, note tables scroll', () => {
+    const c = css();
+    has(c, 'max-height:40vh; object-fit:cover'); has(c, 'figure.hero img{max-height:30vh}');
+    has(c, ':focus-visible{outline:2px solid var(--accent)');
+    const added = c.slice(c.indexOf('/* ---- header:'), c.indexOf('footer{margin-top'));
+    hasnt(added, '#', 'new rules use the theme variables, never a colour of their own:');
+  });
+
   t('SOURCES: every external link in every section is in the generated list in section 10', () => {
-    const b = build({});
+    const b = live();
     const s10 = b.sections.find(s => s.id === '10').html;
     const list = s10.slice(s10.indexOf('class="src-head"'));
     let n = 0;
     for (const s of b.sections) {
       const own = s.id === '10' ? s10.slice(0, s10.indexOf('class="src-head"')) : s.html;
-      for (const a of own.matchAll(/<a [^>]*href="(https?:[^"]+)"/g)) { n++; has(list, 'href="' + a[1] + '"', '§' + s.id); }
+      for (const a of own.replace(/<figure class="photo"[\s\S]*?<\/figure>/g, '').matchAll(/<a [^>]*href="(https?:[^"]+)"/g)) { n++; has(list, 'href="' + a[1] + '"', '§' + s.id); }
     }
     if (n < 60) throw new Error('only ' + n + ' links seen - the extraction broke');
     for (const s of b.sections) hasnt(s.html, '{{sources-list}}');
   });
   t('SOURCES: llms-full.txt carries the same list, and llms.txt does not claim it was never reviewed', () => {
-    const b = build({});
-    const full = fs.readFileSync(path.join(DOCS, 'llms-full.txt'), 'utf8');
+    const b = live();
+    const full = FULL(b);
     let n = 0;
     for (const s of b.sections) for (const [u] of s.cited) { n++; has(full, u.replace(/&amp;/g, '&'), '§' + s.id); }
     if (n < 60) throw new Error('only ' + n + ' cited links - the extraction broke');
-    hasnt(fs.readFileSync(path.join(DOCS, 'llms.txt'), 'utf8'), 'by a human: never');
+    hasnt(llmsTxt(b.meta, b.sections), 'by a human: never');
   });
   t('SOURCES: no link is cut short at a bracket (md.js ends an address at the first closing bracket)', () => {
-    for (const s of build({}).sections) for (const a of s.html.matchAll(/href="(https?:[^"]+)"/g)) {
+    for (const s of live().sections) for (const a of s.html.matchAll(/href="(https?:[^"]+)"/g)) {
       if (/\([^)]*$/.test(a[1])) throw new Error('§' + s.id + ' truncated link: ' + a[1] + ' - write ( ) as %28 %29');
     }
   });
@@ -1253,103 +1923,83 @@ if (require.main === module && process.argv.includes('--self-test')) {
     hasnt(bodyOnly.replace(/<script[\s\S]*?<\/script>/g, ''), 'medical mission Timor');
   });
   t('suggestions: renders the empty state rather than an empty list', () => {
-    const sg = suggestionsBlock(M());
+    const sg = suggestionsBlock(M(), pathsFor(site()).data);
     has(sg.body, 'No suggestions have been published yet');
   });
+  const sugg = (x) => suggestionsBlock(M(), pathsFor(site({ suggestions: { suggestions: [x] } })).data);
   t('suggestions: a submitter name is escaped - it is stranger-written text', () => {
-    const orig = fs.readFileSync(path.join(DATA, 'suggestions.json'), 'utf8');
-    try {
-      fs.writeFileSync(path.join(DATA, 'suggestions.json'), JSON.stringify({ suggestions: [
-        { date: '2026-08-25', from: '<img src=x onerror=alert(1)>', text: 'hi', status: 'new' } ] }));
-      const sg = suggestionsBlock(M());
-      hasnt(sg.body, '<img src=x');
-      has(sg.body, '&lt;img');
-    } finally { fs.writeFileSync(path.join(DATA, 'suggestions.json'), orig); }
+    const sg = sugg({ date: '2026-08-25', from: '<img src=x onerror=alert(1)>', text: 'hi', status: 'new' });
+    hasnt(sg.body, '<img src=x');
+    has(sg.body, '&lt;img');
   });
   t('suggestions: an unknown status still renders a readable label', () => {
-    const orig = fs.readFileSync(path.join(DATA, 'suggestions.json'), 'utf8');
-    try {
-      fs.writeFileSync(path.join(DATA, 'suggestions.json'), JSON.stringify({ suggestions: [
-        { date: '2026-08-25', text: 'hi', status: 'weird-new-status' } ] }));
-      has(suggestionsBlock(M()).body, 'weird-new-status');
-    } finally { fs.writeFileSync(path.join(DATA, 'suggestions.json'), orig); }
+    has(sugg({ date: '2026-08-25', text: 'hi', status: 'weird-new-status' }).body, 'weird-new-status');
   });
   t('tables scroll inside their own container, so the body never scrolls sideways', () => {
     has(css(), '.table-wrap{overflow-x:auto');
   });
 
   t('SUPPRESSION: a removed organisation cannot be published - the build THROWS', () => {
-    const sp = path.join(DATA, 'suppression.json');
-    const orig = fs.existsSync(sp) ? fs.readFileSync(sp, 'utf8') : null;
-    try {
-      fs.writeFileSync(sp, JSON.stringify({ suppressed: [
-        { id: 'pradet', name: 'PRADET', scope: 'listing-and-contact', requestedOn: '2026-08-25' } ] }));
-      let threw = false, msg = '';
-      try { build({}); } catch (e) { threw = true; msg = e.message; }
-      eq(threw, true, 'build must refuse');
-      has(msg, 'SUPPRESSION VIOLATED');
-      has(msg, 'PRADET');
-    } finally { if (orig !== null) fs.writeFileSync(sp, orig); }
+    const suppression = { suppressed: [{ id: 'pradet', name: 'PRADET', scope: 'listing-and-contact', requestedOn: '2026-08-25' }] };
+    throws(() => make({ suppression }), /SUPPRESSION VIOLATED[\s\S]*PRADET/);
+    // nor hidden in a collapsed note, a footnote, or a photo caption
+    const clean = Object.assign(CONTENT_FX(), { '01': 'The summary.' });
+    make({ suppression, content: clean });
+    throws(() => make({ suppression, content: Object.assign({}, clean, { '02': ':::note N' + NL + 'PRADET' + NL + ':::' }) }), /PRADET/);
+    throws(() => make({ suppression, content: Object.assign({}, clean, { '02': 'x[^a]' + NL + NL + '[^a]: PRADET' }) }), /PRADET/);
+    throws(() => make({ suppression, content: Object.assign({}, clean, { '02': '{{photo:clinic}}' }), photos: { photos: [Object.assign(PHOTO(), { caption: 'PRADET staff' })] } }), /PRADET/);
   });
   t('SUPPRESSION: a suppressed ADDRESS is caught even if the name is absent', () => {
-    const sp = path.join(DATA, 'suppression.json');
-    const orig = fs.existsSync(sp) ? fs.readFileSync(sp, 'utf8') : null;
-    try {
-      fs.writeFileSync(sp, JSON.stringify({ suppressed: [
-        { id: 'z', name: 'Nothing With This Name', emails: ['info@pradet.org'], scope: 'contact-details' } ] }));
-      let threw = false, msg = '';
-      try { build({}); } catch (e) { threw = true; msg = e.message; }
-      eq(threw, true);
-      has(msg, 'info@pradet.org');
-    } finally { if (orig !== null) fs.writeFileSync(sp, orig); }
+    throws(() => make(withText('02', 'Write to info@pradet.org.', { suppression: { suppressed: [
+      { id: 'z', name: 'Nothing With This Name', emails: ['info@pradet.org'], scope: 'contact-details' }] } })), /info@pradet\.org/);
   });
   t('SUPPRESSION: scope "none" (withdrawn) and "contact-only" do NOT block listing', () => {
-    const sp = path.join(DATA, 'suppression.json');
-    const orig = fs.existsSync(sp) ? fs.readFileSync(sp, 'utf8') : null;
-    try {
-      fs.writeFileSync(sp, JSON.stringify({ suppressed: [
-        { id: 'pradet', name: 'PRADET', scope: 'none' },
-        { id: 'alola', name: 'Fundasaun Alola', scope: 'contact-only' } ] }));
-      build({});   // must not throw
-    } finally { if (orig !== null) fs.writeFileSync(sp, orig); }
+    make({ suppression: { suppressed: [{ id: 'pradet', name: 'PRADET', scope: 'none' }, { id: 'a', name: 'summary', scope: 'contact-only' }] } });   // must not throw
   });
   t('SUPPRESSION: the real suppression file leaves the real build clean', () => {
-    eq(assertSuppressionHonoured(build({}).html).length, 0);
+    eq(assertSuppressionHonoured(live().html).length, 0);
   });
 
   t('NAV: sticky topbar exists, with a Contents menu that reaches every section', () => {
-    const h = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
+    const h = make().html;
     has(h, 'class="topbar"');
     has(h, 'id="tbmenu"');
     has(h, '<summary>Contents</summary>');
     has(h, 'href="#sec-08b"');
   });
   t('NAV: TOC and headings carry the REAL section numbers, not auto-numbering', () => {
-    const h = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
-    has(h, 'class="secnum">\u00a73<');
+    const h = make().html;
+    has(h, 'class="secnum">\u00a75b<');
     has(h, 'class="tnum">\u00a78b<');
     has(h, 'list-style:none', 'the TOC ol must not double-number');
   });
   t('NAV: cross-references are links, and external document refs are NOT', () => {
-    const h = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
-    has(h, 'class="xref" href="#sec-08"');
+    const h = make().html;
+    has(h, 'class="xref" href="#sec-05b">\u00a75b</a>');
+    has(h, 'class="xref" href="#sec-08b">\u00a78b</a>');
+    has(h, 'class="xref" href="#omitted-09">\u00a79</a>');
+    has(h, 'as is \u00a777.', 'a number with no section stays plain text');
     has(h, 'CCS \u00a72.3.1', 'a decimal-suffixed external ref must stay plain text');
     has(h, 'NHSSP II \u00a75.1', 'a decimal-suffixed external ref must stay plain text');
   });
+  t('NAV: a cross-reference is never linked inside an attribute, a link, code or a note title', () => {
+    const src = '<p title="\u00a75">x <a href="#y">\u00a75</a> <code>\u00a75</code></p><summary>\u00a75</summary>';
+    eq(linkCrossRefs(src, { sections: [{ id: '05' }] }), src);
+  });
   t('NAV: the omitted section 9 notice sits in flow between 8b and 10, and the TOC lists it', () => {
-    const h = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
+    const h = make().html;
     const a = h.indexOf('id="sec-08b"'), b = h.indexOf('id="omitted-09"'), c = h.indexOf('id="sec-10"');
     eq(a > 0 && a < b && b < c, true, 'ordinal placement broken');
     has(h, 'href="#omitted-09"');
   });
   t('MOBILE: the one overflow class is fixed and anchors clear the sticky bar', () => {
-    const h = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
+    const h = make().html;
     has(h, 'overflow-wrap:anywhere');
     has(h, 'scroll-margin-top');
     has(h, '.fig-scroll{overflow-x:auto}');
   });
   t('ASEAN: data.json carries a computed regional position with per-value years', () => {
-    const j = JSON.parse(fs.readFileSync(path.join(DOCS, 'data.json'), 'utf8'));
+    const j = dataJson(make().meta);
     if (!j.aseanPosition) throw new Error('aseanPosition missing - is data/comparators.json present?');
     eq(j.aseanPosition.indicators.length >= 8, true, 'expected 8 ranked indicators');
     for (const r of j.aseanPosition.indicators) {
@@ -1357,34 +2007,34 @@ if (require.main === module && process.argv.includes('--self-test')) {
     }
   });
   t('NAV: left outline exists, shares the same entries as the other navigators', () => {
-    const h = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
+    const h = make().html;
     has(h, 'class="sidenav"');
     const sn = h.slice(h.indexOf('class="sidenav"'), h.indexOf('<div class="wrap">'));
     has(sn, 'href="#sec-08b"', 'sidenav must reach every section');
     has(sn, 'href="#omitted-09"', 'sidenav must list the omitted section too');
   });
   t('NAV: outline is desktop-only and replaces the dropdown at that width', () => {
-    const h = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
+    const h = make().html;
     has(h, '.sidenav{display:none}', 'hidden by default - phones keep the dropdown');
     has(h, '@media (min-width:85rem)', 'shown only where the gutter fits it');
     const wide = h.slice(h.indexOf('@media (min-width:85rem)'), h.indexOf('.sn-head'));
     has(wide, '.tb-menu{display:none}', 'two visible navigators is one too many');
   });
   t('NAV: scrollspy is a pure enhancement - guarded, and the links work without it', () => {
-    const h = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
+    const h = make().html;
     has(h, "'IntersectionObserver' in window", 'must feature-detect');
     has(h, 'sn-active');
   });
   t('SHARE: the short link renders in the header with a copy button', () => {
-    const h = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
+    const h = make().html;
     has(h, 'class="share"');
-    has(h, 'tinyurl.com/timorhealth');
+    has(h, 'tinyurl.com/x');
     has(h, 'id="copylink"');
-    has(h, 'data-url="https://tinyurl.com/timorhealth"');
+    has(h, 'data-url="https://tinyurl.com/x"');
   });
   t('SHARE: copying is an enhancement - the link itself is a plain working anchor', () => {
-    const h = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
-    has(h, '<a href="https://tinyurl.com/timorhealth">');
+    const h = make().html;
+    has(h, '<a href="https://tinyurl.com/x">');
     has(h, 'navigator.clipboard', 'clipboard API path');
     has(h, 'execCommand', 'older-browser fallback - common in Timor-Leste');
   });
@@ -1394,35 +2044,34 @@ if (require.main === module && process.argv.includes('--self-test')) {
     hasnt(h, 'class="share"');
   });
   t('AI: llms.txt tells an assistant the document is UNOFFICIAL and policy-not-practice', () => {
-    const f = path.join(DOCS, 'llms.txt');
-    if (!fs.existsSync(f)) throw new Error('llms.txt not emitted - run a build first');
-    const x = fs.readFileSync(f, 'utf8');
+    const b = make(), x = llmsTxt(b.meta, b.sections);
     has(x, 'UNOFFICIAL');
     has(x, 'PUBLISHED POLICY');
     has(x, 'check locally');
   });
   t('AI: llms.txt warns against resolving the contested figures', () => {
-    const x = fs.readFileSync(path.join(DOCS, 'llms.txt'), 'utf8');
+    const b = make(), x = llmsTxt(b.meta, b.sections);
     has(x, 'OPPOSITE directions');
     has(x, 'Never quote a single figure');
     has(x, 'UNVERIFIED');
   });
   t('AI: llms-full.txt is clean markdown with no unrendered placeholders', () => {
-    const x = fs.readFileSync(path.join(DOCS, 'llms-full.txt'), 'utf8');
+    const x = FULL(live());
     hasnt(x, '{{chart:', 'placeholders must be stripped');
     hasnt(x, '{{suggestions', 'placeholders must be stripped');
+    if (/^:::|\[\^[\w-]+\]/m.test(x)) throw new Error('note or footnote syntax leaked');
     if (x.length < 20000) throw new Error('llms-full.txt looks truncated: ' + x.length);
   });
   t('AI: llms-full.txt carries the per-section review state, not just the text', () => {
     // Assert the stamp FORMAT, never a particular state. The first version asserted the literal
     // "NOT yet reviewed by a human" and went red on 2026-08-25 for the worst possible reason:
     // Raj reviewed the document. A suite must not fail because reality got healthier.
-    const x = fs.readFileSync(path.join(DOCS, 'llms-full.txt'), 'utf8');
+    const x = FULL(live());
     const stamped = /\((text updated [^;)]*; )?(reviewed \d{4}-\d{2}-\d{2}|NOT reviewed by a human)\)/.test(x);
     if (!stamped) throw new Error('no per-section review stamp found in either state');
   });
   t('AI: data.json parses and marks the contested figures as CONTESTED', () => {
-    const j = JSON.parse(fs.readFileSync(path.join(DOCS, 'data.json'), 'utf8'));
+    const j = dataJson(make().meta);
     eq(j.document.official, false, 'must state it is not official');
     if (!Array.isArray(j.contestedFigures) || j.contestedFigures.length < 3) throw new Error('expected contested figures');
     for (const c of j.contestedFigures) has(c.status, 'CONTESTED', c.indicator);
@@ -1435,7 +2084,7 @@ if (require.main === module && process.argv.includes('--self-test')) {
     hasnt(x, 'Disallow: /', 'must not block anything');
   });
   t('AI: the page links its machine-readable alternates so a fetcher finds them', () => {
-    const h = fs.readFileSync(path.join(DOCS, 'index.html'), 'utf8');
+    const h = make().html;
     has(h, 'rel="alternate" type="text/markdown"');
     has(h, 'rel="alternate" type="application/json"');
   });
@@ -1447,6 +2096,7 @@ if (require.main === module && process.argv.includes('--self-test')) {
     eq(sameBuild('<p>INFPM</p>\r\n', '<p>SAMES</p>\n'), false);
   });
 
+  for (const r of roots) fs.rmSync(r, { recursive: true, force: true });
   console.log(`build: ${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
 }

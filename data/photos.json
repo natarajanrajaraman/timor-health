@@ -1,0 +1,57 @@
+{
+  "hero": "maubara",
+  "photos": [
+    {
+      "id": "maubara",
+      "file": "maubara-health-centre.jpg",
+      "alt": "Low white buildings with metal roofs around a gravel yard at the health centre in Maubara, with a four-wheel-drive vehicle parked outside, palm trees and green hills behind.",
+      "caption": "The health centre in Maubara, Liquica municipality, in 2016.",
+      "credit": "Torbenbrinker",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:MaubaraCentroSa%C3%BAde.jpg",
+      "changes": "Resized",
+      "width": 1600,
+      "height": 888
+    },
+    {
+      "id": "midwives",
+      "file": "midwives-hngv.jpg",
+      "alt": "Timorese midwives in green polo shirts sitting at desks with pens and paper, listening during a training session.",
+      "caption": "Timorese midwives at a training exchange at the national hospital, HNGV, in Dili, August 2026.",
+      "credit": "U.S. Air Force photo by Airman 1st Class Teresa Figueroa",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pacific_Partnership_2026_medical_professionals_visit_Hospital_Nacional_Guido_Valadres_in_Timor-Leste_(9879107).jpg",
+      "changes": "Resized",
+      "width": 1100,
+      "height": 619
+    },
+    {
+      "id": "snaem",
+      "file": "snaem-ambulance-crew.jpg",
+      "alt": "A Timorese ambulance worker in a green uniform practises chest compressions on a training manikin while a colleague in a SNAEM shirt and a visiting military doctor watch.",
+      "caption": "Staff of the national ambulance service, SNAEM, practise resuscitation with a visiting German military doctor in Dili, August 2026.",
+      "credit": "U.S. Navy photo by Petty Officer 2nd Class T'ara Tripp",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pacific_Partnership_2026_Holds_Healthcare_Subject_Matter_Expert_Exchange_Events_in_Dili,_Timor-Leste_(9876796).jpg",
+      "changes": "Resized",
+      "width": 1100,
+      "height": 733
+    },
+    {
+      "id": "ramelau",
+      "file": "ramelau-dawn.jpg",
+      "alt": "Steep, dark mountain ridges at dawn, seen from Mount Ramelau, with cloud filling the valleys beyond.",
+      "caption": "The mountains seen from Mount Ramelau. Terrain like this is why distance is the most common barrier to care.",
+      "credit": "Kate Dixon",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mountains_seen_from_Mt._Ramelau_at_dawn_(6785007500).jpg",
+      "changes": "Resized",
+      "width": 1100,
+      "height": 733
+    }
+  ]
+}

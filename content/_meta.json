@@ -24,7 +24,7 @@
     "$comment": "named=false since 2026-12-29: Raj decided the page is presented as a machine-generated summary without human review, with every source given so it can be checked. build.js then states that in the header, the banner, every section stamp and llms.txt, and names nobody. His last review was 2026-08-25 (the lastReviewedByHuman dates are in git history). To go back to a reviewed document, set named=true AND a real lastReviewedByHuman date."
   },
   "lastReviewedByHuman": null,
-  "lastUpdatedByAI": "2026-12-29",
+  "lastUpdatedByAI": "2026-12-31",
   "refresh": {
     "cadenceDays": 90,
     "stalenessWarnDays": 120,
@@ -55,9 +55,9 @@
     {
       "id": "00",
       "file": "00-header.md",
-      "title": "What this is",
+      "title": "About this page",
       "required": true,
-      "lastUpdatedByAI": "2026-12-29",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
@@ -65,7 +65,7 @@
       "file": "01-executive-summary.md",
       "title": "Executive summary",
       "required": true,
-      "lastUpdatedByAI": "2026-12-29",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
@@ -82,7 +82,7 @@
       "file": "02-country-context.md",
       "title": "Country context",
       "required": true,
-      "lastUpdatedByAI": "2026-12-29",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
@@ -90,39 +90,47 @@
       "file": "03-health-status.md",
       "title": "Health status",
       "required": true,
-      "lastUpdatedByAI": "2026-12-29",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
       "id": "04",
       "file": "04-governance.md",
-      "title": "Organization and governance",
+      "title": "Governance",
       "required": true,
-      "lastUpdatedByAI": "2026-12-29",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
       "id": "05",
-      "file": "05-financing.md",
-      "title": "Financing",
+      "file": "05-service-delivery.md",
+      "title": "How health services are organised and delivered",
       "required": true,
-      "lastUpdatedByAI": "2026-12-29",
+      "lastUpdatedByAI": "2026-12-31",
+      "lastReviewedByHuman": null
+    },
+    {
+      "id": "05b",
+      "file": "05b-performance-gaps.md",
+      "title": "How services are performing, and where the gaps are",
+      "required": true,
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
       "id": "06",
       "file": "06-workforce-education.md",
-      "title": "Workforce, education and infrastructure",
+      "title": "Workforce and training",
       "required": true,
-      "lastUpdatedByAI": "2026-12-29",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
       "id": "07",
-      "file": "07-service-delivery.md",
-      "title": "Service delivery and priority programmes",
+      "file": "07-financing.md",
+      "title": "Financing",
       "required": true,
-      "lastUpdatedByAI": "2026-12-29",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
@@ -130,7 +138,7 @@
       "file": "08-actor-map.md",
       "title": "Who is doing what",
       "required": true,
-      "lastUpdatedByAI": "2026-12-29",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
@@ -138,7 +146,7 @@
       "file": "08b-guidelines.md",
       "title": "National guidelines, policies and key documents",
       "required": true,
-      "lastUpdatedByAI": "2026-12-29",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
@@ -146,7 +154,7 @@
       "file": "10-sources-method.md",
       "title": "Sources and method",
       "required": true,
-      "lastUpdatedByAI": "2026-12-29",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
@@ -154,15 +162,15 @@
       "file": "11-limitations.md",
       "title": "Limitations",
       "required": true,
-      "lastUpdatedByAI": "2026-12-29",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
       "id": "12",
       "file": "12-changelog.md",
-      "title": "What changed this edition",
+      "title": "What has changed",
       "required": true,
-      "lastUpdatedByAI": "2026-12-29",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     },
     {
@@ -170,15 +178,15 @@
       "file": "13-suggestions.md",
       "title": "Suggest an addition or correction",
       "required": true,
-      "lastUpdatedByAI": "2026-12-29",
+      "lastUpdatedByAI": "2026-12-31",
       "lastReviewedByHuman": null
     }
   ],
   "omittedSections": [
     {
       "id": "09",
-      "title": "Gaps and opportunities",
-      "reason": "Omitted from this edition. Assessing where partners are most needed is human judgement rather than sourced AI description, and will carry a named author when it appears.",
+      "title": "Where partners are most needed",
+      "reason": "Left out of this edition. Ranking needs is a human judgement and will carry a named author if it appears. Section 5b reports the gaps that published sources describe.",
       "renderNotice": true
     }
   ],
@@ -191,7 +199,7 @@
   "seo": {
     "$comment": "Search terms the intended audience actually types. Used for the description, the JSON-LD keywords and the about[] topics - NEVER stuffed into visible body text, which Google penalises and which would wreck the prose. The real SEO here is a specific title, an honest description, structured data and a crawlable page.",
     "titleFull": "Start Here — Health in Timor-Leste: the system, the data, and who is already working",
-    "description": "A machine-generated summary of published sources on health and the health system of Timor-Leste (East Timor). Written and updated by an AI agent; no human has reviewed it. Sources are cited and linked so you can check them. Covers how primary health care and the national programmes work, what the data says and where it contradicts itself, national clinical guidelines and the essential medicines list, and the NGOs and partners already working there.",
+    "description": "A practical guide to health and health services in Timor-Leste (East Timor): how care is organised and delivered, how well it is performing and where the gaps are, the health workforce, financing, national clinical guidelines and essential medicines list, and the NGOs and partners already working there. Sources are linked. Machine-generated, without human review.",
     "keywords": [
       "Timor-Leste health",
       "East Timor health",
@@ -265,5 +273,6 @@
       "government and development partners"
     ]
   },
-  "shortUrl": "https://tinyurl.com/timorhealth"
+  "shortUrl": "https://tinyurl.com/timorhealth",
+  "tagline": "How health services are organised, how well they are working, and who to work with"
 }

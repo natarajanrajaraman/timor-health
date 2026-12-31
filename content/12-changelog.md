@@ -10,20 +10,36 @@ listed below.
 **Compiled from desk research carried out 2026-08-24 and 2026-08-25**, with all data endpoints tested
 live on those dates.
 
+## Updated 2026-12-31
+
+- **Order of sections** — service delivery is now §5 and financing is §7. **Entries below use the old numbers**, where financing was §5 and
+  service delivery §7.
+- **§5b, new** — how services are performing and where the gaps are, by municipality, from the final report of the
+  Demographic and Health Survey 2025–26 and WHO's 2023 facility survey.
+- **§3 Health status** — figures updated from the final survey report. Under-5 mortality is 41 per 1,000, unchanged since 2016, and stunting is 45%.
+- **§4 Governance** — the law that created INSP-TL is now cited (Decree-Law No. 84/2022). It gives INSP-TL a coordinating role in research and training but has
+  no explicit approval rule.
+- **§6 Workforce** — international medical students, most of them Indian, are now described. Two statements are corrected: both private schools
+  recruit internationally, not one, and UCT's first 76 Timorese students have finished their academic stage.
+- **§7 Financing** — shortened. Older figures and disagreements between sources are now in notes.
+- **§8b Guidelines** — direct links to national documents added.
+- **Whole page** — caveats and source lists moved into notes that open when selected, photographs added, and the
+  description of how the page is made moved to the end.
+
 ## Updated 2026-12-29
 
 - **Whole document** — it now describes itself as a **machine-generated summary that no human has reviewed**. It
   previously named a human reviewer, whose last review was on 25 August 2026; that claim is withdrawn.
-- **§10 Sources** — a list of every link cited on the page has been added, and direct links were added in §2–§7
+- **§10 Sources** — a list of every link cited on the page has been added, and direct links were added in §2–`§7`
   for sources that had been named without one. Links to addresses containing brackets were cut short and are fixed.
-- **§1, §3 and §5** — health-financing figures replaced with the series **WHO has since revised** (data dated 15 December 2026). For
+- **§1, §3 and `§5`** — health-financing figures replaced with the series **WHO has since revised** (data dated 15 December 2026). For
   2023: out-of-pocket 6.99% → 15.6%, health spending 9.60% → 5.28% of GDP and US$144 → US$79 per person. The headline
   figures are now for 2024.
-- **§1, §3 and §5** — four statements based on the old figures are withdrawn: that out-of-pocket spending is the
+- **§1, §3 and `§5`** — four statements based on the old figures are withdrawn: that out-of-pocket spending is the
   lowest in ASEAN, that health spending per person is mid-pack in ASEAN, that two WHO products disagree by 60%, and
   that the donor share fell from 30.7% to 15.3%.
 - **§3** — life expectancy corrected to 10th of 11 in ASEAN (it said 9th, above Laos).
-- **§3 and §7 Immunisation** — two statements had no source and wrong dates. HPV vaccine was launched on 19 July 2024
+- **§3 and `§7` Immunisation** — two statements had no source and wrong dates. HPV vaccine was launched on 19 July 2024
   (not 22 July), and the immunisation e-tracker was introduced in April 2026 as a pilot (not launched on 4 June). Both now cite their sources.
 - **Tetun summary** — the same figures updated, and the sentence saying an editor reviews the text removed. It is
   still an unchecked machine translation.
@@ -42,7 +58,7 @@ live on those dates.
 
 ## Updated 2026-08-28
 
-- **§5 Financing** — historical arc, the 2002 framework and financing-strategy objectives added from
+- **`§5` Financing** — historical arc, the 2002 framework and financing-strategy objectives added from
   Guterres Correia (2025), with a source-quality warning on that reference.
 - **§8b** — the partner document library **[Health Timor-SG Resources](https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft)**
   is now linked, with the owner's permission, and was inventoried in full.
@@ -62,7 +78,7 @@ live on those dates.
 - **SABEH (*Saúde Ba Ema Hotu*)** — the only identified provider of family and community palliative
   care in Timor-Leste.
 
-⚠️ **Why they were missing is worth stating, because it tells you what else might be.** The richest
+**Why they were missing is worth stating, because it tells you what else might be.** The richest
 roster used to build §8 was a **UNFPA country programme evaluation**, which is excellent but scoped to
 **sexual and reproductive health and gender-based violence**. Organisations outside that frame are
 systematically under-represented in it. Maluk Timor was in fact named in the WHO CCS stakeholder annex
@@ -85,7 +101,7 @@ elsewhere should know they have been checked.
 | Timor-Leste is in WHO's Western Pacific Region | **It is in the South-East Asia Region (SEARO)** — verified three ways |
 | Health Alliance International closed | **It localised into HAMNASA** in October 2021 and the successor organisation is the country's largest Timorese primary-health-systems NGO |
 | The national plan is NHSSP 2011–2030 | **The operative plan is NHSSP II 2020–2030.** WHO's own planning database still lists the superseded one |
-| Health expenditure is 11.4% of GDP (2021) | **4.92%.** The 11.4% figure implies a non-oil-GDP denominator and cannot be reproduced from published primitives — and the GDP ratio is the wrong indicator for this country anyway (§5) |
+| Health expenditure is 11.4% of GDP (2021) | **4.92%.** The 11.4% figure implies a non-oil-GDP denominator and cannot be reproduced from published primitives — and the GDP ratio is the wrong indicator for this country anyway (`§5`) |
 | `moh.gov.tl` is the Ministry website | **Dead since 2020.** The live Ministry surface is `apps.ms.gov.tl` |
 
 # Organisations checked and found not to exist
@@ -98,7 +114,7 @@ and found to have zero mentions. See §8 for what each is actually a garbling of
 # Planned for the next edition
 
 - Resolve whether the **December 2023 national TB prevalence survey** results have been published.
-- Trace the **legal instrument** behind the INSP-TL training and research approval requirement.
+- Confirm **INSP-TL's current rules** for approving training and research.
 - **Name the five private health-training institutions** counted by WHO.
 - Confirm the current status of the **Cooperativa Café Timor clinic network** — the highest-value open
   question in §8.
@@ -106,7 +122,6 @@ and found to have zero mentions. See §8 for what each is actually a garbling of
   updated.
 - Read the **WDOMS sponsor notes** for all three medical schools before saying anything about
   international recognition.
-- Ingest the **full TLDHS 2025–26 report** when published.
 - Add **Portuguese and Tetun source material** currently untranslated, per this document's stated
   purpose of surfacing what is not available in English.
 

@@ -100,13 +100,19 @@ const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase()
 
 /* ------------------------------------------------------------- research angles */
 
+// How the page is written (Raj, 2026-12-31). Its readers are practitioners, not researchers.
+const STYLE = `STYLE: readers are practitioners, not researchers. The text gives ONE plain figure or statement. A caveat, a second
+version of a figure or a method point goes inside a collapsed ":::note Title" ... ":::" box, never in the running text. No warning
+symbols. How services are organised, delivered and performing (sections 05, 05b) matters more than financing (07). Name official
+documents by the names in data/documents.json; the build links them.`
+
 const ANGLES = [
   { key: 'moh', title: 'Ministry of Health and the Government gazette',
     brief: 'The Ministry of Health (ms.gov.tl, the apps.ms.gov.tl open document directory), Jornal da Republica, the State Budget documents, and the Tatoli state news agency: structures, agency names, appointments, plans, laws and decrees. The Ministry of Health FACEBOOK page cannot be read by automation - do not try; Raj reads it by hand. List it in blockedSources only if a finding depends on it.' },
   { key: 'who', title: 'WHO SEARO and the Global Health Observatory',
     brief: 'WHO country pages, WHO SEARO publications, the Country Cooperation Strategy 2026-2030, GHO indicator values and their per-indicator refresh dates (GHO freshness varies by ~18 months), disease-programme milestones.' },
   { key: 'data', title: 'World Bank, DHS and UN data',
-    brief: 'Figures in the text that data/indicators.json (the World Bank pull, with drift already computed) or a newer DHS/MICS/UN IGME release now contradicts. Trap: the DHS API silently serves 2016 data - the 2025-26 TLDHS Key Indicators Report is the current survey. Report the source YEAR of every number.' },
+    brief: 'Figures in the text that data/indicators.json (the World Bank pull, with drift already computed) or a newer DHS/MICS/UN IGME release now contradicts. Trap: the DHS API silently serves 2016 data - the 2025-26 TLDHS final report (FR405, December 2026) is the current survey. Report the source YEAR of every number.' },
   { key: 'partners', title: 'The partner map (sections 08 and 08b)',
     brief: 'Organisations in sections 08/08b and data/actors.json: still operating, renamed, merged, new programmes, dead or hijacked domains (fetch and read; a 200 can be a parked or casino page). d-portal.org for IATI activity. NEVER propose (re-)adding any organisation named in data/suppression.json.' },
   { key: 'suggestions', title: 'Reader suggestions Raj has accepted', needsSuggestions: true,
@@ -128,7 +134,7 @@ const FINDINGS_SCHEMA = {
           claim: { type: 'string', description: 'one sentence: what is now out of date or wrong, and what is true now' },
           sectionId: { type: 'string', description: 'the section id from the list, e.g. "04"' },
           currentText: { type: 'string', description: 'an EXACT, verbatim substring of that section file - the writer locates the edit by it' },
-          proposedText: { type: 'string', description: 'the replacement text, in the same markdown and voice' },
+          proposedText: { type: 'string', description: 'the replacement text, in the same markdown and voice, following STYLE' },
           sources: {
             type: 'array',
             items: {
@@ -186,6 +192,7 @@ RULES
 - No fetched quote, no finding. If a source refuses an automated client (HTTP 401/403/406/429, a login wall, a challenge
   page, a JS-only shell) or cannot be reached, put it in blockedSources with the reason. Never skip it silently and
   never assert from memory: Raj's rule is that a blocked source stops for a human check.
+- ${STYLE}
 - Factual currency only - no stylistic rewrites, no new sections, nothing for section 01b (Tetun, frozen) or 12 (the
   changelog, which the writer maintains).
 - Never read the suggestions form or its responses, and never read state/refresh-brief-*.md: reader submissions reach
@@ -251,6 +258,8 @@ Repo: ${ROOT}   Cycle date: ${CYCLE}
 
 FINDING ${f.id} (section ${f.sectionId}: ${sec ? sec.title : '?'}, file ${sec ? sec.file : '?'})
 ${JSON.stringify({ claim: f.claim, currentText: f.currentText, proposedText: f.proposedText, sources: f.sources }, null, 2)}
+
+${STYLE}
 
 DO
 - In ${ROOT}/${sec ? sec.file : ''}, replace currentText with proposedText. Minimal edit: keep the surrounding

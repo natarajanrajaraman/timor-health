@@ -75,6 +75,9 @@ discard it **before anything else**: `publish.js` stages `content/` and would ot
 
 ### 5. Review what it did
 
+**Check the style as well as the facts** (Raj, 2026-12-31; `README.md` § How the page is written): one plain figure in the text,
+caveats in collapsed notes, official documents linked, services and performance ahead of financing.
+
 From the returned object and the repo:
 
 - **Committed:** `git log -p <startHead>..HEAD -- content` — one commit per finding, each with its sources and

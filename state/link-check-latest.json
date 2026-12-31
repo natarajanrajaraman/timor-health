@@ -1,16 +1,72 @@
 {
-  "checkedOn": "2026-12-28",
-  "total": 61,
+  "checkedOn": "2026-12-31",
+  "total": 145,
   "counts": {
-    "ok": 29,
+    "ok": 27,
     "changed": 17,
     "dead": 0,
-    "blocked": 11,
-    "unreachable": 0,
+    "blocked": 14,
+    "unreachable": 1,
     "suspect": 0,
-    "new": 4
+    "new": 86
   },
   "results": [
+    {
+      "url": "https://aidsdatahub.org/resource/national-health-sector-strategic-plan-2011-2030",
+      "state": "unreachable",
+      "detail": "timeout - could not be reached FROM THIS MACHINE/NETWORK; this is NOT evidence the page is gone. Re-run from another network before touching the citation.",
+      "citedIn": [
+        "documents.json"
+      ]
+    },
+    {
+      "url": "https://api.worldbank.org/v2/country/TLS/indicator/NY.GDP.MKTP.CD?format=json",
+      "status": 200,
+      "finalUrl": "https://api.worldbank.org/v2/country/TLS/indicator/NY.GDP.MKTP.CD?format=json",
+      "fingerprint": "bd21ee05c5d1a3ff562abd337fa42220",
+      "textLength": 10236,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "07-financing.md"
+      ]
+    },
+    {
+      "url": "https://api.worldbank.org/v2/country/TLS/indicator/SH.XPD.CHEX.GD.ZS?format=json",
+      "status": 200,
+      "finalUrl": "https://api.worldbank.org/v2/country/TLS/indicator/SH.XPD.CHEX.GD.ZS?format=json",
+      "fingerprint": "d7d751ffd43f00d1d420c50338e13d0d",
+      "textLength": 11315,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "07-financing.md"
+      ]
+    },
+    {
+      "url": "https://api.worldbank.org/v2/country/TLS/indicator/SH.XPD.CHEX.PC.CD?format=json",
+      "status": 200,
+      "finalUrl": "https://api.worldbank.org/v2/country/TLS/indicator/SH.XPD.CHEX.PC.CD?format=json",
+      "fingerprint": "70b5689f1c6028efc7bb511b2c34a8b1",
+      "textLength": 12042,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "07-financing.md"
+      ]
+    },
+    {
+      "url": "https://api.worldbank.org/v2/country/TLS/indicator/SH.XPD.OOPC.CH.ZS?format=json",
+      "status": 200,
+      "finalUrl": "https://api.worldbank.org/v2/country/TLS/indicator/SH.XPD.OOPC.CH.ZS?format=json",
+      "fingerprint": "5a9af189ee078241ee8cb1724ea5cf55",
+      "textLength": 12424,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "07-financing.md"
+      ]
+    },
     {
       "url": "https://apps.ms.gov.tl/dnfm/docs/",
       "status": 200,
@@ -48,13 +104,13 @@
       ]
     },
     {
-      "url": "https://apps.ms.gov.tl/dnfm/docs/doc/Antimicrobial%20Guidelines%202022%20(Spanish).pdf",
+      "url": "https://apps.ms.gov.tl/dnfm/docs/doc/Antimicrobial%20Guidelines%202022%20%28Spanish%29.pdf",
       "status": 200,
-      "finalUrl": "https://apps.ms.gov.tl/dnfm/docs/doc/Antimicrobial%20Guidelines%202022%20(Spanish).pdf",
+      "finalUrl": "https://apps.ms.gov.tl/dnfm/docs/doc/Antimicrobial%20Guidelines%202022%20%28Spanish%29.pdf",
       "fingerprint": "68ac0c7a271d84ad570136b842fd7f89",
       "textLength": 349528,
-      "state": "ok",
-      "detail": "unchanged since 2026-09-02",
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
         "08b-guidelines.md"
       ]
@@ -80,7 +136,8 @@
       "state": "ok",
       "detail": "unchanged since 2026-09-02",
       "citedIn": [
-        "08b-guidelines.md"
+        "08b-guidelines.md",
+        "documents.json"
       ]
     },
     {
@@ -96,10 +153,13 @@
       ]
     },
     {
-      "url": "https://apps.ms.gov.tl/dnfm/docs/doc/Regime%20de%20Prescri%C3%A7%C3%A3o%20M%C3%A9dica-DL%20n%C2%BA7-2025-16%20Abril%20(1).pdf",
-      "state": "blocked",
+      "url": "https://apps.ms.gov.tl/dnfm/docs/doc/Regime%20de%20Prescric%CC%A7a%CC%83o%20Me%CC%81dica-DL%20n%C2%BA7-2025-16%20Abril%20%281%29.pdf",
       "status": 200,
-      "detail": "2xx but only 112 characters of readable text (4489 bytes) - almost no readable text, not the cited content",
+      "finalUrl": "https://apps.ms.gov.tl/dnfm/docs/doc/Regime%20de%20Prescric%CC%A7a%CC%83o%20Me%CC%81dica-DL%20n%C2%BA7-2025-16%20Abril%20%281%29.pdf",
+      "fingerprint": "787175bd10841e0e4614ff3d6aab1061",
+      "textLength": 193792,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
         "08b-guidelines.md"
       ]
@@ -124,6 +184,42 @@
       "textLength": 998,
       "state": "ok",
       "detail": "unchanged since 2026-09-02",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://apps.ms.gov.tl/dnfm/docs/guidelines/Clinical%20guidelines%20for%20district%20hospitals%20Chest%20Medicine%20Cardiovascular%20and%20respiratory%20tract-2010.pdf",
+      "status": 200,
+      "finalUrl": "https://apps.ms.gov.tl/dnfm/docs/guidelines/Clinical%20guidelines%20for%20district%20hospitals%20Chest%20Medicine%20Cardiovascular%20and%20respiratory%20tract-2010.pdf",
+      "fingerprint": "e21fa9edc4608de552bd61f72c15ba53",
+      "textLength": 349528,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://apps.ms.gov.tl/dnfm/docs/guidelines/E.TIMOR%20%20NF-2004.pdf",
+      "status": 200,
+      "finalUrl": "https://apps.ms.gov.tl/dnfm/docs/guidelines/E.TIMOR%20%20NF-2004.pdf",
+      "fingerprint": "033da922f1fab0539026b072620baf8a",
+      "textLength": 349528,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://apps.ms.gov.tl/dnfm/docs/guidelines/E.TIMOR%20NF%20STG%20Level%201%262-2004.pdf",
+      "status": 200,
+      "finalUrl": "https://apps.ms.gov.tl/dnfm/docs/guidelines/E.TIMOR%20NF%20STG%20Level%201%262-2004.pdf",
+      "fingerprint": "6842e58a888163fdf22a2e45d9290272",
+      "textLength": 349528,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
         "08b-guidelines.md"
       ]
@@ -160,6 +256,18 @@
       "textLength": 349528,
       "state": "ok",
       "detail": "unchanged since 2026-09-02",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://apps.ms.gov.tl/dnfm/docs/guidelines/STG%20NATIONAL-2004.pdf",
+      "status": 200,
+      "finalUrl": "https://apps.ms.gov.tl/dnfm/docs/guidelines/STG%20NATIONAL-2004.pdf",
+      "fingerprint": "675138e3ad5a178685e1b5d63988edf6",
+      "textLength": 349528,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
         "08b-guidelines.md"
       ]
@@ -257,10 +365,64 @@
       "state": "ok",
       "detail": "unchanged since 2026-09-02",
       "citedIn": [
+        "04-governance.md",
+        "06-workforce-education.md"
+      ]
+    },
+    {
+      "url": "https://apps.ms.gov.tl/hris/mdoc/PENRUSS_eng.pdf",
+      "status": 200,
+      "finalUrl": "https://apps.ms.gov.tl/hris/mdoc/PENRUSS_eng.pdf",
+      "fingerprint": "fd308e72737ce87a4e2b4e80fbccf8d2",
+      "textLength": 349528,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "08b-guidelines.md",
+        "documents.json"
+      ]
+    },
+    {
+      "url": "https://apps.ms.gov.tl/hris/mdoc/PENRUSS_tet.pdf",
+      "status": 200,
+      "finalUrl": "https://apps.ms.gov.tl/hris/mdoc/PENRUSS_tet.pdf",
+      "fingerprint": "51e423e4b7c70aa2774004fa2e7f4f3a",
+      "textLength": 349528,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf",
+      "status": 200,
+      "finalUrl": "https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf",
+      "fingerprint": "4115a8fa3b46b5814198a85a7d821ed5",
+      "textLength": 349528,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
         "02-country-context.md",
         "04-governance.md",
+        "05-service-delivery.md",
+        "05b-performance-gaps.md",
         "06-workforce-education.md",
-        "07-service-delivery.md"
+        "08b-guidelines.md",
+        "10-sources-method.md",
+        "documents.json"
+      ]
+    },
+    {
+      "url": "https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_tet.pdf",
+      "status": 200,
+      "finalUrl": "https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_tet.pdf",
+      "fingerprint": "4edd75eeb50010521418f78217e41d6b",
+      "textLength": 349528,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "08b-guidelines.md"
       ]
     },
     {
@@ -272,30 +434,31 @@
       "state": "ok",
       "detail": "unchanged since 2026-09-02",
       "citedIn": [
-        "05-financing.md"
+        "07-financing.md",
+        "10-sources-method.md"
       ]
     },
     {
       "url": "https://budgettransparency.gov.tl",
       "status": 200,
-      "finalUrl": "https://budgettransparency.gov.tl/public/index;jsessionid=97FB40B4FED18CE05DF7943105858907",
+      "finalUrl": "https://budgettransparency.gov.tl/public/index;jsessionid=ACA8C9E938B6D6B1C8F0E4228D842E15",
       "fingerprint": "3a16bd6e4a97af6d2d59d2033ccad407",
       "textLength": 289,
       "state": "changed",
       "detail": "content changed since 2026-09-02 (text 901 -> 289, -612)",
       "sample": "unauthorized request blocked unauthorized activity has been detected you are seeing this page because we have detected unauthorized activity. if you believe that there has been some mistake, please email our website security team with the following case number as the subject: case number:",
       "citedIn": [
-        "05-financing.md"
+        "07-financing.md"
       ]
     },
     {
       "url": "https://casavidatimorleste.org/",
       "status": 200,
       "finalUrl": "https://casavidatimorleste.org/",
-      "fingerprint": "6d94ad60e94805f2ca8d46dcf9ac0c63",
-      "textLength": 4797,
+      "fingerprint": "3403a8a26809ea3253ee8fa1785d9f5d",
+      "textLength": 4815,
       "state": "changed",
-      "detail": "content changed since 2026-09-02 (text 5195 -> 4797, -398)",
+      "detail": "content changed since 2026-09-02 (text 5195 -> 4815, -380)",
       "sample": "casa vida timor-leste | safe shelter gbv support in dili casa vida timor-leste about us ▼ about casa vida founded in 2008, casa vida has spent 18 years in timor-leste protecting women and children. we provide holistic, trauma-informed shelter and family-based care, creating paths toward dignity, fam",
       "citedIn": [
         "08-actor-map.md"
@@ -359,7 +522,106 @@
       "state": "ok",
       "detail": "unchanged since 2026-09-02",
       "citedIn": [
-        "08b-guidelines.md"
+        "08b-guidelines.md",
+        "documents.json"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:MaubaraCentroSa%C3%BAde.jpg",
+      "status": 200,
+      "finalUrl": "https://commons.wikimedia.org/wiki/File:MaubaraCentroSa%C3%BAde.jpg",
+      "fingerprint": "2c99057dece5732571c47f579b6a82de",
+      "textLength": 5344,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "photos.json"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Mountains_seen_from_Mt._Ramelau_at_dawn_(6785007500).jpg",
+      "status": 200,
+      "finalUrl": "https://commons.wikimedia.org/wiki/File:Mountains_seen_from_Mt._Ramelau_at_dawn_(6785007500).jpg",
+      "fingerprint": "4772fef63d74c7242f4ba9352710926c",
+      "textLength": 6081,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "photos.json"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Pacific_Partnership_2026_Holds_Healthcare_Subject_Matter_Expert_Exchange_Events_in_Dili,_Timor-Leste_(9876796).jpg",
+      "status": 200,
+      "finalUrl": "https://commons.wikimedia.org/wiki/File:Pacific_Partnership_2026_Holds_Healthcare_Subject_Matter_Expert_Exchange_Events_in_Dili,_Timor-Leste_(9876796).jpg",
+      "fingerprint": "e555807cfd27bb78169b52567acbeb5a",
+      "textLength": 10634,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "photos.json"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Pacific_Partnership_2026_medical_professionals_visit_Hospital_Nacional_Guido_Valadres_in_Timor-Leste_(9879107).jpg",
+      "status": 200,
+      "finalUrl": "https://commons.wikimedia.org/wiki/File:Pacific_Partnership_2026_medical_professionals_visit_Hospital_Nacional_Guido_Valadres_in_Timor-Leste_(9879107).jpg",
+      "fingerprint": "cb59bc65f75e34deb1ccc17923718b60",
+      "textLength": 10025,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "photos.json"
+      ]
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "status": 200,
+      "finalUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "fingerprint": "bf0db9c9f9c4222eba0b66fc86da47a2",
+      "textLength": 5057,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "photos.json"
+      ]
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by/2.0/",
+      "status": 200,
+      "finalUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "fingerprint": "c4521d96bacaecabb69ba2887b886732",
+      "textLength": 4566,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "photos.json"
+      ]
+    },
+    {
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "status": 200,
+      "finalUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "fingerprint": "853d1a255a836fb78ac8b2ce812b5500",
+      "textLength": 4066,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "photos.json"
+      ]
+    },
+    {
+      "url": "https://data-service.theglobalfund.org/iati/activities-xml/TLS-C-MOH",
+      "status": 200,
+      "finalUrl": "https://data-service.theglobalfund.org/iati/activities-xml/TLS-C-MOH",
+      "fingerprint": "736a0c29104ed4fe5ea0b21aba7aeaba",
+      "textLength": 77404,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "03-health-status.md",
+        "07-financing.md",
+        "12-changelog.md"
       ]
     },
     {
@@ -372,7 +634,7 @@
       "detail": "content changed since 2026-09-02 (text 11222 -> 11224, +2)",
       "sample": "timor-leste skip to content world health organization who data more from who who global settings language language english indicators countries dashboards about close menu all countries timor-leste health data overview for the democratic republic of timor-leste population 1 384 286 (2023) current he",
       "citedIn": [
-        "05-financing.md"
+        "07-financing.md"
       ]
     },
     {
@@ -385,7 +647,44 @@
       "detail": "content changed since 2026-09-02 (text 38906 -> 40146, +1240)",
       "sample": "sustaining high vaccination coverage against priority diseases by leveraging dhis2 data in timor-leste - dhis2 go to the main page demo documentation community developers features &#038; technology software features software features explore the key features of the dhis2 software platform feature ov",
       "citedIn": [
-        "07-service-delivery.md"
+        "05-service-delivery.md"
+      ]
+    },
+    {
+      "url": "https://dhsprogram.com/pubs/pdf/FR405/FR405.pdf",
+      "status": 200,
+      "finalUrl": "https://dhsprogram.com/pubs/pdf/FR405/FR405.pdf",
+      "fingerprint": "180f14c55e00bb60713259507cb3f87b",
+      "textLength": 349528,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "03-health-status.md",
+        "05b-performance-gaps.md",
+        "10-sources-method.md",
+        "documents.json"
+      ]
+    },
+    {
+      "url": "https://documents1.worldbank.org/curated/en/099041526055538891/pdf/P513278-2731b35e-378d-4386-ac80-2602afbc0633.pdf",
+      "status": 200,
+      "finalUrl": "https://documents1.worldbank.org/curated/en/099041526055538891/pdf/P513278-2731b35e-378d-4386-ac80-2602afbc0633.pdf",
+      "fingerprint": "fce5b5ecb5e44224bfd683d3c1c5a4cd",
+      "textLength": 349528,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "02-country-context.md",
+        "07-financing.md"
+      ]
+    },
+    {
+      "url": "https://doi.org/10.1097/md.0000000000032113",
+      "state": "blocked",
+      "status": 403,
+      "detail": "HTTP 403 - server refused an automated client; verify in a browser, do NOT treat as dead",
+      "citedIn": [
+        "05-service-delivery.md"
       ]
     },
     {
@@ -402,16 +701,547 @@
       ]
     },
     {
+      "url": "https://drive.google.com/file/d/10wBP-7fLjgWTYtNrDA63u9fetuy9z_6F/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/10wBP-7fLjgWTYtNrDA63u9fetuy9z_6F/view",
+      "fingerprint": "ae706aff39b2e2ff4d973610168bf566",
+      "textLength": 20,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/18a2iNbK8qCVNDwC8nmw5atnSygYuK-74/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/18a2iNbK8qCVNDwC8nmw5atnSygYuK-74/view",
+      "fingerprint": "8cf213760016a77fba3abbc7b79c4e1b",
+      "textLength": 43,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1aIBFOLqOWVitOLFEBQrtpfQlNKNKERJ_/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1aIBFOLqOWVitOLFEBQrtpfQlNKNKERJ_/view",
+      "fingerprint": "3e80eea4047b8b0c200723a86a166dee",
+      "textLength": 41,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md",
+        "documents.json"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1Avq-6pIPfwibGxYUKYMwA5kCczR6rls9/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1Avq-6pIPfwibGxYUKYMwA5kCczR6rls9/view",
+      "fingerprint": "12df6df8e94e3d1597a8cfa21f90ac6c",
+      "textLength": 47,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1B68OYaeeWhNmVy71umtbLNmmQdc8SnjY/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1B68OYaeeWhNmVy71umtbLNmmQdc8SnjY/view",
+      "fingerprint": "628b93ce69fcd43345346ac2c62e1d40",
+      "textLength": 38,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1Bw9klN3URbzHAATT4lBRPymjq9RUA2Pk/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1Bw9klN3URbzHAATT4lBRPymjq9RUA2Pk/view",
+      "fingerprint": "ab1174bc074a1d1a7e5ea0507806f08b",
+      "textLength": 85,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1CYrT62a7PodEUa8ZYipeHmhyxeRocdA8/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1CYrT62a7PodEUa8ZYipeHmhyxeRocdA8/view",
+      "fingerprint": "34eb5068192145a6634a79188ebfccf3",
+      "textLength": 30,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md",
+        "documents.json"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1dcF5Mi4o7G4KuJyM_ahMEf-LHSr75dwz/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1dcF5Mi4o7G4KuJyM_ahMEf-LHSr75dwz/view",
+      "fingerprint": "0bab0d3678ce05c559e4de11ec6f8435",
+      "textLength": 29,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1dpQ09Ium7aKyoG8pmxJ6osA2xHxVw6Xn/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1dpQ09Ium7aKyoG8pmxJ6osA2xHxVw6Xn/view",
+      "fingerprint": "21473a776273288a398f4d45352e6925",
+      "textLength": 18,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1E_nnhg58YHbXvoDIut14hGxasSUDSchi/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1E_nnhg58YHbXvoDIut14hGxasSUDSchi/view",
+      "fingerprint": "d938962b896ab66dbe22c9dd8d8ab4ca",
+      "textLength": 44,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1exrKO9v3nVmzaYmdSvOsfi0ciON2HF2-/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1exrKO9v3nVmzaYmdSvOsfi0ciON2HF2-/view",
+      "fingerprint": "eb11b1b121a57d3fad5b40b8f2d48e3f",
+      "textLength": 69,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1hc38r0tA5CWewVP8l8YVY0fa3GxOwAwQ/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1hc38r0tA5CWewVP8l8YVY0fa3GxOwAwQ/view",
+      "fingerprint": "d88956950fefbb787ca52442ec0ce7be",
+      "textLength": 38,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1HPEIO6Y2wCHWsL3LrWt_2jlCX01dz-Uc/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1HPEIO6Y2wCHWsL3LrWt_2jlCX01dz-Uc/view",
+      "fingerprint": "361458ed9d763a316b9f74d0cc091654",
+      "textLength": 21,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1iaBFMu0xZHt3sWb0o5tu4kI3TtE4Z9zm/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1iaBFMu0xZHt3sWb0o5tu4kI3TtE4Z9zm/view",
+      "fingerprint": "ee4d2aad8d6d7136601b99e304fabce0",
+      "textLength": 40,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "04-governance.md",
+        "08b-guidelines.md",
+        "documents.json"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1iT2h0jn7d-ChYJBENsyoNygUQKuqFCSz/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1iT2h0jn7d-ChYJBENsyoNygUQKuqFCSz/view",
+      "fingerprint": "6de6e67495dc23eadd609fe14b2560e4",
+      "textLength": 57,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md",
+        "documents.json"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1j6P7fqf8LwT28nTWfq-FYcKslUM0t3al/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1j6P7fqf8LwT28nTWfq-FYcKslUM0t3al/view",
+      "fingerprint": "1a15ea7ae269744cc0cc36e6c1a25099",
+      "textLength": 38,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1K_CtS3fQhB2K4Q0PVFcwaySYjwsVBJNl/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1K_CtS3fQhB2K4Q0PVFcwaySYjwsVBJNl/view",
+      "fingerprint": "8f340275f8373f6acac1df347f42f11e",
+      "textLength": 73,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1k9qfsPt0AIhlTCIc4uGbdAyidmwml936/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1k9qfsPt0AIhlTCIc4uGbdAyidmwml936/view",
+      "fingerprint": "ae5b67d335a78bf90d93003e04ae1892",
+      "textLength": 56,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1KouZcW9dnN8obcHtnhpvp-exB9ZZAJP8/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1KouZcW9dnN8obcHtnhpvp-exB9ZZAJP8/view",
+      "fingerprint": "c8cd7c805314dd8b499b57cfc7b0c4b3",
+      "textLength": 51,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1LKNnXAR4XoHxpkk8L4bZqwVbyBzQCYuu/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1LKNnXAR4XoHxpkk8L4bZqwVbyBzQCYuu/view",
+      "fingerprint": "cd0f325b2a0b5d15098541ea789af8cd",
+      "textLength": 43,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1m6tI8tLzGZ5Q9S0n80bCFZfyLR6CHSZ3/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1m6tI8tLzGZ5Q9S0n80bCFZfyLR6CHSZ3/view",
+      "fingerprint": "8cdd1bb34834cc6421ee6e252be37433",
+      "textLength": 48,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1P3pwdnEY3NY1ZRhqrQqnZSpcOKwyJbUg/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1P3pwdnEY3NY1ZRhqrQqnZSpcOKwyJbUg/view",
+      "fingerprint": "c793a7f6d8faf42d1533929fa67821c6",
+      "textLength": 45,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1PF15kQZQ2Qy3u7WHMR22HrEQn2n5IQ1t/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1PF15kQZQ2Qy3u7WHMR22HrEQn2n5IQ1t/view",
+      "fingerprint": "6a0c2bb6ec66b0dfe57fdecbdf4fea55",
+      "textLength": 23,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1QaUZLY_5Uhb0-KD-gr55JpgzZXN0nsay/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1QaUZLY_5Uhb0-KD-gr55JpgzZXN0nsay/view",
+      "fingerprint": "4fec55112e0b855099265cf085fd6a14",
+      "textLength": 35,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1R-SDhG2JbJKd-AA0Gidl4Beb9Kz4xA_H/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1R-SDhG2JbJKd-AA0Gidl4Beb9Kz4xA_H/view",
+      "fingerprint": "650c1204b0dca467099af41896335c54",
+      "textLength": 39,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md",
+        "documents.json"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1UQrS0obQqPzBrmGgqy2-2UdIL3T3eUZO/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1UQrS0obQqPzBrmGgqy2-2UdIL3T3eUZO/view",
+      "fingerprint": "981282676e783e35111bc13038a811e0",
+      "textLength": 86,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1VI8GDlTPYLWh8FIAA0rFOgBSsmYwE4mA/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1VI8GDlTPYLWh8FIAA0rFOgBSsmYwE4mA/view",
+      "fingerprint": "288f58180b5c298965495a2f1ebfce74",
+      "textLength": 96,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1x8ViH9Hb89LdqNEaKEMhFhLUOfcnlRy5/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1x8ViH9Hb89LdqNEaKEMhFhLUOfcnlRy5/view",
+      "fingerprint": "bc5b693c7e2e427894df50f02c663437",
+      "textLength": 27,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1xvrfmaXe32MrSqYVDo7WR2lv47Ftz0Q1/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1xvrfmaXe32MrSqYVDo7WR2lv47Ftz0Q1/view",
+      "fingerprint": "6c84aa686d23b6242fa371924da5fc61",
+      "textLength": 37,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1ySz8LZKHjbGHBE9f0z0T6o4EGQkX-eZs/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1ySz8LZKHjbGHBE9f0z0T6o4EGQkX-eZs/view",
+      "fingerprint": "d2dc486a84d5ea9240114a7b0b68278e",
+      "textLength": 96,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://drive.google.com/file/d/1ztsxZR06rvR3lzqyGMmsZAcyAE53oftx/view",
+      "status": 200,
+      "finalUrl": "https://drive.google.com/file/d/1ztsxZR06rvR3lzqyGMmsZAcyAE53oftx/view",
+      "fingerprint": "ed8c9ff2d1ee9828a7fb57b580d99b79",
+      "textLength": 63,
+      "nameOnly": true,
+      "state": "new",
+      "detail": "Drive file opens; only its name was read, not its contents",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://en.tatoli.tl/?p=13447",
+      "status": 200,
+      "finalUrl": "https://en.tatoli.tl/2021/09/29/mohs-health-in-the-familyprogram-now-covers-238-767-of-the-households/14/",
+      "fingerprint": "6b7cc69e7d639e64bcaba5b9779873db",
+      "textLength": 8314,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05-service-delivery.md"
+      ]
+    },
+    {
+      "url": "https://faolex.fao.org/docs/pdf/tim221893.pdf",
+      "status": 200,
+      "finalUrl": "https://faolex.fao.org/docs/pdf/tim221893.pdf",
+      "fingerprint": "1d71d41f5fcce7b3eb30e5870dbfc79a",
+      "textLength": 349528,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "04-governance.md",
+        "08b-guidelines.md",
+        "documents.json"
+      ]
+    },
+    {
       "url": "https://fongtil.org.tl/",
       "status": 200,
       "finalUrl": "https://fongtil.org.tl/",
-      "fingerprint": "12c6f14b0fb656e10bc79fd4dc1cfcdf",
-      "textLength": 10375,
+      "fingerprint": "895f54f97fefb9be1bd7cff118492984",
+      "textLength": 10399,
       "state": "changed",
-      "detail": "content changed since 2026-09-02 (text 10732 -> 10375, -357)",
+      "detail": "content changed since 2026-09-02 (text 10732 -> 10399, -333)",
       "sample": "fongtil &#8211; forum ong timor &#8211; leste &#8211; just another wordpress site skip to content fongtil &#8211; forum ong timor &#8211; leste just another wordpress site baranda nutisias ami ne’e se? mandatu membro ong ong lokal | ong nasional ong internasional renas plataforma akuntabilidade sosi",
       "citedIn": [
         "08-actor-map.md"
+      ]
+    },
+    {
+      "url": "https://ghdx.healthdata.org/record/timor-leste-national-expanded-program-immunization-coverage-evaluation-survey-2023",
+      "status": 200,
+      "finalUrl": "https://ghdx.healthdata.org/record/timor-leste-national-expanded-program-immunization-coverage-evaluation-survey-2023",
+      "fingerprint": "ef11adf3c527560a8a0763c26f4232e6",
+      "textLength": 1657,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "03-health-status.md"
+      ]
+    },
+    {
+      "url": "https://ghoapi.azureedge.net/api/GHED_CHE_pc_US_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27",
+      "status": 200,
+      "finalUrl": "https://ghoapi.azureedge.net/api/GHED_CHE_pc_US_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27",
+      "fingerprint": "a32becb618458a9c29e56f7a6bbb6a4d",
+      "textLength": 12776,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "07-financing.md"
+      ]
+    },
+    {
+      "url": "https://ghoapi.azureedge.net/api/GHED_CHEGDP_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27",
+      "status": 200,
+      "finalUrl": "https://ghoapi.azureedge.net/api/GHED_CHEGDP_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27",
+      "fingerprint": "3d07ff9f94f1b1ccb46008ec0d951470",
+      "textLength": 12655,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "07-financing.md"
+      ]
+    },
+    {
+      "url": "https://ghoapi.azureedge.net/api/GHED_EXTCHE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27",
+      "status": 200,
+      "finalUrl": "https://ghoapi.azureedge.net/api/GHED_EXTCHE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27",
+      "fingerprint": "dd4277185e06502f8bfb1f3399246f95",
+      "textLength": 12691,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "07-financing.md"
+      ]
+    },
+    {
+      "url": "https://ghoapi.azureedge.net/api/GHED_GGHE-DCHE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27",
+      "status": 200,
+      "finalUrl": "https://ghoapi.azureedge.net/api/GHED_GGHE-DCHE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27",
+      "fingerprint": "b35d26b57ee397bf54032375ca478120",
+      "textLength": 12768,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "07-financing.md"
+      ]
+    },
+    {
+      "url": "https://ghoapi.azureedge.net/api/GHED_GGHE-DGGE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27",
+      "status": 200,
+      "finalUrl": "https://ghoapi.azureedge.net/api/GHED_GGHE-DGGE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27",
+      "fingerprint": "d6f79717382d2f053bc59cdec1ce1d31",
+      "textLength": 12724,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "07-financing.md"
+      ]
+    },
+    {
+      "url": "https://ghoapi.azureedge.net/api/GHED_OOPSCHE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27",
+      "status": 200,
+      "finalUrl": "https://ghoapi.azureedge.net/api/GHED_OOPSCHE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27",
+      "fingerprint": "d7fcd7ee41e9745149fd979ccd873bf2",
+      "textLength": 12702,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "07-financing.md"
+      ]
+    },
+    {
+      "url": "https://ghoapi.azureedge.net/api/UHC_INDEX_REPORTED?$filter=SpatialDim%20eq%20%27TLS%27",
+      "status": 200,
+      "finalUrl": "https://ghoapi.azureedge.net/api/UHC_INDEX_REPORTED?$filter=SpatialDim%20eq%20%27TLS%27",
+      "fingerprint": "3c20b78826e1ec2d87f67de9ad515cce",
+      "textLength": 13772,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "07-financing.md"
       ]
     },
     {
@@ -436,26 +1266,41 @@
       "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
         "02-country-context.md",
-        "03-health-status.md",
         "04-governance.md",
+        "05-service-delivery.md",
+        "05b-performance-gaps.md",
         "06-workforce-education.md",
-        "07-service-delivery.md",
-        "10-sources-method.md"
+        "10-sources-method.md",
+        "documents.json"
       ]
     },
     {
       "url": "https://iris.who.int/handle/10665/386866",
       "status": 200,
       "finalUrl": "https://iris.who.int/items/77a4e95d-c722-4be7-a4fd-aec23004b129",
-      "fingerprint": "8cc40d741717389cec5c607fce329496",
+      "fingerprint": "8593731d6bd3e73b8b21dec7234c8b7b",
       "textLength": 1452,
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
         "03-health-status.md",
-        "07-service-delivery.md",
+        "05b-performance-gaps.md",
         "08b-guidelines.md",
-        "10-sources-method.md"
+        "10-sources-method.md",
+        "documents.json"
+      ]
+    },
+    {
+      "url": "https://iris.who.int/server/api/core/bitstreams/726b4727-ac22-432d-96e7-563210b8fb32/content",
+      "status": 200,
+      "finalUrl": "https://iris.who.int/server/api/core/bitstreams/726b4727-ac22-432d-96e7-563210b8fb32/content",
+      "fingerprint": "250366283d697cf59b16d60c6e561872",
+      "textLength": 349528,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "03-health-status.md",
+        "12-changelog.md"
       ]
     },
     {
@@ -498,7 +1343,8 @@
       "status": 406,
       "detail": "HTTP 406 - server refused an automated client; verify in a browser, do NOT treat as dead",
       "citedIn": [
-        "08b-guidelines.md"
+        "08b-guidelines.md",
+        "documents.json"
       ]
     },
     {
@@ -511,6 +1357,15 @@
       ]
     },
     {
+      "url": "https://search.wdoms.org/",
+      "state": "blocked",
+      "status": 403,
+      "detail": "HTTP 403 - server refused an automated client; verify in a browser, do NOT treat as dead",
+      "citedIn": [
+        "06-workforce-education.md"
+      ]
+    },
+    {
       "url": "https://sites.google.com/view/tlsghealth/teaching-training",
       "status": 200,
       "finalUrl": "https://sites.google.com/view/tlsghealth/teaching-training",
@@ -520,7 +1375,68 @@
       "detail": "content changed since 2026-09-02 (text 14779 -> 14824, +45)",
       "sample": "tl-sg health collective - teaching training search this site embedded files skip to main content skip to navigation tl-sg health collective home key stats health system visitor advice teaching training resources donate blood tetun-dili mds clearance process tl-sg health collective home key stats hea",
       "citedIn": [
+        "04-governance.md",
         "06-workforce-education.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2024/11/05/estudante-klase-internasional-unpaz-hahu-ona-orientasaun-iha-india/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2024/11/05/estudante-klase-internasional-unpaz-hahu-ona-orientasaun-iha-india/",
+      "fingerprint": "afdea2ad488981390bab630b08e6a6f0",
+      "textLength": 7984,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "06-workforce-education.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2025/01/07/klase-internasional-unpaz-no-uct-hahu-ona-aula/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2025/01/07/klase-internasional-unpaz-no-uct-hahu-ona-aula/",
+      "fingerprint": "1e3e7e95e2dff6beb0809c2cd66a0fe5",
+      "textLength": 7445,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "06-workforce-education.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2025/02/12/uct-simu-estudante-estranjeiru-144-ba-kursu-medisina/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2025/02/12/uct-simu-estudante-estranjeiru-144-ba-kursu-medisina/",
+      "fingerprint": "8cde70235e5c53c314321cfb9e05597b",
+      "textLength": 7298,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "06-workforce-education.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/10/22/kardeal-enkoraja-estudante-medisina-76-sai-mediku-kompetente-no-iha-espiritualidade/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/10/22/kardeal-enkoraja-estudante-medisina-76-sai-mediku-kompetente-no-iha-espiritualidade/",
+      "fingerprint": "18ba1bd7dbe3e175262f421e5773dd5c",
+      "textLength": 13167,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "06-workforce-education.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/12/17/inetl-lansa-relatoriu-final-levantamentu-demografiku-no-saude-tl-2025-2026/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/12/17/inetl-lansa-relatoriu-final-levantamentu-demografiku-no-saude-tl-2025-2026/",
+      "fingerprint": "f2f33960c3a393044e14c288cf15e6ae",
+      "textLength": 13188,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "12-changelog.md"
       ]
     },
     {
@@ -529,7 +1445,7 @@
       "status": 403,
       "detail": "HTTP 403 - server refused an automated client; verify in a browser, do NOT treat as dead",
       "citedIn": [
-        "05-financing.md"
+        "07-financing.md"
       ]
     },
     {
@@ -572,6 +1488,18 @@
       ]
     },
     {
+      "url": "https://www.constituteproject.org/constitution/East_Timor_2002",
+      "status": 200,
+      "finalUrl": "https://www.constituteproject.org/constitution/East_Timor_2002",
+      "fingerprint": "8e6683a0bf1bf53bce692732d3e3c7ab",
+      "textLength": 100955,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "02-country-context.md"
+      ]
+    },
+    {
       "url": "https://www.equity.tech",
       "status": 200,
       "finalUrl": "https://www.equity.tech/",
@@ -587,7 +1515,7 @@
       "url": "https://www.facebook.com/EstrelaPlus/",
       "state": "blocked",
       "status": 200,
-      "detail": "2xx but only 66 characters of readable text (674557 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
+      "detail": "2xx but only 66 characters of readable text (669722 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -596,27 +1524,35 @@
       "url": "https://www.facebook.com/HamutukNasaunSaudavel/",
       "state": "blocked",
       "status": 200,
-      "detail": "2xx but only 52 characters of readable text (973926 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
+      "detail": "2xx but only 52 characters of readable text (973755 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
       "citedIn": [
         "08-actor-map.md"
+      ]
+    },
+    {
+      "url": "https://www.facebook.com/mdsinsptl/",
+      "state": "blocked",
+      "status": 200,
+      "detail": "2xx but only 35 characters of readable text (1080012 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
+      "citedIn": [
+        "04-governance.md"
       ]
     },
     {
       "url": "https://www.facebook.com/MinisteriodaSaudeTL",
       "state": "blocked",
       "status": 200,
-      "detail": "2xx but only 37 characters of readable text (950312 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
+      "detail": "2xx but only 37 characters of readable text (1000539 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
       "citedIn": [
         "01-executive-summary.md",
-        "04-governance.md",
-        "10-sources-method.md"
+        "04-governance.md"
       ]
     },
     {
       "url": "https://www.facebook.com/PradetTimorLeste/",
       "state": "blocked",
       "status": 200,
-      "detail": "2xx but only 77 characters of readable text (673542 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
+      "detail": "2xx but only 77 characters of readable text (671187 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -625,7 +1561,7 @@
       "url": "https://www.facebook.com/RedeFetoTimorLeste/",
       "state": "blocked",
       "status": 200,
-      "detail": "2xx but only 21 characters of readable text (1248517 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
+      "detail": "2xx but only 21 characters of readable text (1248060 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -657,14 +1593,29 @@
       ]
     },
     {
+      "url": "https://www.laohamutuk.org/econ/OGE26/FinalBooks/Relatorio_ENG.pdf",
+      "status": 200,
+      "finalUrl": "https://www.laohamutuk.org/econ/OGE26/FinalBooks/Relatorio_ENG.pdf",
+      "fingerprint": "9a5c2aaf189df72d15666f2019b9b361",
+      "textLength": 349528,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05-service-delivery.md",
+        "07-financing.md",
+        "10-sources-method.md",
+        "documents.json"
+      ]
+    },
+    {
       "url": "https://www.linkedin.com/company/equitechcollective",
       "status": 200,
       "finalUrl": "https://www.linkedin.com/company/equitechcollective",
-      "fingerprint": "830bbdd9ae2f65d804bf65f69f1f0054",
-      "textLength": 10406,
+      "fingerprint": "e562673ba2705919a2ae26b689c78aaa",
+      "textLength": 9396,
       "state": "changed",
-      "detail": "content changed since 2026-09-02 (text 17243 -> 10406, -6837)",
-      "sample": "equitech | linkedin agree & join linkedin by clicking continue to join or sign in, you agree to linkedin’s user agreement , privacy policy , and cookie policy . skip to main content linkedin top content people learning jobs games sign in join now equitech technology, information and internet we buil",
+      "detail": "content changed since 2026-09-02 (text 17243 -> 9396, -7847)",
+      "sample": "equitech | linkedin skip to main content linkedin top content people learning jobs games sign in join now equitech technology, information and internet we build technology to advance equity in health and education, starting in southeast asia. follow view all 15 employees report this company about us",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -683,26 +1634,61 @@
       ]
     },
     {
+      "url": "https://www.mj.gov.tl/jornal/public/docs/2022/serie_1/SERIE_I_NO_47.pdf",
+      "status": 200,
+      "finalUrl": "https://www.mj.gov.tl/jornal/public/docs/2022/serie_1/SERIE_I_NO_47.pdf",
+      "fingerprint": "7e9798e7a8fc093eb972f572e6a48c1f",
+      "textLength": 349528,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "04-governance.md",
+        "08b-guidelines.md",
+        "documents.json"
+      ]
+    },
+    {
       "url": "https://www.mof.gov.tl",
       "state": "blocked",
       "status": 200,
       "detail": "2xx but only 66 characters of readable text (2643 bytes) - almost no readable text, not the cited content",
       "citedIn": [
-        "05-financing.md",
+        "07-financing.md"
+      ]
+    },
+    {
+      "url": "https://www.thehansindia.com/news/cities/hyderabad/timor-leste-offers-mbbs-for-rs-18-lakh-says-ambassador-1104421",
+      "state": "blocked",
+      "status": 403,
+      "detail": "HTTP 403 - server refused an automated client; verify in a browser, do NOT treat as dead",
+      "citedIn": [
+        "06-workforce-education.md"
+      ]
+    },
+    {
+      "url": "https://www.unfpa.org/sites/default/files/2025-03/Annexes-UNFPA%20Timor-Leste%204th%20Country%20Programme%20Evaluation%20%282021-2025%29.pdf",
+      "status": 200,
+      "finalUrl": "https://www.unfpa.org/sites/default/files/2025-03/Annexes-UNFPA%20Timor-Leste%204th%20Country%20Programme%20Evaluation%20%282021-2025%29.pdf",
+      "fingerprint": "2b7ad2c7bdc14a52cf260231d036331c",
+      "textLength": 349528,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "08-actor-map.md",
         "10-sources-method.md"
       ]
     },
     {
-      "url": "https://www.unfpa.org/sites/default/files/2025-03/Annexes-UNFPA%20Timor-Leste%204th%20Country%20Programme%20Evaluation%20(2021-2025).pdf",
+      "url": "https://www.unicef.org/timorleste/media/4606/file/Digital_Eng_TL%20Food%20Nutrition%20Survey%202020_FINAL_20%204%202022.pdf",
       "status": 200,
-      "finalUrl": "https://www.unfpa.org/sites/default/files/2025-03/Annexes-UNFPA%20Timor-Leste%204th%20Country%20Programme%20Evaluation%20(2021-2025).pdf",
-      "fingerprint": "2b7ad2c7bdc14a52cf260231d036331c",
+      "finalUrl": "https://www.unicef.org/timorleste/media/4606/file/Digital_Eng_TL%20Food%20Nutrition%20Survey%202020_FINAL_20%204%202022.pdf",
+      "fingerprint": "dfc552b590a6acdafd784137e061dad5",
       "textLength": 349528,
-      "state": "ok",
-      "detail": "unchanged since 2026-09-02",
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
-        "08-actor-map.md",
-        "10-sources-method.md"
+        "03-health-status.md",
+        "documents.json"
       ]
     },
     {
@@ -714,8 +1700,81 @@
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
-        "07-service-delivery.md",
+        "05-service-delivery.md",
+        "08b-guidelines.md",
+        "documents.json"
+      ]
+    },
+    {
+      "url": "https://www.unicef.org/timorleste/media/7631/file/English_National%20Multisector%20Nutrition%20Action%20Plan_17032025.pdf.pdf",
+      "status": 200,
+      "finalUrl": "https://www.unicef.org/timorleste/media/7631/file/English_National%20Multisector%20Nutrition%20Action%20Plan_17032025.pdf.pdf",
+      "fingerprint": "7dfb22041368a78929c18d414754655f",
+      "textLength": 349528,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
         "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://www.unicef.org/timorleste/media/7636/file/Tetun_National%20Multisector%20Nutrition%20Action%20Plan_17032025.pdf.pdf",
+      "status": 200,
+      "finalUrl": "https://www.unicef.org/timorleste/media/7636/file/Tetun_National%20Multisector%20Nutrition%20Action%20Plan_17032025.pdf.pdf",
+      "fingerprint": "d1c6056fa956d61d5c1cd3cce5ce3ff1",
+      "textLength": 349528,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://www.unicef.org/timorleste/reports/national-multisector-nutrition-action-plan-2024-2030",
+      "status": 200,
+      "finalUrl": "https://www.unicef.org/timorleste/reports/national-multisector-nutrition-action-plan-2024-2030",
+      "fingerprint": "379b81a00a9d6bdb6970601b69e0d363",
+      "textLength": 2796,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "documents.json"
+      ]
+    },
+    {
+      "url": "https://www.who.int/about/accountability/results/who-results-report-2020-mtr/country-story/2020/health-financing-strategy-for-progressing-towards-the-universal-health-coverage-overview-of-who-s-support",
+      "status": 200,
+      "finalUrl": "https://www.who.int/about/accountability/results/who-results-report-2020-mtr/country-story/2020/health-financing-strategy-for-progressing-towards-the-universal-health-coverage-overview-of-who-s-support",
+      "fingerprint": "499cb33e9c4c7ff96aea5ff215a38f3c",
+      "textLength": 10983,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "07-financing.md"
+      ]
+    },
+    {
+      "url": "https://www.who.int/timorleste/news/detail/04-06-2026-immunization-goes-digital-in-timor-leste-with-launch-of-e-tracker",
+      "status": 200,
+      "finalUrl": "https://www.who.int/timorleste/news/detail/04-06-2026-immunization-goes-digital-in-timor-leste-with-launch-of-e-tracker",
+      "fingerprint": "7c238b7da20a8a3497392403eb3fd7b7",
+      "textLength": 6629,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05-service-delivery.md"
+      ]
+    },
+    {
+      "url": "https://www.who.int/timorleste/news/detail/19-07-2024-timor-leste-launches-hpv-vaccine-for-11-14-years-girls",
+      "status": 200,
+      "finalUrl": "https://www.who.int/timorleste/news/detail/19-07-2024-timor-leste-launches-hpv-vaccine-for-11-14-years-girls",
+      "fingerprint": "0621c9967ba27d8b9433b50746dbd60d",
+      "textLength": 4463,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "03-health-status.md"
       ]
     },
     {

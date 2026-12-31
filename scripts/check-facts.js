@@ -139,7 +139,10 @@ function extractUnits(html) {
   let h = String(html);
   const body = /<body[^>]*>([\s\S]*)<\/body>/i.exec(h);
   if (body) h = body[1];
-  h = h.replace(/<!--[\s\S]*?-->/g, ' ')
+  // Footnote numbers and their "back" arrows are navigation, not text. Left in, a "3" would run into the
+  // word before it ("INFPM3") and split the sentence, so a stale name could lose or gain its correction.
+  h = h.replace(/<sup class="fnref"[\s\S]*?<\/sup>/g, '').replace(/<a class="fnback"[\s\S]*?<\/a>/g, '')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<(script|style|noscript|template)\b[\s\S]*?<\/\1\s*>/gi, ' ')
     // Image alt text and aria-labels are page content too (screen readers read them; the municipalities
     // map's alt states the count). Lifted out as their own units before the tags are stripped.
@@ -320,6 +323,19 @@ function selfTest() {
   t('SVG chart labels are kept as units', u.some((x) => x.text === 'INFPM (medicines)'));
   t('sentences split at full stops', sentences({ kind: 'block', text: 'One fact. Two facts. Three.' }).length === 3);
   t('a row is never split into sentences', sentences({ kind: 'row', text: 'A. B | C. D' }).length === 1);
+
+  // --- collapsed notes and footnotes: closed on the page, but read by readers and by this check
+  {
+    const md = require('./lib/md');
+    const page = (src) => FIX.replace('</body>', md.render(src, { headingOffset: 2 }).html + '</body>');
+    const red = (src) => byId(fx(page(src)), 'medicines-agency-infpm').factOk === false;
+    t('a stale name inside a :::note goes red', red(':::note Medicines\nSAMES buys the medicines.\n:::'));
+    t('a stale name in a note\'s TITLE goes red', red(':::note SAMES buys the medicines\nx\n:::'));
+    t('a stale name inside a footnote goes red', red('Medicines[^a].\n\n[^a]: SAMES buys the medicines.'));
+    t('a correcting sentence with a footnote in the middle stays green', !red('SAMES[^a] no longer exists under that name.\n\n[^a]: x'));
+    const units = extractUnits(md.render('The agency is INFPM[^a], since 2020.\n\n[^a]: Decree.').html).map((x) => x.text);
+    t('footnote numbers and back arrows leave no trace in the text', units.join('|') === 'The agency is INFPM, since 2020.|Notes (1)|Decree.', units.join('|'));
+  }
 
   // --- the clean fixture
   const clean = fx(FIX);

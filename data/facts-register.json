@@ -88,6 +88,9 @@
       "require": [
         {
           "pattern": "\\bINFPM\\b"
+        },
+        {
+          "pattern": "\\bINFPM\\b\\W+Instituto Nacional de Farm"
         }
       ],
       "forbid": [

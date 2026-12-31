@@ -17,8 +17,12 @@
  * ----------------------------------------------------------------------------
  *   scope      only existing content/*.md files and content/_meta.json changed (plus the files build.js
  *              writes under docs/, which the gate itself rebuilds). With --section, only that file and the
- *              changelog. REFUSED: the Tetun summary content/01b-*.md (frozen until a native speaker
- *              checks it - Raj, 2026-10-06), data/facts-register.json, data/suppression.json, scripts/,
+ *              changelog.
+ *              REFUSED: the Tetun summary content/01b-*.md (frozen until a native speaker checks it -
+ *              Raj, 2026-10-06), data/facts-register.json, data/suppression.json, data/documents.json
+ *              (one line there re-points links all over the page and the finding's reviewers diff only
+ *              content/; a new document can be linked in the text instead), data/photos.json and docs/img/
+ *              (a photograph needs a licence a person has read), scripts/,
  *              any other docs/ file (the map PNG), new, deleted or renamed files, and any git index flag
  *              (skip-worktree / assume-unchanged hide edits from git status). Once scope fails, no
  *              working-tree script runs. Git hooks never run (core.hooksPath -> an empty dir).
@@ -69,6 +73,7 @@ const DEFAULT_ROOT = path.join(__dirname, '..');
 const TETUN = 'content/01b-executive-summary-tet.md';
 const META = 'content/_meta.json';
 const CHANGELOG = 'content/12-changelog.md';
+const DOCUMENTS = 'data/documents.json';
 const ACCEPTED_SUGGESTION_STATUSES = ['new', 'verified'];   // in data/suggestions.json = Raj moved it there
 const CITATION_PASS = new Set(['new', 'ok', 'changed']);
 const SGT_OFFSET_MS = 8 * 60 * 60 * 1000;
@@ -165,6 +170,8 @@ function classifyPaths(entries, section) {
     }
     if (DOCS_BUILT.has(p)) { build.push(p); continue; }
     if (/^docs\//.test(p)) { violations.push(`${p}: not a build.js output - nothing in the refresh regenerates it, so nothing in the refresh may change it`); continue; }
+    if (p === DOCUMENTS) { violations.push(`${p}: the official-document links are never edited by a refresh - link the document in the text; a person adds it here`); continue; }
+    if (p === 'data/photos.json') { violations.push(`${p}: photographs and their credits are never changed by a refresh - a person picks them and reads the licence`); continue; }
     if (p === 'data/facts-register.json') { violations.push(`${p}: the facts register is never edited by a refresh - a fact changes by a human decision, in its own commit`); continue; }
     if (p === 'data/suppression.json') { violations.push(`${p}: removal requests are never edited by a refresh`); continue; }
     violations.push(`${p}: outside the writer's scope (content/*.md, and the date stamps in content/_meta.json)`);
@@ -237,7 +244,8 @@ function editViolations(contentFiles, changelogDeleted) {
 }
 
 /** Which classified new citations refuse the change. Only new / ok / changed pass. */
-function badCitations(results) { return results.filter((r) => !CITATION_PASS.has(r.state)); }
+/** nameOnly = an open Google Drive file whose name was read but not its contents: a person must open it. */
+function badCitations(results) { return results.filter((r) => !CITATION_PASS.has(r.state) || r.nameOnly); }
 
 function newUrls(headLinks, workLinks) {
   const seen = new Set(headLinks.map((l) => l.url));
@@ -393,7 +401,7 @@ async function gate(root, o) {
   try {
     const nc = await checkNewCitations(root);
     add('citations', nc.bad.length === 0, nc.fresh.length === 0 ? '0 new citations'
-      : nc.fresh.map((r) => `${r.state.toUpperCase()} ${r.url}${CITATION_PASS.has(r.state) ? '' : ' - ' + r.detail}`).join(' | '));
+      : nc.fresh.map((r) => `${r.state.toUpperCase()} ${r.url}${CITATION_PASS.has(r.state) && !r.nameOnly ? '' : ' - ' + r.detail + (r.nameOnly ? ' - a person must open it in a browser' : '')}`).join(' | '));
   } catch (e) { add('citations', false, `could not verify new citations: ${e.message}`); }
 
   return { pass: checks.every((c) => c.ok), checks };
@@ -669,6 +677,11 @@ async function selfTest() {
     t(`scope: ${xy.trim() || 'M'} ${pth} is refused`, c.violations.length === 1 && re.test(c.violations[0]), JSON.stringify(c.violations));
   }
 
+  t('scope: data/documents.json is refused, with or without --section, also when deleted or new',
+    [E(' M', DOCUMENTS), E(' D', DOCUMENTS), E('??', DOCUMENTS)].every((x) => classifyPaths([x]).violations.length === 1 && classifyPaths([x], 'content/04-governance.md').violations.length === 1) &&
+    /never edited by a refresh/.test(classifyPaths([E(' M', DOCUMENTS)]).violations.join()));
+  t('scope: data/photos.json is refused, and so is a photo under docs/img', /photographs/.test(classifyPaths([E(' M', 'data/photos.json')]).violations.join()) &&
+    classifyPaths([E(' M', 'docs/img/clinic.jpg')]).violations.length === 1);
   t('scope: only build.js outputs are allowed under docs/ (the map PNG is not)',
     classifyPaths([E(' M', 'docs/llms-full.txt')]).violations.length === 0 &&
     /not a build\.js output/.test(classifyPaths([E(' M', 'docs/img/tl-municipalities.png')]).violations.join()));
@@ -710,6 +723,8 @@ async function selfTest() {
   const nu = newUrls([{ url: 'https://a.test/x' }], [{ url: 'https://a.test/x' }, { url: 'https://b.test/y' }]);
   t('citations: only URLs absent from HEAD are new', nu.length === 1 && nu[0].url === 'https://b.test/y');
   const states = ['new', 'ok', 'changed', 'dead', 'suspect', 'blocked', 'unreachable'].map((state) => ({ state }));
+  t('citations: a new Google Drive file checked only by its name refuses - a person must open it',
+    badCitations([{ state: 'new', nameOnly: true }, { state: 'ok', nameOnly: true }, { state: 'new' }]).length === 2);
   t('citations: dead, suspect, BLOCKED and unreachable new citations refuse; new/ok/changed pass',
     badCitations(states).map((r) => r.state).join() === 'dead,suspect,blocked,unreachable');
   const msg = composeMessage({ cycle: '2026-11-12', finding: 'F01', title: 'INFPM\nRm -rf `x` $(y)', sources: 'https://a.test/1 notaurl https://b.test/2', verdicts: '3/3 not refuted' },
@@ -727,10 +742,17 @@ async function selfTest() {
   const id = ['-c', 'user.name=refresh-selftest', '-c', 'user.email=selftest@localhost'];
   try {
     execFileSync('git', ['clone', '-q', DEFAULT_ROOT, R], { stdio: 'ignore' });
-    for (const rel of ['scripts', 'data/facts-register.json', '.gitignore']) {
+    // The build's inputs travel together (a facts register checked against another edition's text proves
+    // nothing), and docs/ is rebuilt here, so the test does not need the working tree to be committed.
+    const INPUTS = ['scripts', 'content', 'data', 'docs/img', '.gitignore'];
+    for (const rel of INPUTS) {
+      fs.rmSync(path.join(R, rel), { recursive: true, force: true });
       fs.cpSync(path.join(DEFAULT_ROOT, rel), path.join(R, rel), { recursive: true });
     }
-    git(R, ['add', '--', 'scripts', 'data/facts-register.json', '.gitignore']);
+    if (!fs.existsSync(path.join(R, DOCUMENTS))) fs.writeFileSync(path.join(R, DOCUMENTS), '{ "documents": [] }\n');
+    const built = runNode(R, 'build.js', []);
+    if (built.code !== 0) throw new Error(`the working tree does not build: ${tail(built.out, 3)}`);
+    git(R, ['add', '--'].concat(INPUTS, 'docs'));
     if (changedPaths(R).length) git(R, id.concat(['commit', '-q', '-m', 'self-test: the working tree scripts']));
     const headOf = () => git(R, ['rev-parse', 'HEAD']).trim();
     const stashCount = () => git(R, ['stash', 'list']).split(/\r?\n/).filter(Boolean).length;
@@ -851,7 +873,7 @@ async function selfTest() {
     cmdRevert(R, { cycle: cyc, finding: 'A5', reason: 'edit' });
 
     // Rewriting changelog history.
-    valid('A6'); wr(CHANGELOG, rd(CHANGELOG).replace(/^# Corrections to this document itself$/m, ''));
+    valid('A6'); wr(CHANGELOG, rd(CHANGELOG).replace(/^\S.*$/m, ''));
     t('ATTACK deleting changelog history: REFUSED (append-only)', gateFail(await tryCommit('A6'), 'edit', /append-only/) && headOf() === h1);
     cmdRevert(R, { cycle: cyc, finding: 'A6', reason: 'edit' });
 
@@ -868,6 +890,14 @@ async function selfTest() {
     t('finish: 1 committed and traced, every refusal stashed, nothing open, clean, cumulative ok, facts ok',
       fin.code === 0 && fin.out.committed.length === 1 && fin.out.untraced.length === 0 && fin.out.cumulative.length === 0 &&
       fin.out.open.length === 0 && fin.out.refused.length >= 4 && fin.out.clean && fin.out.factsOk, JSON.stringify(fin.out));
+
+    // Re-pointing an official document at an address the page already cites: nothing new to fetch, and the
+    // reviewers diff content/ only - so the file itself is out of scope.
+    const dj = JSON.parse(rd(DOCUMENTS)); dj.documents.push({ id: 'selftest', title: 'Self-test plan', url: 'https://example.org/plan', patterns: ['Zzyzx Selftest Plan'] });
+    valid('T06'); wr(DOCUMENTS, JSON.stringify(dj, null, 2) + '\n');
+    const h6 = headOf();
+    t('ATTACK documents.json edited beside a valid change: REFUSED', gateFail(await tryCommit('T06'), 'scope', /official-document links/) && headOf() === h6);
+    cmdRevert(R, { cycle: cyc, finding: 'T06', reason: 'scope' });
 
     // An IN-SCOPE self-commit with a forged trailer: every rule obeyed, cumulative clean - only the
     // missing `committed` record gives it away, and that alone must fail the cycle.

@@ -140,6 +140,9 @@ function validate(meta, opts) {
   if (!meta || typeof meta !== 'object') throw new Error('meta: not an object');
   if (!meta.title) push('meta.title is required');
   if (!meta.edition) push('meta.edition is required');
+  if (meta.tagline !== undefined && !(typeof meta.tagline === 'string' && meta.tagline.trim())) {
+    push('meta.tagline must be a non-empty sentence, or absent to use the default');
+  }
 
   if (!meta.reviewer || typeof meta.reviewer !== 'object') push('meta.reviewer is required');
   else if (meta.reviewer.named === true && !String(meta.reviewer.name || '').trim()) {
@@ -352,6 +355,10 @@ if (require.main === module && process.argv.includes('--self-test')) {
     const m = base();
     m.referenceLibrary = { url: 'https://drive.google.com/SECRET', ownedByUs: false, linkApproved: false };
     eq(validate(m, { today: '2026-08-25' }).ok, true, 'build must remain possible while awaiting permission');
+  });
+  t('validate rejects an empty or non-text tagline, and accepts a real or absent one', () => {
+    for (const bad of ['', '  ', 5, null]) throws(() => validate(Object.assign(base(), { tagline: bad }), { today: '2026-08-25' }), /tagline/);
+    eq(validate(Object.assign(base(), { tagline: 'What it is for.' }), { today: '2026-08-25' }).ok, true);
   });
   t('validate passes a well-formed meta', () => { eq(validate(base(), { today: '2026-08-25' }).ok, true); });
 

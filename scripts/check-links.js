@@ -35,6 +35,9 @@
  * nothing vs found nothing" distinction that the stuck-funding audit confused.
  *
  * Usage:
+ * WHERE THE ADDRESSES COME FROM: content/*.md, plus the two data files whose addresses also reach the
+ * page - data/documents.json (url) and data/photos.json (sourceUrl, licenceUrl). Each is optional.
+ *
  *   node scripts/check-links.js                 check all cited links against the baseline
  *   node scripts/check-links.js --baseline      record/refresh the baseline for healthy links
  *   node scripts/check-links.js --json          machine-readable report to stdout
@@ -120,13 +123,38 @@ function trimUrl(raw) {
   }
 }
 
-/** Pull every http(s) URL out of the markdown sources, with the file(s) that cite it. */
-function extractLinks(dir) {
+/**
+ * The addresses in documents.json and photos.json, as [url, file]. A file that is absent contributes
+ * nothing; one that is present but unreadable THROWS - "no links in it" would be a false clean.
+ */
+function dataLinks(dataDir) {
+  const out = [];
+  for (const [name, list, keys] of [['documents.json', 'documents', ['url']], ['photos.json', 'photos', ['sourceUrl', 'licenceUrl']]]) {
+    const p = path.join(dataDir, name);
+    if (!fs.existsSync(p)) continue;
+    let j;
+    try { j = JSON.parse(fs.readFileSync(p, 'utf8')); }
+    catch (e) { throw new Error(`${name} unreadable (${e.message}) - its links cannot be checked`); }
+    if (!j || !Array.isArray(j[list])) throw new Error(`${name} has no ${list}[] array - its links cannot be checked`);
+    for (const row of j[list]) for (const k of keys) {
+      if (k === 'licenceUrl' && row && !row[k]) continue;   // optional: some licences have no page
+      if (!/^https?:\/\//i.test((row && row[k]) || '')) throw new Error(`${name}: entry ${JSON.stringify(row && row.id)} has no readable ${k} - its links cannot be checked`);
+      out.push([row[k], name]);
+    }
+  }
+  return out;
+}
+
+/**
+ * Pull every http(s) URL out of the markdown sources, with the file(s) that cite it - and, when
+ * `dataDir` is given, out of the data files above.
+ */
+function extractLinks(dir, dataDir) {
   const found = new Map();
   const files = fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort();
   for (const f of files) {
     const text = fs.readFileSync(path.join(dir, f), 'utf8');
-    const re = /https?:\/\/[^\s<>"]+/g;   // parens ALLOWED here; trimUrl decides where it ends
+    const re = /https?:\/\/[^\s<>"]+/gi;   // parens ALLOWED here; trimUrl decides where it ends
     let m;
     while ((m = re.exec(text)) !== null) {
       const url = trimUrl(m[0]);
@@ -134,6 +162,10 @@ function extractLinks(dir) {
       if (!found.has(url)) found.set(url, new Set());
       found.get(url).add(f);
     }
+  }
+  for (const [url, f] of dataDir ? dataLinks(dataDir) : []) {
+    if (!found.has(url)) found.set(url, new Set());
+    found.get(url).add(f);
   }
   return [...found.entries()]
     .map(([url, files]) => ({ url, citedIn: [...files].sort() }))
@@ -229,6 +261,20 @@ function looksUnreachable(err) {
   return UNREACHABLE_MARKERS.some((m) => s.includes(m));
 }
 
+/**
+ * The file name of a Google Drive file that opens without signing in, else null. Drive's viewer is a script
+ * shell with no readable text, but it puts the file's name in <title>; a missing file is a 404 and a private
+ * one lands on accounts.google.com. So the name is what we can verify, and what gets fingerprinted: a
+ * renamed or swapped file reports `changed`. It does NOT prove the text inside the file is unchanged.
+ */
+function openDriveFile(url, res) {
+  const FILE = /^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/;
+  const want = FILE.exec(url), got = FILE.exec(res.finalUrl || '');
+  if (!want || !got || want[1] !== got[1]) return null;
+  const title = /<title>([^<]+\.[a-z0-9]{2,5}) - Google Drive<\/title>/i.exec(res.body);
+  return title ? title[1].trim() : null;
+}
+
 function classify(url, res, baseEntry) {
   if (!res || res.status === 0) {
     const err = res && res.error ? res.error : 'no response';
@@ -253,7 +299,8 @@ function classify(url, res, baseEntry) {
     return { url, state: 'dead', detail: `body only ${res.bytes} bytes - stub or error page`, status: res.status };
   }
   const suspect = res.isBinary ? null : looksSuspect(res.body);
-  const fp = fingerprint(res.body);
+  const driveFile = res.isBinary ? null : openDriveFile(url, res);
+  const fp = fingerprint(driveFile || res.body);
 
   /**
    * A 2xx page whose READABLE TEXT is near-empty is a login wall or a JS-only shell, not a
@@ -266,7 +313,7 @@ function classify(url, res, baseEntry) {
    * Byte length cannot catch this - the Facebook shell is ~500KB of script around 21 characters -
    * which is why the threshold is on stripped text, after fingerprint() has done the stripping.
    */
-  if (!res.isBinary && !suspect) {
+  if (!res.isBinary && !suspect && !driveFile) {
     const nearEmpty = fp.textLength < MIN_TEXT_CHARS;
     const shell = res.bytes > SHELL_BYTES && fp.textLength < SHELL_TEXT_CHARS;
     if (nearEmpty || shell) {
@@ -276,10 +323,11 @@ function classify(url, res, baseEntry) {
     }
   }
   const base = { url, status: res.status, finalUrl: res.finalUrl, fingerprint: fp.sha256, textLength: fp.textLength };
+  if (driveFile) base.nameOnly = true;   // the refresh gate refuses a NEW citation checked only by name
   if (suspect) {
     return { ...base, state: 'suspect', detail: `parked/affiliate markers: ${suspect.join(', ')}`, sample: fp.sample };
   }
-  if (!baseEntry) return { ...base, state: 'new', detail: 'no baseline - nothing claimed about this link yet' };
+  if (!baseEntry) return { ...base, state: 'new', detail: driveFile ? 'Drive file opens; only its name was read, not its contents' : 'no baseline - nothing claimed about this link yet' };
   if (baseEntry.fingerprint !== fp.sha256) {
     const delta = fp.textLength - (baseEntry.textLength || 0);
     return {
@@ -288,7 +336,7 @@ function classify(url, res, baseEntry) {
       sample: fp.sample,
     };
   }
-  return { ...base, state: 'ok', detail: `unchanged since ${baseEntry.recordedOn}` };
+  return { ...base, state: 'ok', detail: driveFile ? `file name unchanged since ${baseEntry.recordedOn}; contents not checked` : `unchanged since ${baseEntry.recordedOn}` };
 }
 
 async function mapLimited(items, limit, fn) {
@@ -321,14 +369,19 @@ function loadBaseline() {
   return parseBaseline(fs.readFileSync(BASELINE, 'utf8'));
 }
 
+/** Every link to check, or null when content/ yields none: the data files always yield some, and must not hide that. */
+function collect(contentDir, dataDir) {
+  return extractLinks(contentDir).length ? extractLinks(contentDir, dataDir) : null;
+}
+
 async function run(argv) {
   const json = argv.includes('--json');
   const rebase = argv.includes('--baseline');
   const onlyIdx = argv.indexOf('--only');
   const only = onlyIdx >= 0 ? argv[onlyIdx + 1] : null;
 
-  let links = extractLinks(CONTENT);
-  if (links.length === 0) {
+  let links = collect(CONTENT, DATA);
+  if (!links) {
     console.error('check-links: extracted ZERO urls from content/*.md - a collector failure, not a clean result.');
     process.exit(2);
   }
@@ -414,6 +467,30 @@ function selfTest() {
     return row && row.citedIn.length === 2;
   })());
 
+  // The data files: their addresses reach the page too, so a dead one is a dead citation.
+  {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tlchk4-'));
+    const put = (n, x) => fs.writeFileSync(path.join(tmp, n), typeof x === 'string' ? x : JSON.stringify(x));
+    put('a.md', 'https://example.org/plan.pdf');
+    t('data files: absent ones change nothing', extractLinks(tmp, tmp).length === 1);
+    put('documents.json', { documents: [{ id: 'p', url: 'https://example.org/plan.pdf' }, { id: 'l', url: 'https://example.org/law_(2020).pdf' }] });
+    put('photos.json', { photos: [{ id: 'x', sourceUrl: 'https://img.example/x', licenceUrl: 'https://cc.example/by' }, { id: 'y', sourceUrl: 'https://img.example/y' }] });
+    const got = new Map(extractLinks(tmp, tmp).map((l) => [l.url, l.citedIn.join()]));
+    t('data files: documents.json url and photos.json sourceUrl + licenceUrl are all checked',
+      ['https://example.org/law_(2020).pdf', 'https://img.example/x', 'https://cc.example/by', 'https://img.example/y'].every((u) => got.has(u)) && got.size === 5, [...got.keys()].join());
+    t('data files: a URL cited in both places is one row naming both', got.get('https://example.org/plan.pdf') === 'a.md,documents.json');
+    t('data files: without a data directory only the markdown is read (unchanged behaviour)', extractLinks(tmp).length === 1);
+    const boom = (n, x) => { put(n, x); try { extractLinks(tmp, tmp); return false; } catch (e) { return e.message.includes(n); } };
+    t('data files: an unreadable or mis-shaped file THROWS, never "no links"', boom('photos.json', '{oops') && boom('photos.json', {}) );
+    put('photos.json', { photos: [] });
+    t('data files: a row whose address cannot be read THROWS, never skipped', boom('documents.json', { documents: [{ id: 'p', url: 'ftp://x.example/a' }] }) && boom('documents.json', { documents: [{ id: 'p' }] }));
+    put('documents.json', { documents: [{ id: 'p', url: 'HTTPS://shout.example/plan.pdf' }] }); put('a.md', '[x](HTTPS://loud.example/page)');
+    t('an address in capitals is a link like any other (the page renders it)', extractLinks(tmp, tmp).map((l) => l.url).sort().join() === 'HTTPS://loud.example/page,HTTPS://shout.example/plan.pdf');
+    t('content with links is collected with the data files', collect(tmp, tmp).length === 2);
+    put('a.md', 'no links here');
+    t('content that yields ZERO links is a collector failure, even when the data files have some', collect(tmp, tmp) === null);
+  }
+
   const fpA = fingerprint('<html><body><p>Hello  World</p></body></html>');
   t('fingerprint ignores whitespace and tags',
     fpA.sha256 === fingerprint('<html><body>\n  <p>Hello World</p>\n</body></html>').sha256);
@@ -484,6 +561,22 @@ function selfTest() {
     const body = '<html><body><p>' + 'Ministry of Health guideline text. '.repeat(15) + '</p></body></html>';
     return classify('u', { status: 200, bytes: 3000, body, isBinary: false, finalUrl: 'x' }, null).state === 'new';
   })());
+  {
+    const U = 'https://drive.google.com/file/d/1AbC-x/view';
+    const D = (title, finalUrl, over) => Object.assign({ status: 200, bytes: 87000, isBinary: false, finalUrl: finalUrl || U, body: '<title>' + title + '</title><script>' + 'x'.repeat(5000) + '</script>' }, over);
+    const first = classify(U, D('Plan 2030.pdf - Google Drive'), null);
+    t('an open Google Drive file is verified by its name, not reported blocked - and says so', first.state === 'new' && first.nameOnly === true && /only its name/.test(first.detail) &&
+      first.fingerprint === fingerprint('Plan 2030.pdf').sha256);
+    const base = { fingerprint: first.fingerprint, textLength: first.textLength, recordedOn: '2026-12-31' };
+    t('...the same name later is ok, another name is changed', classify(U, D('Plan 2030.pdf - Google Drive'), base).state === 'ok' && classify(U, D('Other.pdf - Google Drive'), base).state === 'changed' &&
+      /contents not checked/.test(classify(U, D('Plan 2030.pdf - Google Drive'), base).detail));
+    t('...a sign-in page, another file or a nameless shell is still blocked',
+      classify(U, D('Plan 2030.pdf - Google Drive', 'https://accounts.google.com/v3/signin'), null).state === 'blocked' &&
+      classify(U, D('Plan 2030.pdf - Google Drive', 'https://drive.google.com/file/d/other/view'), null).state === 'blocked' &&
+      classify(U, D('Google Drive'), null).state === 'blocked');
+    t('...a missing file is dead, and the rule applies to Drive only', classify(U, D('Page not found', U, { status: 404 }), null).state === 'dead' &&
+      classify('https://x.example/a', D('Plan 2030.pdf - Google Drive'), null).state === 'blocked');
+  }
   t('HTTP 500 is still dead (blocked did not swallow real failures)',
     classify('u', { status: 500, bytes: 5000, body: 'x', isBinary: false }, null).state === 'dead');
   // A failed probe is evidence about the probe as much as about the target. Measured 2026-09-02:
@@ -530,6 +623,6 @@ if (require.main === module) {
 }
 
 module.exports = {
-  extractLinks, trimUrl, fingerprint, looksSuspect, looksChallenge, looksUnreachable,
+  extractLinks, dataLinks, trimUrl, fingerprint, looksSuspect, looksChallenge, looksUnreachable,
   classify, parseBaseline, loadBaseline, fetchOne, SUSPECT_PATTERNS, CHALLENGE_PATTERNS, BLOCKED_STATUSES,
 };

@@ -73,6 +73,16 @@ subtract.
 2026-12-29**) or an "automated compilation of cited sources" (a named reviewer who has not reviewed yet). That switch is
 enforced in `meta.js`, not remembered. The paragraph has to be true.
 
+## How the page is written (Raj, 2026-12-31)
+
+**The readers are practitioners, not researchers.** The page opens on the executive summary, with one short line saying it is
+machine-generated. The rest of that disclosure is in "About this page" (section 00), which is shown last.
+
+- **Give one bottom-line figure in the text.** Caveats, rival figures and source lists go in a collapsed `:::note Title` … `:::` box, or a footnote (`[^id]`).
+- **Services come before money.** How care is organised (05), how it performs and where the gaps are (05b) carry more weight than financing (07).
+- **Every official document named is linked.** Add new ones to `data/documents.json`; the build links the first mention in each block.
+- **Photographs** are real, freely licensed, stored in `docs/img/` and described in `data/photos.json` with credit and licence.
+
 ## Design rules that are load-bearing
 
 1. **The AI never publishes.** It proposes text; `publish.js` commits. That boundary is what makes

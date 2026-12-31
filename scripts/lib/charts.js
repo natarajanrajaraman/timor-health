@@ -358,6 +358,13 @@ function imageFigure(o) {
 
 /* ------------------------------------------------------------------ the registry */
 
+/** Percent of live births delivered in a health facility, TLDHS 2025-26 Table 9.7 (highest first). */
+const FACILITY_BIRTHS = [
+  ['Dili', 94.1], ['Aileu', 89.7], ['Atauro', 86.3], ['Covalima', 82.4], ['Lautem', 76.6], ['Baucau', 73.7],
+  ['Timor-Leste', 71.6], ['Liquica', 71.6], ['Manatuto', 69.2], ['Ainaro', 65.7], ['Viqueque', 65.3],
+  ['Manufahi', 65.1], ['Bobonaro', 52.1], ['Oecusse', 48.9], ['Ermera', 44.9],
+];
+
 const CHARTS = {
 
   'asean-workforce': () => {
@@ -367,11 +374,8 @@ const CHARTS = {
       id: 'asean-workforce',
       title: 'Health workforce density: Timor-Leste against the other ten ASEAN members',
       svg: phys.svg + nurs.svg,
-      note: '<b>Timor-Leste is mid-pack, not bottom.</b> On physicians per person it sits 7th of 11 - ' +
-        '<b>ahead of Thailand and Indonesia</b> - and 7th on nurses and midwives. Read alongside the ' +
-        'outcome comparison in &sect;3, this is why a proposal premised on "too few health workers ' +
-        'in aggregate" is arguing with the data as well as with the national assessment: the stated ' +
-        'problem is <em>distribution</em>, and the binding constraint is <em>postgraduate</em> training.',
+      note: 'Timor-Leste ranks <b>7th of 11 on both measures</b>, ahead of Thailand and Indonesia on doctors. ' +
+        'National averages hide how unevenly staff are spread.',
       source: comparatorSource('indicators SH.MED.PHYS.ZS, SH.MED.NUMW.P3'),
     });
   },
@@ -383,10 +387,8 @@ const CHARTS = {
       id: 'asean-oop',
       title: 'Financial protection and spending: Timor-Leste against ASEAN',
       svg: oop.svg + che.svg,
-      note: '<b>Households in Timor-Leste pay the third-lowest share in ASEAN</b>, after Brunei and Thailand, ' +
-        'which fits a system that is free at the point of care. <b>Spending per person is also the ' +
-        'third-lowest</b>: only Myanmar and Laos spend less. Figures published before WHO&rsquo;s December ' +
-        '2026 revision put Timor-Leste lowest on the first measure and mid-table on the second.',
+      note: 'Households pay the third-lowest share in ASEAN, after Brunei and Thailand. Only Myanmar and Laos ' +
+        'spend less per person.',
       source: whoComparatorSource(['oop', 'cheCapita']),
     });
   },
@@ -396,13 +398,10 @@ const CHARTS = {
     const mmr = comparatorBar('mmr', { id: 'cmp-mmr', dp: 0, panelTitle: 'Maternal mortality per 100,000 live births' });
     return figure({
       id: 'asean-outcomes',
-      title: 'Where Timor-Leste IS the regional outlier: child and maternal survival',
+      title: 'Child and maternal deaths: Timor-Leste against ASEAN',
       svg: u5.svg + mmr.svg,
-      note: '<b>Worst in ASEAN on both, and on under-5 mortality by a wide margin</b> - 47.6 against ' +
-        'next-worst Myanmar&rsquo;s 36.9. Workforce density is mid-pack (&sect;6), but health ' +
-        'spending per person is the third-lowest in ASEAN (&sect;5). Low spending alone does not explain ' +
-        'the gap: Laos and Myanmar spend less and do better on both. TB incidence (&sect;3) is second ' +
-        'only to the Philippines.',
+      note: 'The highest in ASEAN on both. Laos and Myanmar spend less per person on health and have lower ' +
+        'rates, so low spending does not explain all of the gap.',
       source: comparatorSource('indicators SH.DYN.MORT, SH.STA.MMRT'),
     });
   },
@@ -417,13 +416,13 @@ const CHARTS = {
     licence: 'CC BY-SA 3.0',
     licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
     retrieved: '2026-08-25',
-    note: 'Note <b>Atauro shown as a unit in its own right</b> - it separated from Dili on 1 January 2022, and many circulating maps still show it inside Dili and count 13 units. Note also that <b>Oecusse (RAEOA) is a physically separate enclave inside Indonesian West Timor</b>, which is why it is a separate negotiation as well as a separate administration (&sect;2).',
+    note: '<b>Atauro</b> became a municipality on 1 January 2022, so older maps show it as part of Dili. <b>Oecusse (RAEOA)</b> is an enclave inside Indonesian West Timor.',
   }),
 
   /** THE headline finding: two authoritative sources moving in opposite directions. */
   'sba-contradiction': () => figure({
     id: 'sba-contradiction',
-    title: 'Skilled birth attendance: the two national data systems disagree, and move in opposite directions',
+    title: 'Births with a skilled attendant: survey and routine reports disagree',
     svg: legend([{ slot: 1, label: 'DHS (household survey)' }, { slot: 2, label: 'HMIS (routine reporting)' }]) +
       lineChart({
         id: 'sba', aria: 'Line chart. The household survey series rises from 60 percent in 2016 to 78 percent in 2025-26. The routine reporting series falls from 92 percent in 2020 to 56.7 percent in 2024.',
@@ -435,8 +434,8 @@ const CHARTS = {
           { slot: 2, label: 'HMIS', points: [[2020, 92], [2024, 56.7]] },
         ],
       }),
-    note: '<b>Do not pick a number.</b> These do not merely differ in level - they contradict each other in direction over an overlapping period. Both are cited by WHO. Presenting this as a data-quality finding is worth more to a partner than either figure.',
-    source: 'WHO Country Cooperation Strategy 2026-2030 §2.4.1; TLDHS 2025-26 Key Indicators Report.',
+    note: 'The household survey rises while routine reports fall. This page uses the survey.',
+    source: '<a href="https://iris.who.int/handle/10665/385106">WHO Country Cooperation Strategy 2026-2030</a>, section 2.4.1; <a href="https://dhsprogram.com/pubs/pdf/FR405/FR405.pdf">TLDHS 2025-26 final report</a>.',
   }),
 
   /** The denominator problem, as small multiples - never a dual axis. */
@@ -452,7 +451,7 @@ const CHARTS = {
         { title: 'Total health spend (US$m)', values: [[2022, 92], [2023, 110], [2024, 118]], yMin: 0, yMax: 150, fmt: v => Math.round(v) },
       ],
     }),
-    note: 'The ratio more than doubled while spending per person rose by about a quarter. The rest is the denominator: <b>GDP fell about 42% in two years</b>. Benchmark on <b>US$ per capita</b> and on <b>health as a share of government expenditure</b> instead. The chart starts in 2022 because WHO&rsquo;s December 2026 revision left a break in the series between 2021 and 2022.',
+    note: 'The ratio more than doubled while spending per person rose by about a quarter, because <b>GDP fell about 42% in two years</b>.',
     source: '<a href="https://ghoapi.azureedge.net/api/GHED_CHEGDP_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27">WHO Global Health Expenditure Database</a>, revised (data dated 2026-12-15), queried 2026-12-29. Totals are per-person spending multiplied by <a href="https://api.worldbank.org/v2/country/TLS/indicator/SP.POP.TOTL?format=json">World Bank population</a>.',
   }),
 
@@ -470,7 +469,7 @@ const CHARTS = {
           { slot: 2, label: 'Out-of-pocket', points: [[2022, 17.4], [2023, 15.6], [2024, 15.4]] },
         ],
       }),
-    note: 'There is <b>no social health insurance</b>, and public care is free at the point of use. <b>If your design assumes user fees, co-payments or reimbursement, it does not fit this country.</b> WHO attributes the small remainder to external funding, a figure that looks too low (see above).',
+    note: 'WHO attributes the small remainder to external funding, a figure that looks too low.',
     source: 'WHO Global Health Expenditure Database, revised (data dated 2026-12-15), queried 2026-12-29: <a href="https://ghoapi.azureedge.net/api/GHED_GGHE-DCHE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27">government share</a>, <a href="https://ghoapi.azureedge.net/api/GHED_OOPSCHE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27">out-of-pocket share</a>.',
   }),
 
@@ -489,13 +488,13 @@ const CHARTS = {
         { label: 'Overseas treatment (within the above)', value: 19.3, slot: 2 },
       ],
     }),
-    note: 'The highlighted line is not an institution - it is <b>US$19.3m, 14% of the entire health budget, spent treating Timorese patients abroad</b>, and it is the second-largest single line in secondary and tertiary care. It is the financial expression of the workforce finding in §6: there is no domestic specialist pipeline of scale, so specialist care is bought overseas.',
+    note: 'The highlighted bar is not an institution. It is the <b>US$19.3 million for treatment overseas</b>, already counted inside the lines above it.',
     source: '<a href="https://www.laohamutuk.org/econ/OGE26/FinalBooks/Relatorio_ENG.pdf">General State Budget 2026, main report</a> (approved version), ¶2.35-2.37 - Ministry of Finance.',
   }),
 
   'facility-tiers': () => figure({
     id: 'facility-tiers',
-    title: 'The service delivery network',
+    title: 'The public health service, from village to national hospital',
     svg: tierDiagram({
       id: 'tiers',
       aria: 'Five tiers: one national hospital, one regional hospital, four referral hospitals, about 71 community health centres, 344 health posts, plus community outreach.',
@@ -508,13 +507,45 @@ const CHARTS = {
         { label: 'SISCa community outreach', count: '~600', note: 'outposts' },
       ],
     }),
-    note: '<b>Baucau is a <em>regional</em> hospital, not a referral hospital</b> - the flat five-item list most documents repeat flattens a real distinction in the referral chain. A further tier of <b>municipal hospitals is planned in NHSSP II but does not yet exist</b> (§4).',
-    source: 'WHO Country Cooperation Strategy 2026-2030 §2.3, verbatim; facility totals corroborated by the <a href="https://iris.who.int/handle/10665/386866">WHO NCD and facility-readiness survey 2023</a>.',
+    note: '<b>Baucau is a <em>regional</em> hospital</b>; the other four are referral hospitals. <b>Municipal hospitals</b> are planned but do not exist yet.',
+    source: '<a href="https://iris.who.int/handle/10665/385106">WHO Country Cooperation Strategy 2026-2030</a>, section 2.3; facility totals also in the <a href="https://iris.who.int/handle/10665/386866">WHO NCD and facility-readiness survey 2023</a>.',
+  }),
+
+  /** TLDHS 2025-26 final report, Table 9.7. Typed from the table; the self-test pins every value. */
+  'facility-births': () => figure({
+    id: 'facility-births',
+    title: 'Births in a health facility, by municipality',
+    svg: barChartH({
+      id: 'facbirths', labelW: 150, rowH: 28, max: 100, fmt: v => Math.round(v) + '%',
+      aria: 'Horizontal bars. Share of births in a health facility: Dili 94 percent, Aileu 90, Atauro 86, Covalima 82, Lautem 77, Baucau 74, Liquica 72, Manatuto 69, Ainaro 66, Viqueque 65, Manufahi 65, Bobonaro 52, Oecusse 49, Ermera 45. The national figure is 72.',
+      rows: FACILITY_BIRTHS.map(([label, value]) => ({ label, value, slot: label === 'Timor-Leste' ? 2 : 1 })),
+    }),
+    note: 'Births in the two years before the survey. Municipal figures rest on small samples, especially for Atauro.',
+    source: '<a href="https://dhsprogram.com/pubs/pdf/FR405/FR405.pdf">TLDHS 2025-26 final report</a>, Table 9.7.',
+  }),
+
+  /** WHO NCD and facility survey 2023, Table 3.12. */
+  'facility-readiness': () => figure({
+    id: 'facility-readiness',
+    title: 'How ready facilities are to screen for chronic disease (score out of 100)',
+    svg: barChartH({
+      id: 'facready', labelW: 260, rowH: 30, max: 100, fmt: v => String(v),
+      aria: 'Horizontal bars. Readiness score: national hospital 100, level-III health centres 80, regional and referral hospitals 57, level I and II health centres 56, health posts 42.',
+      rows: [
+        { label: 'National hospital (1)', value: 100 },
+        { label: 'Regional and referral hospitals (5)', value: 57 },
+        { label: 'Level-III health centres (7)', value: 80 },
+        { label: 'Level I-II health centres (22)', value: 56 },
+        { label: 'Health posts with a doctor (45)', value: 42 },
+      ],
+    }),
+    note: 'The score combines trained staff and guidelines, equipment, and diagnostic tests. The number of facilities surveyed is in brackets.',
+    source: '<a href="https://iris.who.int/handle/10665/386866">WHO survey of NCDs and facility readiness, 2023</a>, Table 3.12.',
   }),
 
   'nutrition-slope': () => figure({
     id: 'nutrition-slope',
-    title: 'Child undernutrition: real improvement, but roughly half of children are still stunted',
+    title: 'Child undernutrition in the 2013 and 2020 nutrition surveys',
     svg: slopeChart({
       id: 'nutr', fromLabel: '2013', toLabel: '2020', height: 280,
       aria: 'Slope chart. Stunting falls from 50.2 to 47.1 percent, underweight from 37.3 to 32.4, wasting from 11 to 8.6.',
@@ -524,23 +555,23 @@ const CHARTS = {
         { slot: 3, label: 'Wasting', from: 11, to: 8.6 },
       ],
     }),
-    note: 'Seven years apart, and stunting moved 3.1 points. <b>Malnutrition, and stunting in particular, remains the stated national priority</b>, and TLDHS 2025-26 also flags persistent malnutrition and maternal anaemia.',
-    source: 'Timor-Leste Food and Nutrition Survey 2020, via WHO Country Cooperation Strategy 2026-2030 §2.4.3.',
+    note: 'All three measures fell slowly between the two surveys.',
+    source: '<a href="https://www.unicef.org/timorleste/media/4606/file/Digital_Eng_TL%20Food%20Nutrition%20Survey%202020_FINAL_20%204%202022.pdf">Timor-Leste Food and Nutrition Survey 2020</a>.',
   }),
 
   'medical-schools': () => figure({
     id: 'medical-schools',
-    title: 'All three medical schools, and when each can first produce a graduate',
+    title: 'The three medical schools, and when each could first produce doctors',
     svg: timeline({
       id: 'medschools', domain: [2004, 2032], tickEvery: 4, now: 2026.65,
       items: [
         { slot: 1, label: "UNTL (public)", start: 2004, end: 2026.65, tip: 'Teaching since 2004. The only school with an established graduate output.', after: 'graduating since ~2010' },
-        { slot: 2, label: 'Universidade Catolica Timorense', start: 2021, end: 2027.5, tip: 'Teaching since 2021. No graduates yet.', after: 'first graduates ~2027' },
-        { slot: 3, label: 'Unpaz University', start: 2024, end: 2029.5, tip: 'Teaching since 2024. No graduates yet; first cohort no earlier than about 2029.', after: 'first graduates ~2029' },
+        { slot: 2, label: 'Universidade Catolica Timorense', start: 2021, end: 2028, tip: 'Teaching since 2021. First 76 students finished the academic stage in October 2026 and go on to clinical training.', after: 'first doctors ~2027-28' },
+        { slot: 3, label: 'Unpaz University', start: 2024, end: 2029.5, tip: 'Teaching since 2024. First cohort no earlier than about 2029.', after: 'first doctors ~2029' },
       ],
     }),
-    note: '<b>Two of the three began teaching in 2021 and 2024 and have graduated nobody.</b> Bars run from the year instruction began to the earliest plausible first graduation; the projections are arithmetic on a 4.5-to-6-year programme, not announcements. This matters because WHO\'s headline figure of <b>800+ new health professionals a year</b> is <em>gross output across all six training institutions and all professions</em> - it says nothing about how many enter, and stay in, the Timorese health workforce.',
-    source: '<a href="https://search.wdoms.org/">World Directory of Medical Schools</a> (WFME/FAIMER), country code 771, queried 2026-08-25. Graduation years are this document\'s arithmetic and are <b>not</b> from the registry.',
+    note: 'Bars run from the start of teaching to the earliest likely first doctors.',
+    source: '<a href="https://search.wdoms.org/">World Directory of Medical Schools</a> (WFME/FAIMER), country code 771, queried 2026-08-25. The UCT and UNPAZ end dates are this page\'s estimates and are <b>not</b> from the registry.',
   }),
 };
 
@@ -604,6 +635,19 @@ if (require.main === module && process.argv.includes('--self-test')) {
     eq(10 - lower('nurses') + 1, 7, 'nurses: 7th of 11');
     eq(lower('u5mr'), 10, 'worst under-5 mortality');
     eq(lower('mmr'), 10, 'worst maternal mortality');
+  });
+  t('FACILITY BIRTHS: 14 units plus the country, highest first, and the extremes the text quotes', () => {
+    eq(FACILITY_BIRTHS.length, 15);
+    const v = FACILITY_BIRTHS.map(r => r[1]);
+    eq(v.join(), [...v].sort((a, b) => b - a).join(), 'rows must be sorted');
+    const at = Object.fromEntries(FACILITY_BIRTHS);
+    eq(Object.keys(at).sort().map(k => k + ' ' + at[k]).join(),
+      'Aileu 89.7,Ainaro 65.7,Atauro 86.3,Baucau 73.7,Bobonaro 52.1,Covalima 82.4,Dili 94.1,Ermera 44.9,Lautem 76.6,Liquica 71.6,Manatuto 69.2,Manufahi 65.1,Oecusse 48.9,Timor-Leste 71.6,Viqueque 65.3');
+    eq((render('facility-births').match(/--series-2/g) || []).length, 1, 'only the national bar is highlighted');
+  });
+  t('FACILITY READINESS: the scores are the ones in Table 3.12', () => {
+    const h = render('facility-readiness');
+    for (const x of ['National hospital (1): 100', '(5): 57', '(7): 80', '(22): 56', '(45): 42']) has(h, x);
   });
   t('every registered chart renders without throwing', () => {
     for (const id of ids()) { const s = render(id); if (!s || s.length < 200) throw new Error(id + ' produced nothing'); }

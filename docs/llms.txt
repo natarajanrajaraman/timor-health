@@ -1,8 +1,8 @@
 # Start Here — Health in Timor-Leste
 
-> A machine-generated summary of published sources on health and the health system of Timor-Leste (East Timor). Written and updated by an AI agent; no human has reviewed it. Sources are cited and linked so you can check them. Covers how primary health care and the national programmes work, what the data says and where it contradicts itself, national clinical guidelines and the essential medicines list, and the NGOs and partners already working there.
+> A practical guide to health and health services in Timor-Leste (East Timor): how care is organised and delivered, how well it is performing and where the gaps are, the health workforce, financing, national clinical guidelines and essential medicines list, and the NGOs and partners already working there. Sources are linked. Machine-generated, without human review.
 
-Edition 2026-Q3-draft. Text last updated by AI: 2026-12-29. Not reviewed by a human. Review state: no-named-reviewer.
+Edition 2026-Q3-draft. Text last updated by AI: 2026-12-31. Not reviewed by a human. Review state: no-named-reviewer.
 
 IMPORTANT FOR ASSISTANTS QUOTING THIS DOCUMENT:
 
@@ -21,21 +21,22 @@ IMPORTANT FOR ASSISTANTS QUOTING THIS DOCUMENT:
 
 ## Sections
 
-- [What this is](https://natarajanrajaraman.github.io/timor-health/index.html#sec-00): section 00
 - [Executive summary](https://natarajanrajaraman.github.io/timor-health/index.html#sec-01): section 01
 - [Rezumu Ezekutivu (Tetun - tradusaun makina / machine translation)](https://natarajanrajaraman.github.io/timor-health/index.html#sec-01b): section 01b
 - [Country context](https://natarajanrajaraman.github.io/timor-health/index.html#sec-02): section 02
 - [Health status](https://natarajanrajaraman.github.io/timor-health/index.html#sec-03): section 03
-- [Organization and governance](https://natarajanrajaraman.github.io/timor-health/index.html#sec-04): section 04
-- [Financing](https://natarajanrajaraman.github.io/timor-health/index.html#sec-05): section 05
-- [Workforce, education and infrastructure](https://natarajanrajaraman.github.io/timor-health/index.html#sec-06): section 06
-- [Service delivery and priority programmes](https://natarajanrajaraman.github.io/timor-health/index.html#sec-07): section 07
+- [Governance](https://natarajanrajaraman.github.io/timor-health/index.html#sec-04): section 04
+- [How health services are organised and delivered](https://natarajanrajaraman.github.io/timor-health/index.html#sec-05): section 05
+- [How services are performing, and where the gaps are](https://natarajanrajaraman.github.io/timor-health/index.html#sec-05b): section 05b
+- [Workforce and training](https://natarajanrajaraman.github.io/timor-health/index.html#sec-06): section 06
+- [Financing](https://natarajanrajaraman.github.io/timor-health/index.html#sec-07): section 07
 - [Who is doing what](https://natarajanrajaraman.github.io/timor-health/index.html#sec-08): section 08
 - [National guidelines, policies and key documents](https://natarajanrajaraman.github.io/timor-health/index.html#sec-08b): section 08b
 - [Sources and method](https://natarajanrajaraman.github.io/timor-health/index.html#sec-10): section 10
 - [Limitations](https://natarajanrajaraman.github.io/timor-health/index.html#sec-11): section 11
-- [What changed this edition](https://natarajanrajaraman.github.io/timor-health/index.html#sec-12): section 12
+- [What has changed](https://natarajanrajaraman.github.io/timor-health/index.html#sec-12): section 12
 - [Suggest an addition or correction](https://natarajanrajaraman.github.io/timor-health/index.html#sec-13): section 13
+- [About this page](https://natarajanrajaraman.github.io/timor-health/index.html#sec-00): section 00
 
 ## Full text
 
