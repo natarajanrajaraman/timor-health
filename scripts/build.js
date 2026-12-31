@@ -41,26 +41,34 @@ const esc = md.escapeHtml;
 
 function css() {
   return `
+/* ---- the look (Raj, 2026-12-31: "the design of C but the margin notes layout of D") ----
+   Sea-green section bars, Atkinson Hyperlegible (made for easy reading), and asides quieter than the text:
+   no box, no colour, small and grey, in the right margin where the screen has room. The fonts are our own
+   files (SIL Open Font License, docs/fonts/OFL.txt), so the page asks no third party for anything. */
+@font-face{font-family:"Atkinson Hyperlegible"; font-weight:400; font-style:normal; font-display:swap; src:url(fonts/atkinson-hyperlegible-400.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible"; font-weight:700; font-style:normal; font-display:swap; src:url(fonts/atkinson-hyperlegible-700.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible"; font-weight:400; font-style:italic; font-display:swap; src:url(fonts/atkinson-hyperlegible-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible"; font-weight:700; font-style:italic; font-display:swap; src:url(fonts/atkinson-hyperlegible-700-italic.woff2) format("woff2")}
 :root{
-  --bg:#ffffff; --fg:#1a1c1e; --muted:#5a6169; --rule:#e3e6ea; --accent:#0b5c8a;
-  --card:#f6f8fa; --code-bg:#f2f4f7;
+  --bg:#ffffff; --fg:#12211f; --muted:#566663; --rule:#cfdcd9; --accent:#00665e; --bar:#00524c; --on-bar:#ffffff; --bar-dim:#b5ded8; --bar-line:#5f9d96;
+  --card:#eef5f3; --code-bg:#eef3f2;
   --warn-bg:#fff6e5; --warn-fg:#6b4700; --warn-rule:#e0a83a;
   --alarm-bg:#fdecec; --alarm-fg:#7a1f1f; --alarm-rule:#d05a5a;
   --ok-bg:#eef7f0; --ok-fg:#1f5130; --ok-rule:#69a97f;
-  --maxw:52rem;
+  --maxw:45rem;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#14161a; --fg:#e6e8ea; --muted:#9aa3ad; --rule:#2b3038; --accent:#7fc2e8;
-    --card:#1b1f25; --code-bg:#1e232a;
+    --bg:#14161a; --fg:#e6eceb; --muted:#9aa8a5; --rule:#2c3835; --accent:#6fd0c4;
+    --card:#1a2221; --code-bg:#1d2625;
     --warn-bg:#2e2411; --warn-fg:#f0cf8a; --warn-rule:#8a6a1f;
     --alarm-bg:#331a1a; --alarm-fg:#f2b0b0; --alarm-rule:#8c3a3a;
     --ok-bg:#16261c; --ok-fg:#a9d9bb; --ok-rule:#3f7553;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#14161a; --fg:#e6e8ea; --muted:#9aa3ad; --rule:#2b3038; --accent:#7fc2e8;
-  --card:#1b1f25; --code-bg:#1e232a;
+  --bg:#14161a; --fg:#e6eceb; --muted:#9aa8a5; --rule:#2c3835; --accent:#6fd0c4;
+  --card:#1a2221; --code-bg:#1d2625;
   --warn-bg:#2e2411; --warn-fg:#f0cf8a; --warn-rule:#8a6a1f;
   --alarm-bg:#331a1a; --alarm-fg:#f2b0b0; --alarm-rule:#8c3a3a;
   --ok-bg:#16261c; --ok-fg:#a9d9bb; --ok-rule:#3f7553;
@@ -69,13 +77,13 @@ function css() {
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0; background:var(--bg); color:var(--fg);
-  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font:17.5px/1.6 "Atkinson Hyperlegible","Segoe UI",Roboto,Verdana,Arial,sans-serif;
 }
 .wrap{max-width:var(--maxw); margin:0 auto; padding:1.5rem 1.25rem 5rem}
-h1,h2,h3,h4{line-height:1.25; font-weight:650}
-h1{font-size:1.9rem; margin:0 0 .4rem}
-h2{font-size:1.35rem; margin:2.6rem 0 .2rem; padding-top:1.2rem; border-top:1px solid var(--rule)}
-h3{font-size:1.08rem; margin:1.6rem 0 .3rem}
+h1,h2,h3,h4{line-height:1.25; font-weight:700}
+h1{font-size:2.3rem; line-height:1.12; margin:0 0 .4rem}
+h2{font-size:1.4rem; margin:3.2rem 0 .5rem; padding:.7rem 1rem; background:var(--bar); color:var(--on-bar); border-radius:4px}
+h3{font-size:1.2rem; margin:2rem 0 .3rem; color:var(--accent)}
 h4{font-size:1rem; margin:1.2rem 0 .3rem; color:var(--muted)}
 p{margin:.7rem 0}
 a{color:var(--accent)}
@@ -88,11 +96,10 @@ blockquote{margin:1rem 0; padding:.1rem 1rem; border-left:3px solid var(--rule);
 ul,ol{padding-left:1.4rem} li{margin:.3rem 0}
 img{max-width:100%; height:auto}
 
-.table-wrap{overflow-x:auto; margin:1rem 0; border:1px solid var(--rule); border-radius:6px}
-table{border-collapse:collapse; width:100%; font-size:.92rem}
+.table-wrap{overflow-x:auto; margin:1rem 0}
+table{border-collapse:collapse; width:100%; font-size:.94rem}
 th,td{padding:.5rem .7rem; border-bottom:1px solid var(--rule); text-align:left; vertical-align:top}
-th{background:var(--card); font-weight:650; white-space:nowrap}
-tbody tr:last-child td{border-bottom:0}
+th{color:var(--accent); border-bottom:2px solid var(--accent); font-weight:700; white-space:nowrap}
 
 .eyebrow{font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0 0 .5rem}
 .sub{color:var(--muted); margin:.2rem 0 0}
@@ -115,7 +122,7 @@ tbody tr:last-child td{border-bottom:0}
 .src-list{font-size:.82rem; margin:.2rem 0 .9rem}
 .src-list li{margin:.15rem 0}
 .src-head{margin:.8rem 0 .1rem}
-nav.toc{background:var(--card); border:1px solid var(--rule); border-radius:6px; padding:.6rem 1.1rem; margin:1.4rem 0}
+nav.toc{border:1px solid var(--rule); border-radius:6px; padding:.6rem 1.1rem; margin:1.4rem 0}
 nav.toc summary{font-weight:650; font-size:.9rem; cursor:pointer}
 nav.toc ol{margin:.5rem 0 0; padding-left:1.3rem; font-size:.94rem}
 nav.toc li{margin:.22rem 0}
@@ -131,19 +138,34 @@ figure.hero img{display:block; width:100%; height:auto; max-height:40vh; object-
 .about{font-size:.92rem}
 
 /* ---- collapsed detail: notes in the text, footnotes, whole folded sections ---- */
-details.more{border:1px solid var(--rule); border-radius:6px; background:var(--card); padding:0 .95rem; margin:1rem 0}
-details.more>summary,details.notes>summary{cursor:pointer; padding:.55rem 0; font-weight:600; font-size:.92rem; color:var(--accent)}
-details.more[open]{padding-bottom:.5rem}
-details.more>.table-wrap{background:var(--bg)}
+details.more{margin:.35rem 0 1rem; color:var(--muted)}
+details.more>summary,details.notes>summary{cursor:pointer; padding:.4rem 0; font-size:.88rem; color:var(--muted)}
+details.more>summary{list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+"; display:inline-block; width:1.1em; font-weight:700}
+details.more[open]>summary::before{content:"\\2212"}
+details.more>summary:hover{color:var(--fg)}
+details.more>:not(summary){margin-left:1.1em; font-size:.9rem}
+/* Room beside the text: a closed note waits in the right margin, level with the end of what it explains.
+   Opened, it comes into the column, because tables and lists do not fit a margin. Two notes in a row clear
+   each other: the bottom margin must stay larger than the negative top one. */
+@media screen and (min-width:64rem){
+  .wrap>section{display:flow-root}
+  .wrap{margin-left:max(1rem,calc(50% - 31rem))}
+  .tb-in{max-width:62rem}
+  details.more:not([open]){float:right; clear:right; width:13rem; margin:-2.1rem -15.2rem 2.2rem 0}
+  details.more:not([open])>summary{padding-left:1.1em; text-indent:-1.1em; line-height:1.4}
+  details.more:not([open])>summary::before{text-indent:0}
+}
+@media screen and (min-width:85rem){ .wrap{margin-left:auto} .tb-in{max-width:var(--maxw)} }
 details.notes{margin:1.2rem 0 .6rem; font-size:.86rem; color:var(--muted)}
 details.notes>ol{margin:.1rem 0 .6rem}
 sup.fnref{font-size:.72em; line-height:0; margin-left:.08em}
 sup.fnref a{text-decoration:none; padding:0 .12em}
 sup.fnref+sup.fnref::before{content:","}
 a.fnback{text-decoration:none}
-details.sec-fold{margin:2.6rem 0 0; padding-top:1.2rem; border-top:1px solid var(--rule)}
-details.sec-fold>summary{cursor:pointer}
-details.sec-fold>summary h2{display:inline; margin:0; padding:0; border:0}
+details.sec-fold>summary{cursor:pointer; margin:3.2rem 0 .5rem; padding:.7rem 1rem; background:var(--bar); color:var(--on-bar); border-radius:4px}
+details.sec-fold>summary h2{display:inline; margin:0; padding:0; background:none; font-size:1.25rem}
 a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:3px}
 
 /* official documents, linked where the text names them */
@@ -161,13 +183,13 @@ footer{margin-top:3rem; padding-top:1.2rem; border-top:1px solid var(--rule); fo
    page's real surfaces (#ffffff / #14161a) in both modes. Do not substitute a hex here without
    re-running scripts/validate_palette.js - "it looks fine" is not the test. */
 :root{ --series-1:#2a78d6; --series-2:#eb6834; --series-3:#1baf7a;
-       --grid:#e6e9ed; --axis:#c2c8d0; --tier:#eef1f5; }
+       --grid:#e2eae8; --axis:#b9c9c5; --tier:#eef5f3; }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){ --series-1:#3987e5; --series-2:#d95926; --series-3:#199e70;
-       --grid:#262b33; --axis:#39404a; --tier:#1e232b; }
+       --grid:#26302e; --axis:#394743; --tier:#1d2726; }
 }
 :root[data-theme="dark"]{ --series-1:#3987e5; --series-2:#d95926; --series-3:#199e70;
-       --grid:#262b33; --axis:#39404a; --tier:#1e232b; }
+       --grid:#26302e; --axis:#394743; --tier:#1d2726; }
 
 figure.fig{margin:1.8rem 0; padding:0}
 figure.fig img{width:100%; height:auto; display:block; border:1px solid var(--rule); border-radius:6px;
@@ -226,6 +248,11 @@ ul.sugg{list-style:none; padding:0; margin:1rem 0}
   a.doc[href^="http"]::after,.credit a[href^="http"]::after{content:none}
   figure.hero img{max-height:7cm}
   body{font-size:11pt}
+  /* browsers drop backgrounds when printing: white text on a missing bar would vanish */
+  h2,details.sec-fold>summary{background:none; color:#000; border-top:2px solid #000; border-radius:0; padding:.4rem 0}
+  details.sec-fold>summary h2{border:0}
+  h2 .secnum{color:#000}
+  .topbar{display:none}
 }
 /* ---- navigation (2026-08-25 usability audit) ----
    The page is ~19,000 words. Before this, the only navigation was a TOC at the very top, and the
@@ -237,14 +264,14 @@ section[id],div[id],figure[id],li[id],sup[id],h3[id],h4[id]{scroll-margin-top:3.
 code{overflow-wrap:anywhere}
 .wrap a{overflow-wrap:anywhere}
 
-.topbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--rule)}
+.topbar{position:sticky;top:0;z-index:20;background:var(--bar)}
 .tb-in{max-width:var(--maxw);margin:0 auto;padding:.5rem 1.25rem;display:flex;align-items:center;
   justify-content:space-between;gap:1rem}
-.tb-title{font-weight:650;font-size:.92rem;color:var(--fg);text-decoration:none;white-space:nowrap;
+.tb-title{font-weight:700;font-size:.92rem;color:var(--on-bar);text-decoration:none;white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tb-menu{position:relative;flex:none}
-.tb-menu>summary{list-style:none;cursor:pointer;font-size:.88rem;font-weight:650;color:var(--accent);
-  padding:.3rem .75rem;border:1px solid var(--rule);border-radius:6px;background:var(--card);user-select:none}
+.tb-menu>summary{list-style:none;cursor:pointer;font-size:.88rem;font-weight:700;color:var(--on-bar);
+  padding:.3rem .75rem;border:1px solid var(--bar-line);border-radius:4px;user-select:none}
 .tb-menu>summary::-webkit-details-marker{display:none}
 .tb-list{position:absolute;right:0;top:calc(100% + 8px);z-index:21;background:var(--bg);
   border:1px solid var(--rule);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.18);
@@ -257,12 +284,14 @@ code{overflow-wrap:anywhere}
 .tnum{display:inline-block;text-indent:0;min-width:2.6em;color:var(--muted);font-weight:600}
 .toc-omitted{color:var(--muted);padding:.28rem .6rem .28rem 3.2em;text-indent:-2.6em}
 nav.toc ol{list-style:none;padding-left:.2rem}
-.secnum{color:var(--muted);font-weight:600;margin-right:.55rem;font-size:.92em}
-a.xref{white-space:nowrap;text-decoration:none;border-bottom:1px dotted var(--accent)}
+.secnum{color:var(--bar-dim);font-weight:400;margin-right:.55rem;font-size:.92em}
+a.xref{white-space:nowrap;text-decoration:none;color:var(--muted)}
+a.xref:hover{text-decoration:underline}
+a.tel{white-space:nowrap}
 
 /* ---- left outline navigator (desktop only) ----
    Shown ONLY where the empty left gutter can hold it without touching the content column:
-   content is 52rem centred, sidebar is 15rem, so the break-even viewport is ~85rem. Below that
+   content is 45rem centred, sidebar is 15rem on the left, the margin notes 13rem on the right; both fit from ~85rem. Below that
    the sticky topbar's Contents dropdown remains the navigator. Widths are load-bearing - at
    exactly 85rem the clamped left edge (.75rem) plus 15rem leaves a 12px gap to the column;
    widen the sidebar and it collides. */
@@ -298,11 +327,43 @@ a.xref{white-space:nowrap;text-decoration:none;border-bottom:1px dotted var(--ac
 .share button.copied{color:var(--ok-fg);background:var(--ok-bg);border-color:var(--ok-rule)}
 @media print{.share button{display:none}}
 
-.fig-scroll{overflow-x:auto}
-.fig-scroll svg.chart{min-width:560px}
+.fig-phone{display:none}
 .fig-panel{font-size:.85rem;font-weight:650;color:var(--muted);margin:.9rem 0 .2rem}
 
-@media (max-width:34rem){ h1{font-size:1.55rem} .wrap{padding:1rem .9rem 3rem} figure.hero img{max-height:30vh} }
+@media (max-width:34rem){ h1{font-size:1.75rem} .wrap{padding:1rem .9rem 3rem} figure.hero img{max-height:30vh} }
+/* ---- phones (Raj, 2026-12-31: "optimized for reading on phones or handheld devices") ----
+   Nothing scrolls sideways: charts swap to a drawing made for the width, tables of sentences stack into
+   entries. Buttons, menus, contents lists and folds are at least 44px tall. */
+@media screen and (max-width:40rem){
+  .fig-wide{display:none} .fig-phone{display:block}
+  .fig-phone svg.chart{max-width:30rem; margin:0 auto}
+  .fig-phone .tick,.fig-phone .tiernote,.fig-phone .tlafter{font-size:12px}
+  .fig-phone .pnl,.fig-phone .slab,.fig-phone .blab,.fig-phone .tierlab{font-size:13px}
+  .fig-phone .ptlab,.fig-phone .bval,.fig-phone .tiercount{font-size:12.5px}
+  h2{font-size:1.3rem; margin:2.6rem 0 .5rem; padding:.7rem .9rem}
+  .quick .btn{flex:1 1 100%; text-align:center}
+  .tb-menu>summary{padding:.62rem .9rem}
+  /* the lists hang their numbers with a negative indent, which would pull the text over the number in a flex row */
+  .tb-list a,nav.toc li:not(.toc-omitted) a{text-indent:0}
+  .tb-list a{padding-left:.6rem}
+  .tb-list .toc-omitted a{display:inline; min-height:0; padding:0}
+  .tnum{flex:none}
+  .toc-omitted{padding-top:.7rem; padding-bottom:.7rem}
+  nav.toc .toc-omitted{padding-left:2.6em}
+  nav.toc a{text-decoration:none}
+  .tb-list a,nav.toc li:not(.toc-omitted) a{display:flex; align-items:center; min-height:44px; box-sizing:border-box}
+  nav.toc>details>summary,details.more>summary,details.notes>summary{min-height:44px; box-sizing:border-box; padding:.7rem 0}
+  nav.toc>details>summary{padding:.35rem 0}
+  .share button{min-height:44px}
+  th,td{padding:.5rem .45rem}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block}
+  table.stack thead{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+  table.stack tr{border-bottom:1px solid var(--rule); padding:.7rem 0}
+  table.stack td{border:0; padding:.1rem 0; text-align:left!important}
+  table.stack td:first-child{font-weight:700}
+  table.stack td:empty{display:none}
+  table.stack td[data-label]::before{content:attr(data-label) ": "; color:var(--muted); font-size:.88em}
+}
 `.trim();
 }
 
@@ -882,8 +943,13 @@ function getPhoto(photos, id) {
 }
 
 function photoImg(p, lazy) {
-  return `<img src="img/${esc(p.file)}" alt="${esc(p.alt)}"` +
+  // a phone gets the 800-pixel copy where there is one: mobile data in Timor-Leste is slow and paid for
+  // Chosen by screen width, not left to srcset: a sharp phone screen would ask for the full-size file.
+  const small = p.file.replace(/\.jpg$/, '-800.jpg');
+  const img = `<img src="img/${esc(p.file)}" alt="${esc(p.alt)}"` +
     (p.width && p.height ? ` width="${p.width}" height="${p.height}"` : '') + (lazy ? ' loading="lazy" decoding="async"' : '') + '>';
+  return p.width > 800 && small !== p.file && fs.existsSync(path.join(DOCS, 'img', small))
+    ? `<picture><source media="(max-width:40rem)" srcset="img/${esc(small)}">${img}</picture>` : img;
 }
 
 function photoCredit(p) {
@@ -1035,6 +1101,17 @@ function linkCrossRefs(html, m) {
     }));
 }
 
+/**
+ * Sections shown folded: the Tetun machine translation, the source list and the change history. The last two
+ * are reference material, and on a phone they were a quarter of the page's length. Limitations stay open.
+ */
+const FOLDED = new Set(['01b', '10', '12']);
+
+/** Timor-Leste phone numbers in the text become tap-to-call links. */
+function linkPhones(html) {
+  return mapText(html, XREF_SKIP, text => text.replace(/\+670(?: ?\d){7,8}(?!\d)/g, n => `<a class="tel" href="tel:${n.replace(/ /g, '')}">${n}</a>`));
+}
+
 /* ---------------------------------------------------------------- assembly */
 
 /**
@@ -1167,8 +1244,8 @@ function buildHtml(m, sections, opts) {
     const inner = `<p class="sec-stamp">${stamp}</p>
       ${light && s.id === '00' ? aboutBlock(m, disc) : ''}
       ${s.html}`;
-    // the Tetun machine translation is one click away, for the readers who want it
-    return { key: ordKey(s.id), html: s.id === '01b' ? `
+    // one tap away for the readers who want them: see FOLDED
+    return { key: ordKey(s.id), html: FOLDED.has(s.id) ? `
     <section id="sec-${esc(s.id)}">
       <details class="sec-fold"><summary>${h2}</summary>
       ${inner}
@@ -1338,7 +1415,7 @@ function loadSections(m, opts) {
       .replace(/<p>\s*\{\{suggestions-form\}\}\s*<\/p>/g, () => sg.cta)
       .replace(/<p>\s*\{\{suggestions-list\}\}\s*<\/p>/g, () => sg.body);
     // the Tetun summary is frozen until a native speaker checks it: nothing outside its own file may change it
-    const linked = linkCrossRefs(s.id === '01b' ? html : linkDocuments(html, documents, named), m);
+    const linked = linkPhones(linkCrossRefs(s.id === '01b' ? html : linkDocuments(html, documents, named), m));
     if (/\{\{\s*(?:charts?|photos?)\b/i.test(linked.replace(/<code>[\s\S]*?<\/code>/g, ''))) throw new Error(`${s.file}: a malformed chart or photo placeholder survived rendering - write {{photo:some-id}} or {{chart:some-id}}, alone in its own paragraph`);
 
     if (/\u00a7|&sect;/.test(raw)) throw new Error(`${s.file}: contains the section sign (\u00a7), which many readers do not know - write "Section 5"`);
@@ -1627,7 +1704,7 @@ if (require.main === module && process.argv.includes('--self-test')) {
   t('FOLD: 01b is a closed details whose summary is its title, inside an element that carries the id', () => {
     const h = make().html;
     has(h, '<section id="sec-01b">\n      <details class="sec-fold"><summary><h2><span class="secnum">1b</span>Title 01b</h2></summary>');
-    eq(count(h, 'class="sec-fold"'), 1);
+    eq(count(h, 'class="sec-fold"'), [...FOLDED].filter(id => h.includes('<section id="sec-' + id + '"')).length);
   });
   t('NOTES: a :::note and footnotes render per section, anchors unique across the page, headings out of the lists', () => {
     const b = make();
@@ -2010,7 +2087,8 @@ if (require.main === module && process.argv.includes('--self-test')) {
     const h = make().html;
     has(h, 'overflow-wrap:anywhere');
     has(h, 'scroll-margin-top');
-    has(h, '.fig-scroll{overflow-x:auto}');
+    has(h, '.fig-wide{display:none} .fig-phone{display:block}');
+    has(h, '.fig-phone{display:none}');
   });
   t('ASEAN: data.json carries a computed regional position with per-value years', () => {
     const j = dataJson(make().meta);
@@ -2019,6 +2097,32 @@ if (require.main === module && process.argv.includes('--self-test')) {
     for (const r of j.aseanPosition.indicators) {
       if (!r.year || !r.rankHighToLow) throw new Error(r.indicator + ' missing year or rank');
     }
+  });
+  t('PHONE: numbers can be tapped, sentence tables stack, value tables do not, the source list is folded', () => {
+    eq(linkPhones('<p>Call +670 7790 3355 or +670 3323855. <code>+670 7790 3355</code></p>'),
+      '<p>Call <a class="tel" href="tel:+67077903355">+670 7790 3355</a> or <a class="tel" href="tel:+6703323855">+670 3323855</a>. <code>+670 7790 3355</code></p>');
+    const h = live().html;
+    has(h, 'href="tel:+67077903355"'); has(h, 'data-label="Latest figure"'); has(h, '<table><thead>');
+    for (const id of FOLDED) has(h, `<section id="sec-${id}">\n      <details class="sec-fold">`);
+    hasnt(h, '<section id="sec-11">\n      <details');
+    has(h, '.tb-list a,nav.toc li:not(.toc-omitted) a{text-indent:0}', 'without it the menu numbers print over the names:');
+    eq(count(h, '<picture><source media="(max-width:40rem)" srcset="img/'), 4, 'every photo has a phone copy');
+  });
+  t('LOOK: every font the page names exists beside it, with its licence, and nothing is fetched from elsewhere', () => {
+    const c = css(), used = [...c.matchAll(/url\(([^)]+)\)/g)].map(x => x[1]);
+    eq(used.length, 4);
+    for (const u of used) eq(/^fonts\//.test(u) && fs.readFileSync(path.join(DOCS, u)).subarray(0, 4).toString() === 'wOF2', true, u);
+    eq(fs.existsSync(path.join(DOCS, 'fonts', 'OFL.txt')), true);
+    hasnt(c, '@import');
+  });
+  t('LOOK: white heading text never prints without its bar', () => {
+    const print = css().slice(css().indexOf('@media print{'));
+    has(print, 'h2,details.sec-fold>summary{background:none; color:#000');
+    has(print, 'h2 .secnum{color:#000}', 'must outrank the screen rule, which comes later in the sheet:');
+  });
+  t('LOOK: notes are quieter than the text - no box, no accent colour', () => {
+    const rules = [...css().matchAll(/details\.more[^{}]*\{([^}]*)\}/g)].map(x => x[1]).join(';');
+    eq(/border(?!-box)|background|--accent/.test(rules), false, rules);
   });
   t('NAV: left outline exists, shares the same entries as the other navigators', () => {
     const h = make().html;

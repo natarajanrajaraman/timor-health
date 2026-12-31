@@ -35,14 +35,18 @@ const esc = s => String(s)
 
 const N = n => (Math.round(n * 100) / 100);
 
+/** true while render() draws the phone version: 340 units wide, shown at about its real size */
+let phone = false;
+const PW = 340;
+const textW = (str, px) => String(str).length * px * 0.56;     // close enough to reserve room for a label
+
 /** figure wrapper: title, the svg, an optional note, and a mandatory source line */
 function figure(opts) {
   const { id, title, desc, svg, source, note } = opts;
-  // Charts scroll sideways on narrow screens rather than shrinking: a 720-unit viewBox scaled
-  // into a 360px phone renders its 11px tick labels at ~5.5px, which is not smaller text, it is
-  // no text. min-width on the svg + overflow-x on the wrapper follows the same rule as tables -
-  // wide content scrolls in its own container, the page body never scrolls sideways.
-  const body = svg.includes('<svg') ? `<div class="fig-scroll">${svg}</div>` : svg;
+  // Every chart is drawn twice, 720 units wide and 340 units wide, and the stylesheet shows one of them.
+  // Shrinking the wide drawing onto a phone gives 5px text; scrolling it sideways (the rule until
+  // 2026-12-31) hides half the chart. render() puts the two drawings side by side.
+  const body = svg.includes('<svg') ? `<div class="fig-wide">${svg}</div><!--fig-->` : svg;
   return `<figure class="fig" id="fig-${esc(id)}">
   <figcaption class="fig-title">${esc(title)}</figcaption>
   ${body}
@@ -64,8 +68,8 @@ function legend(items) {
  * makes the figure readable with JS off and satisfies the relief rule for the low-contrast slot.
  */
 function lineChart(o) {
-  const W = 720, H = o.height || 300;
-  const M = { t: 18, r: 116, b: 40, l: 48 };
+  const W = phone ? PW : 720, H = phone ? 250 : o.height || 300;
+  const M = phone ? { t: 20, r: 22, b: 30, l: 38 } : { t: 18, r: 116, b: 40, l: 48 };
   const iw = W - M.l - M.r, ih = H - M.t - M.b;
   const [x0, x1] = o.xDomain, [y0, y1] = o.yDomain;
   const sx = v => M.l + ((v - x0) / (x1 - x0)) * iw;
@@ -87,16 +91,19 @@ function lineChart(o) {
   o.series.forEach(s => {
     const pts = s.points.map(p => `${N(sx(p[0]))},${N(sy(p[1]))}`).join(' ');
     marks += `<polyline class="ln" points="${pts}" style="stroke:var(--series-${s.slot})"/>`;
-    s.points.forEach(p => {
+    s.points.forEach((p, pi) => {
       marks += `<circle class="pt" cx="${N(sx(p[0]))}" cy="${N(sy(p[1]))}" r="5" style="fill:var(--series-${s.slot})"` +
         ` data-tip="${esc(s.label + ' - ' + (o.tipFmt ? o.tipFmt(p) : p[0] + ': ' + p[1]))}"><title>${esc(s.label + ', ' + p[0] + ': ' + p[1])}</title></circle>`;
-      if (o.labelPoints !== false) {
+      if (o.labelPoints !== false && !(phone && pi === s.points.length - 1)) {
         marks += `<text class="ptlab" x="${N(sx(p[0]))}" y="${N(sy(p[1]) - 12)}" text-anchor="middle">${esc(o.ptFmt ? o.ptFmt(p[1]) : String(p[1]))}</text>`;
       }
     });
     // direct label at the series end - identity is never colour-alone
     const last = s.points[s.points.length - 1];
-    marks += `<text class="slab" x="${N(sx(last[0]) + 12)}" y="${N(sy(last[1]) + 4)}">${esc(s.label)}</text>`;
+    const lastText = s.label + (o.labelPoints !== false ? ' ' + (o.ptFmt ? o.ptFmt(last[1]) : last[1]) : '');
+    marks += phone   // no room beside the last point: name and value go under it, clear of a falling line
+      ? `<text class="slab" x="${N(Math.min(sx(last[0]), W - textW(lastText, 13) / 2))}" y="${N(sy(last[1]) + 20)}" text-anchor="middle">${esc(lastText)}</text>`
+      : `<text class="slab" x="${N(sx(last[0]) + 12)}" y="${N(sy(last[1]) + 4)}">${esc(s.label)}</text>`;
   });
 
   const svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="t-${esc(o.id)}">
@@ -112,8 +119,12 @@ function lineChart(o) {
 
 function barChartH(o) {
   const rows = o.rows;
-  const rowH = o.rowH || 34, padT = 8, padB = 26;
-  const W = 720, labelW = o.labelW || 210, valW = 74;
+  const valText = r => r.valueText || (o.fmt ? o.fmt(r.value) : String(r.value));
+  const longest = Math.max(...rows.map(r => textW(r.label, 12.5)));
+  const above = phone && longest > 100;          // long names sit on their own line above the bar
+  const rowH = phone ? (above ? 46 : 27) : o.rowH || 34, padT = phone ? 2 : 8, padB = phone ? 4 : 26;
+  const W = phone ? PW : 720, labelW = phone ? (above ? 1 : Math.ceil(longest) + 10) : o.labelW || 210;
+  const valW = phone ? Math.ceil(Math.max(...rows.map(r => textW(valText(r), 12)))) : 74;
   const H = padT + rows.length * rowH + padB;
   const iw = W - labelW - valW - 16;
   const max = o.max || Math.max(...rows.map(r => r.value));
@@ -123,18 +134,20 @@ function barChartH(o) {
     const y = padT + i * rowH;
     const w = Math.max(2, (r.value / max) * iw);
     const slot = r.slot || 1;
-    bars += `<text class="blab" x="${labelW - 10}" y="${y + rowH / 2 + 4}" text-anchor="end">${esc(r.label)}</text>`;
+    const top = above ? y + 22 : y + (phone ? 5 : 6), barH = phone ? 16 : rowH - 14, mid = top + barH / 2 + 4;
+    bars += above ? `<text class="blab" x="0" y="${y + 16}">${esc(r.label)}</text>`
+      : `<text class="blab" x="${labelW - 10}" y="${mid}" text-anchor="end">${esc(r.label)}</text>`;
     // 4px rounded data-end, anchored to the baseline at x=labelW
-    const vtext = r.valueText || (o.fmt ? o.fmt(r.value) : String(r.value));
-    bars += `<rect class="bar" x="${labelW}" y="${y + 6}" width="${N(w)}" height="${rowH - 14}" rx="4"` +
+    const vtext = valText(r);
+    bars += `<rect class="bar" x="${labelW}" y="${top}" width="${N(w)}" height="${barH}" rx="4"` +
       ` style="fill:var(--series-${slot})" data-tip="${esc(r.label + ': ' + vtext)}">` +
       `<title>${esc(r.label + ': ' + vtext)}</title></rect>`;
-    bars += `<text class="bval" x="${N(labelW + w + 8)}" y="${y + rowH / 2 + 4}">${esc(vtext)}</text>`;
+    bars += `<text class="bval" x="${N(labelW + w + 8)}" y="${mid}">${esc(vtext)}</text>`;
   });
 
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="t-${esc(o.id)}">
   <title id="t-${esc(o.id)}">${esc(o.aria || o.title || '')}</title>
-  <line class="axis" x1="${labelW}" y1="${padT}" x2="${labelW}" y2="${padT + rows.length * rowH}"/>
+  ${above ? '' : `<line class="axis" x1="${labelW}" y1="${padT}" x2="${labelW}" y2="${padT + rows.length * rowH}"/>`}
   ${bars}
 </svg>`;
 }
@@ -148,23 +161,25 @@ function barChartH(o) {
  */
 function smallMultiples(o) {
   const panels = o.panels;
-  const pw = 232, gap = 12, H = o.height || 190;
-  const W = panels.length * pw + (panels.length - 1) * gap;
-  const M = { t: 30, r: 10, b: 34, l: 44 };
-  const iw = pw - M.l - M.r, ih = H - M.t - M.b;
+  // side by side on a wide screen, one under the other on a phone
+  const pw = phone ? PW : 232, gap = 12, ph = phone ? 160 : o.height || 190;
+  const W = phone ? PW : panels.length * pw + (panels.length - 1) * gap, H = phone ? panels.length * ph : ph;
+  const M = { t: 30, r: phone ? 18 : 10, b: 34, l: 44 };
+  const iw = pw - M.l - M.r, ih = ph - M.t - M.b;
 
   let out = '';
   panels.forEach((p, pi) => {
-    const ox = pi * (pw + gap);
+    const ox = phone ? 0 : pi * (pw + gap), oy = phone ? pi * ph : 0;
     const ys = p.values.map(v => v[1]);
     const y0 = p.yMin !== undefined ? p.yMin : 0;
     const y1 = p.yMax !== undefined ? p.yMax : Math.max(...ys) * 1.25;
     const xs = p.values.map(v => v[0]);
     const xmin = Math.min(...xs), xmax = Math.max(...xs);
-    const sx = v => ox + M.l + ((v - xmin) / (xmax - xmin || 1)) * iw;
-    const sy = v => M.t + ih - ((v - y0) / (y1 - y0 || 1)) * ih;
+    const lead = phone ? 24 : 0;       // keeps the first value clear of the axis numbers
+    const sx = v => ox + M.l + lead + ((v - xmin) / (xmax - xmin || 1)) * (iw - lead);
+    const sy = v => oy + M.t + ih - ((v - y0) / (y1 - y0 || 1)) * ih;
 
-    out += `<text class="pnl" x="${ox + M.l}" y="16">${esc(p.title)}</text>`;
+    out += `<text class="pnl" x="${ox + M.l}" y="${oy + 16}">${esc(p.title)}</text>`;
     for (let i = 0; i <= 2; i++) {
       const v = y0 + (i / 2) * (y1 - y0), y = sy(v);
       out += `<line class="grid" x1="${ox + M.l}" y1="${N(y)}" x2="${ox + M.l + iw}" y2="${N(y)}"/>`;
@@ -176,9 +191,9 @@ function smallMultiples(o) {
       out += `<circle class="pt" cx="${N(sx(v[0]))}" cy="${N(sy(v[1]))}" r="4.5" style="fill:var(--series-${o.slot || 1})"` +
         ` data-tip="${esc(p.title + ' ' + v[0] + ': ' + (p.fmt ? p.fmt(v[1]) : v[1]))}"><title>${esc(p.title + ' ' + v[0] + ': ' + v[1])}</title></circle>`;
       out += `<text class="ptlab" x="${N(sx(v[0]))}" y="${N(sy(v[1]) - 10)}" text-anchor="middle">${esc(p.fmt ? p.fmt(v[1]) : String(v[1]))}</text>`;
-      out += `<text class="tick" x="${N(sx(v[0]))}" y="${M.t + ih + 20}" text-anchor="middle">${esc(String(v[0]))}</text>`;
+      out += `<text class="tick" x="${N(sx(v[0]))}" y="${oy + M.t + ih + 20}" text-anchor="middle">${esc(String(v[0]))}</text>`;
     });
-    out += `<line class="axis" x1="${ox + M.l}" y1="${M.t + ih}" x2="${ox + M.l + iw}" y2="${M.t + ih}"/>`;
+    out += `<line class="axis" x1="${ox + M.l}" y1="${oy + M.t + ih}" x2="${ox + M.l + iw}" y2="${oy + M.t + ih}"/>`;
   });
 
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="t-${esc(o.id)}">
@@ -188,8 +203,8 @@ function smallMultiples(o) {
 /* ------------------------------------------------------------------ slope */
 
 function slopeChart(o) {
-  const W = 720, H = o.height || 300;
-  const M = { t: 34, r: 150, b: 30, l: 150 };
+  const W = phone ? PW : 720, H = phone ? 240 : o.height || 300;
+  const M = phone ? { t: 34, r: 54, b: 12, l: 128 } : { t: 34, r: 150, b: 30, l: 150 };
   const iw = W - M.l - M.r, ih = H - M.t - M.b;
   const all = o.series.flatMap(s => [s.from, s.to]);
   const y0 = 0, y1 = Math.max(...all) * 1.15;
@@ -215,9 +230,27 @@ function slopeChart(o) {
 
 /* ------------------------------------------------------------------ tier diagram */
 
+/** The same tiers on a phone: name and number on one line, the detail in small text under them. */
+function tierList(o) {
+  const rowH = 52;
+  let out = '';
+  o.tiers.forEach((t, i) => {
+    const y = i * rowH, inset = i * 5;
+    const [, name, rest] = /^(.*?)(?: - (.*)| \((.*)\))?$/.exec(t.label).map((x, n, m) => n === 2 ? m[2] || m[3] : x);
+    out += `<rect class="tier" x="${inset + 1}" y="${y + 2}" width="${PW - 2 - inset * 2}" height="${rowH - 7}" rx="5"/>`;
+    out += `<text class="tierlab" x="${inset + 12}" y="${y + 20}">${esc(name)}</text>`;
+    out += `<text class="tiercount" x="${PW - inset - 12}" y="${y + 20}" text-anchor="end">${esc(t.count)}</text>`;
+    const small = [rest, t.note].filter(Boolean).join('; ');
+    if (small) out += `<text class="tiernote" x="${inset + 12}" y="${y + 37}">${esc(small)}</text>`;
+  });
+  return `<svg class="chart" viewBox="0 0 ${PW} ${o.tiers.length * rowH}" role="img" aria-labelledby="t-${esc(o.id)}">
+  <title id="t-${esc(o.id)}">${esc(o.aria || '')}</title>${out}</svg>`;
+}
+
 /** Not a chart. The facility network's job here is STRUCTURE, not magnitude - 344 health posts
  *  against 1 national hospital on a linear bar would say nothing except "344 is bigger". */
 function tierDiagram(o) {
+  if (phone) return tierList(o);
   const W = 720, rowH = 46, padT = 6;
   const H = padT + o.tiers.length * rowH + 10;
   let out = '';
@@ -237,8 +270,9 @@ function tierDiagram(o) {
 /* ------------------------------------------------------------------ timeline */
 
 function timeline(o) {
-  const W = 720, H = 40 + o.items.length * 46 + 34;
-  const x0 = 150, x1 = W - 150;
+  const step = phone ? 62 : 46;
+  const W = phone ? PW : 720, H = 40 + o.items.length * step + 34;
+  const x0 = phone ? 14 : 150, x1 = phone ? W - 14 : W - 150;
   const [a, b] = o.domain;
   const sx = v => x0 + ((v - a) / (b - a)) * (x1 - x0);
   let out = '';
@@ -252,12 +286,13 @@ function timeline(o) {
     out += `<text class="nowlab" x="${N(sx(o.now))}" y="14" text-anchor="middle">today</text>`;
   }
   o.items.forEach((it, i) => {
-    const y = 40 + i * 46;
-    out += `<text class="blab" x="${x0 - 14}" y="${y + 4}" text-anchor="end">${esc(it.label)}</text>`;
+    const y = phone ? 74 + i * step : 40 + i * step;
+    out += phone ? `<text class="blab" x="${x0}" y="${y - 34}">${esc(it.label)}</text>`
+      : `<text class="blab" x="${x0 - 14}" y="${y + 4}" text-anchor="end">${esc(it.label)}</text>`;
     const xs = sx(it.start), xe = sx(it.end);
     out += `<rect class="tlbar" x="${N(xs)}" y="${y - 11}" width="${N(Math.max(3, xe - xs))}" height="16" rx="4"` +
       ` style="fill:var(--series-${it.slot || 1})" data-tip="${esc(it.tip || '')}"><title>${esc(it.tip || it.label)}</title></rect>`;
-    if (it.after) out += `<text class="tlafter" x="${N(xe + 8)}" y="${y + 3}">${esc(it.after)}</text>`;
+    if (it.after) out += `<text class="tlafter" x="${phone ? x0 : N(xe + 8)}" y="${phone ? y - 18 : y + 3}">${esc(it.after)}</text>`;
   });
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="t-${esc(o.id)}">
   <title id="t-${esc(o.id)}">${esc(o.aria || '')}</title>${out}</svg>`;
@@ -578,7 +613,14 @@ const CHARTS = {
 function render(id) {
   const fn = CHARTS[id];
   if (!fn) throw new Error(`unknown chart id: ${id}`);
-  return fn();
+  const wide = fn();
+  if (!wide.includes('<!--fig-->')) return wide;               // a picture, not a chart
+  let small;
+  phone = true;
+  try { small = fn(); } finally { phone = false; }
+  const body = /<div class="fig-wide">([\s\S]*)<\/div><!--fig-->/.exec(small)[1]
+    .replace(/(id="|aria-labelledby=")t-/g, '$1tp-');          // both drawings are on the page: ids must differ
+  return wide.replace('<!--fig-->', () => `<div class="fig-phone">${body}</div>`);
 }
 
 function ids() { return Object.keys(CHARTS); }
@@ -596,7 +638,7 @@ if (require.main === module && process.argv.includes('--self-test')) {
     for (const id of ['asean-workforce', 'asean-oop', 'asean-outcomes']) {
       const h = render(id);
       const highlights = (h.match(/--series-2/g) || []).length;
-      eq(highlights, 2, id + ': expected exactly one highlighted bar in each of two panels');
+      eq(highlights, 4, id + ': expected exactly one highlighted bar in each of two panels, in both drawings');
       has(h, 'Timor-Leste');
     }
   });
@@ -643,7 +685,7 @@ if (require.main === module && process.argv.includes('--self-test')) {
     const at = Object.fromEntries(FACILITY_BIRTHS);
     eq(Object.keys(at).sort().map(k => k + ' ' + at[k]).join(),
       'Aileu 89.7,Ainaro 65.7,Atauro 86.3,Baucau 73.7,Bobonaro 52.1,Covalima 82.4,Dili 94.1,Ermera 44.9,Lautem 76.6,Liquica 71.6,Manatuto 69.2,Manufahi 65.1,Oecusse 48.9,Timor-Leste 71.6,Viqueque 65.3');
-    eq((render('facility-births').match(/--series-2/g) || []).length, 1, 'only the national bar is highlighted');
+    eq((render('facility-births').match(/--series-2/g) || []).length, 2, 'only the national bar is highlighted, once in each drawing');
   });
   t('FACILITY READINESS: the scores are the ones in Table 3.12', () => {
     const h = render('facility-readiness');
@@ -668,6 +710,32 @@ if (require.main === module && process.argv.includes('--self-test')) {
       if (!h.includes('<svg')) continue;          // image figures scale via CSS instead
       has(h, 'viewBox=', id);
       if (/<svg[^>]*\swidth="\d/.test(h)) throw new Error(id + ' has a hard-coded pixel width');
+    }
+  });
+  t('PHONE: every chart has a second drawing 340 units wide, no id is used twice, and no text leaves it', () => {
+    for (const id of ids()) {
+      const h = render(id);
+      if (!h.includes('<svg')) continue;
+      const small = h.slice(h.indexOf('<div class="fig-phone">')), wide = h.slice(0, h.indexOf('<div class="fig-phone">'));
+      eq((small.match(/<svg/g) || []).length, (wide.match(/<svg/g) || []).length, id);
+      const seen = [...h.matchAll(/ id="([^"]*)"/g)].map(m => m[1]);
+      eq(new Set(seen).size, seen.length, id + ': repeated id');
+      for (const m of small.matchAll(/viewBox="0 0 (\S+) /g)) eq(m[1], '340', id);
+      for (const m of small.matchAll(/<text class="(\w+)" x="([\d.-]+)" y="[\d.-]+"(?: text-anchor="(\w+)")?>([^<]*)</g)) {
+        const w = textW(m[4].replace(/&[^;]+;/g, 'x'), /tick|tiernote|tlafter/.test(m[1]) ? 11 : 12), x = +m[2];
+        const left = m[3] === 'end' ? x - w : m[3] === 'middle' ? x - w / 2 : x;
+        if (left < -2 || left + w > 342) throw new Error(id + ': "' + m[4] + '" runs outside the phone drawing, ' + Math.round(left) + ' to ' + Math.round(left + w));
+      }
+    }
+  });
+  t('PHONE: the phone drawing holds exactly the same data as the wide one', () => {
+    const data = h => [...h.matchAll(/data-tip="([^"]*)"|--series-(\d)/g)].map(m => m[0]).join('|');
+    for (const id of ids()) {
+      const h = render(id), at = h.indexOf('<div class="fig-phone">');
+      if (at < 0) continue;
+      eq(data(h.slice(at)), data(h.slice(0, at)), id);
+      const tiers = x => [...x.matchAll(/class="tiercount"[^>]*>([^<]*)</g)].map(m => m[1]).join('|');
+      eq(tiers(h.slice(at)), tiers(h.slice(0, at)), id);
     }
   });
   t('NO dual y-axis anywhere - the financing comparison uses small multiples', () => {

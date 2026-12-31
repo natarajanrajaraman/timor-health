@@ -1688,6 +1688,8 @@ live on those dates.
   recruit internationally, not one, and UCT's first 76 Timorese students have finished their academic stage.
 - **Section 7 Financing** — shortened. Older figures and disagreements between sources are now in notes.
 - **Section 8b Guidelines** — direct links to national documents added.
+- **Design** — new look, built for phones first: charts are redrawn for small screens, wide tables stack, phone numbers can be tapped,
+  and the source list and this history start folded. Side notes are now small and grey, and sit in the margin on wide screens.
 - **Shared library** — [Health Timor-SG Resources](https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft) is now linked at the top of the page, in the summary and in Sections 4 and 6, and opens Section 8b.
 - **Section 8** — Marie Stopes Timor-Leste checked: it was still recruiting staff in November and December 2026.
 - **Whole page** — sections are referred to by plain numbers. Caveats and source lists moved into notes that open when selected, photographs added, and the

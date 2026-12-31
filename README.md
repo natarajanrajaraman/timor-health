@@ -81,6 +81,11 @@ machine-generated. The rest of that disclosure is in "About this page" (section 
 - **Give one bottom-line figure in the text.** Caveats, rival figures and source lists go in a collapsed `:::note Title` … `:::` box, or a footnote (`[^id]`).
 - **Services come before money.** How care is organised (05), how it performs and where the gaps are (05b) carry more weight than financing (07).
 - **Every official document named is linked.** Add new ones to `data/documents.json`; the build links the first mention in each block.
+- **Phones first** (Raj, 2026-12-31). Nothing may scroll sideways at 360 px, and buttons, menus, contents lists and folds are at least 44 px tall. `charts.js` draws every
+  chart twice (720 and 340 units wide) and the stylesheet shows one. `md.js` marks tables of sentences so they stack on a phone. A photo wider
+  than 800 px gets a `<name>-800.jpg` copy beside it in `docs/img/`, which phones load instead.
+- **Design** (Raj, 2026-12-31): sea-green section bars, Atkinson Hyperlegible from `docs/fonts/` (open licence, never loaded from another site).
+  Notes and cross-references stay quieter than the text: small, grey, no box; in the right margin from 64rem. Sections 10 and 12 start folded.
 - **No section signs.** Write "Section 5"; the build links it and refuses `§`. Headings and menus show the plain number.
 - **Photographs** are real, freely licensed, stored in `docs/img/` and described in `data/photos.json` with credit and licence.
 

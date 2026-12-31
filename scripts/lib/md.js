@@ -296,10 +296,18 @@ function render(md, opts) {
       i += 2;
       const rows = [];
       while (i < lines.length && /\|/.test(lines[i]) && lines[i].trim() !== '') { rows.push(splitRow(lines[i])); i++; }
-      const th = header.map((c, n) => `<th${aligns[n] ? ` style="text-align:${aligns[n]}"` : ''}>${text2html(c)}</th>`).join('');
-      const tb = rows.map(r => '<tr>' + header.map((_, n) =>
-        `<td${aligns[n] ? ` style="text-align:${aligns[n]}"` : ''}>${text2html(r[n] === undefined ? '' : r[n])}</td>`).join('') + '</tr>').join('');
-      out.push(`<div class="table-wrap"><table><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table></div>`);
+      // On a phone a table of sentences becomes a tall thin strip. Tables whose cells hold more than a few
+      // words are marked so the stylesheet can stack them, each cell carrying its column name; tables of
+      // short values stay tables. The roles keep it a table for screen readers once it is stacked.
+      const plain = c => String(c === undefined ? '' : c).replace(/\]\([^)]*\)/g, '').replace(/[*`[\]]/g, '');
+      const long = n => Math.max(...rows.map(r => plain(r[n]).length));
+      const stack = rows.length > 0 && (header.length > 2 ? header.some((_, n) => n > 0 && long(n) > 24) : long(0) > 50 && long(1) > 50);
+      const role = r => stack ? ` role="${r}"` : '';
+      const name = n => stack && n > 0 && plain(header[n]).trim() ? ` data-label="${escapeHtml(plain(header[n]).trim())}"` : '';
+      const th = header.map((c, n) => `<th${role('columnheader')}${aligns[n] ? ` style="text-align:${aligns[n]}"` : ''}>${text2html(c)}</th>`).join('');
+      const tb = rows.map(r => '<tr' + role('row') + '>' + header.map((_, n) =>
+        `<td${role('cell')}${name(n)}${aligns[n] ? ` style="text-align:${aligns[n]}"` : ''}>${text2html(r[n] === undefined ? '' : r[n])}</td>`).join('') + '</tr>').join('');
+      out.push(`<div class="table-wrap"><table${stack ? ' class="stack" role="table"' : ''}><thead${role('rowgroup')}><tr${role('row')}>${th}</tr></thead><tbody${role('rowgroup')}>${tb}</tbody></table></div>`);
       continue;
     }
 
