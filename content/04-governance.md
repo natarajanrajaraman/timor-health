@@ -64,7 +64,7 @@ powers of certification or accreditation. The approval requirement comes from th
 139,000 followers and posts almost daily.
 
 - **Phone:** +670 7790 3355 · **Email:** msrdtl@ms.gov.tl · **Address:** Rua de Caicoli, Dili
-- **Documents:** the Ministry's [document directory](https://apps.ms.gov.tl/hris/mdoc/) holds the national plan and other core papers, most in English and Tetun. More are in §8b.
+- **Documents:** the Ministry's [document directory](https://apps.ms.gov.tl/hris/mdoc/) holds the national plan and other core papers, most in English and Tetun. More are in Section 8b and in the shared library [Health Timor-SG Resources](https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft).
 
 :::note Websites and pages to avoid
 - `moh.gov.tl` has been dead since 2020, though search engines still show it. `ms.gov.tl` returned an error in August 2026. `apps.ms.gov.tl` works.
@@ -76,7 +76,7 @@ powers of certification or accreditation. The approval requirement comes from th
 
 - **[NHSSP II (PENSS II)](https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf), the National Health Sector Strategic Plan 2020–2030**, is the operative plan. If a partner document cites the 2011–2030 plan, it is out of date.
 - **[WHO Country Cooperation Strategy 2026–2030](https://iris.who.int/handle/10665/385106)** is the most recent description of the whole system.
-- **PENRUSS** is the Ministry's health workforce plan for 2020–2024. It has expired, and no successor was found (§6).
+- **PENRUSS** is the Ministry's health workforce plan for 2020–2024. It has expired, and no successor was found (Section 6).
 
 NHSSP II also plans a new tier of **municipal hospitals** between the regional hospitals and the health centres. They do not exist yet, so plan
-around today's system (§5).
+around today's system (Section 5).

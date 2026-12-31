@@ -86,14 +86,14 @@ WHO's 2026 strategy says poor quality at facilities is one reason people stay aw
 
 # Gap 4: staff, supervision and data
 
-- **Staff are unevenly spread** between towns and rural areas, and specialists are few (§6).
+- **Staff are unevenly spread** between towns and rural areas, and specialists are few (Section 6).
 - **Supervision is limited**, within programmes and between them (WHO, 2026).
 - **Data is recorded inconsistently at facilities**, so it is little used for decisions.
 - **Senior officials change often**, which slows programmes down.
 
 # What is planned
 
-The Ministry's integrated health policy (PIS, §5) aims at the first two gaps: better services and supplies, and reaching people
+The Ministry's integrated health policy (PIS, Section 5) aims at the first two gaps: better services and supplies, and reaching people
 who are missed. WHO's strategy to 2030 lists the unfinished work as:
 
 - putting the integrated programme into practice
@@ -111,5 +111,5 @@ that, ask the Ministry and the municipality.
 - [Timor-Leste Demographic and Health Survey 2025–26, final report](https://dhsprogram.com/pubs/pdf/FR405/FR405.pdf) (December 2026): Tables 8.1, 8.2, 9.1, 9.2, 9.7, 9.9, 9.24, 9.25, 10.4 and 11.1, and the trend notes in chapters 7–11. Municipal figures rest on small samples, especially for Atauro.
 - [WHO survey of NCDs and facility readiness, 2023](https://iris.who.int/handle/10665/386866) (published August 2026)
 - [NHSSP II 2020–2030](https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf): use of health centres, referral, HNGV. These statements date from about 2020.
-- [WHO CCS 2026–2030](https://iris.who.int/handle/10665/385106) §2.5 and §2.6: challenges and unfinished work
+- [WHO CCS 2026–2030](https://iris.who.int/handle/10665/385106) sections 2.5 and 2.6: challenges and unfinished work
 :::

@@ -1,6 +1,6 @@
 {
   "checkedOn": "2026-12-31",
-  "total": 145,
+  "total": 147,
   "counts": {
     "ok": 27,
     "changed": 17,
@@ -8,13 +8,17 @@
     "blocked": 14,
     "unreachable": 1,
     "suspect": 0,
-    "new": 86
+    "new": 88
   },
   "results": [
     {
       "url": "https://aidsdatahub.org/resource/national-health-sector-strategic-plan-2011-2030",
-      "state": "unreachable",
-      "detail": "timeout - could not be reached FROM THIS MACHINE/NETWORK; this is NOT evidence the page is gone. Re-run from another network before touching the citation.",
+      "status": 200,
+      "finalUrl": "https://www.aidsdatahub.org/resource/national-health-sector-strategic-plan-2011-2030",
+      "fingerprint": "6ea269eab525c08c3d3eee9a49f252c6",
+      "textLength": 10397,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
         "documents.json"
       ]
@@ -441,7 +445,7 @@
     {
       "url": "https://budgettransparency.gov.tl",
       "status": 200,
-      "finalUrl": "https://budgettransparency.gov.tl/public/index;jsessionid=ACA8C9E938B6D6B1C8F0E4228D842E15",
+      "finalUrl": "https://budgettransparency.gov.tl/public/index;jsessionid=5967F87CFAB9FD138671B35DC5EE8051",
       "fingerprint": "3a16bd6e4a97af6d2d59d2033ccad407",
       "textLength": 289,
       "state": "changed",
@@ -696,6 +700,9 @@
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
+        "01-executive-summary.md",
+        "04-governance.md",
+        "06-workforce-education.md",
         "08b-guidelines.md",
         "12-changelog.md"
       ]
@@ -1139,7 +1146,7 @@
       "url": "https://fongtil.org.tl/",
       "status": 200,
       "finalUrl": "https://fongtil.org.tl/",
-      "fingerprint": "895f54f97fefb9be1bd7cff118492984",
+      "fingerprint": "701f7775b9139e425b44dcef931e18be",
       "textLength": 10399,
       "state": "changed",
       "detail": "content changed since 2026-09-02 (text 10732 -> 10399, -333)",
@@ -1515,7 +1522,7 @@
       "url": "https://www.facebook.com/EstrelaPlus/",
       "state": "blocked",
       "status": 200,
-      "detail": "2xx but only 66 characters of readable text (669722 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
+      "detail": "2xx but only 66 characters of readable text (671546 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -1524,7 +1531,7 @@
       "url": "https://www.facebook.com/HamutukNasaunSaudavel/",
       "state": "blocked",
       "status": 200,
-      "detail": "2xx but only 52 characters of readable text (973755 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
+      "detail": "2xx but only 52 characters of readable text (973705 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -1533,7 +1540,7 @@
       "url": "https://www.facebook.com/mdsinsptl/",
       "state": "blocked",
       "status": 200,
-      "detail": "2xx but only 35 characters of readable text (1080012 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
+      "detail": "2xx but only 35 characters of readable text (1079976 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
       "citedIn": [
         "04-governance.md"
       ]
@@ -1542,7 +1549,7 @@
       "url": "https://www.facebook.com/MinisteriodaSaudeTL",
       "state": "blocked",
       "status": 200,
-      "detail": "2xx but only 37 characters of readable text (1000539 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
+      "detail": "2xx but only 37 characters of readable text (1000523 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
       "citedIn": [
         "01-executive-summary.md",
         "04-governance.md"
@@ -1552,7 +1559,7 @@
       "url": "https://www.facebook.com/PradetTimorLeste/",
       "state": "blocked",
       "status": 200,
-      "detail": "2xx but only 77 characters of readable text (671187 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
+      "detail": "2xx but only 77 characters of readable text (670668 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -1561,7 +1568,7 @@
       "url": "https://www.facebook.com/RedeFetoTimorLeste/",
       "state": "blocked",
       "status": 200,
-      "detail": "2xx but only 21 characters of readable text (1248060 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
+      "detail": "2xx but only 21 characters of readable text (1248012 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -1611,11 +1618,11 @@
       "url": "https://www.linkedin.com/company/equitechcollective",
       "status": 200,
       "finalUrl": "https://www.linkedin.com/company/equitechcollective",
-      "fingerprint": "e562673ba2705919a2ae26b689c78aaa",
-      "textLength": 9396,
+      "fingerprint": "93b17d3647608b6407f893f1709bf2a8",
+      "textLength": 9945,
       "state": "changed",
-      "detail": "content changed since 2026-09-02 (text 17243 -> 9396, -7847)",
-      "sample": "equitech | linkedin skip to main content linkedin top content people learning jobs games sign in join now equitech technology, information and internet we build technology to advance equity in health and education, starting in southeast asia. follow view all 15 employees report this company about us",
+      "detail": "content changed since 2026-09-02 (text 17243 -> 9945, -7298)",
+      "sample": "equitech | linkedin agree & join linkedin by clicking continue to join or sign in, you agree to linkedin’s user agreement , privacy policy , and cookie policy . skip to main content linkedin top content people learning jobs games sign in join now equitech technology, information and internet we buil",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -1635,12 +1642,8 @@
     },
     {
       "url": "https://www.mj.gov.tl/jornal/public/docs/2022/serie_1/SERIE_I_NO_47.pdf",
-      "status": 200,
-      "finalUrl": "https://www.mj.gov.tl/jornal/public/docs/2022/serie_1/SERIE_I_NO_47.pdf",
-      "fingerprint": "7e9798e7a8fc093eb972f572e6a48c1f",
-      "textLength": 349528,
-      "state": "new",
-      "detail": "no baseline - nothing claimed about this link yet",
+      "state": "unreachable",
+      "detail": "timeout - could not be reached FROM THIS MACHINE/NETWORK; this is NOT evidence the page is gone. Re-run from another network before touching the citation.",
       "citedIn": [
         "04-governance.md",
         "08b-guidelines.md",
@@ -1739,6 +1742,30 @@
       "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
         "documents.json"
+      ]
+    },
+    {
+      "url": "https://www.vagaservisu.com/2026/11/vaga-servisu-medical-doctor-and-midwife.html",
+      "status": 200,
+      "finalUrl": "https://www.vagaservisu.com/2026/11/vaga-servisu-medical-doctor-and-midwife.html",
+      "fingerprint": "3b2da3fd954bdbac6459e8890d7cae2e",
+      "textLength": 5062,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "08-actor-map.md"
+      ]
+    },
+    {
+      "url": "https://www.vagaservisu.com/2026/12/vaga-servisu-country-director-timor.html",
+      "status": 200,
+      "finalUrl": "https://www.vagaservisu.com/2026/12/vaga-servisu-country-director-timor.html",
+      "fingerprint": "e07087939b19a15f23d39f8a7d73e8b5",
+      "textLength": 15984,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "08-actor-map.md"
       ]
     },
     {

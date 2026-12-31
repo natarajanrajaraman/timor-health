@@ -58,7 +58,7 @@ sira nian iha rai liur.
 **Dokumentu ne'e la'ós dokumentu ofisiál.** Ministériu Saúde, OMS, ka instituisaun governu ida la
 aprova ka la revee dokumentu ne'e. Ne'e kompilasaun privadu husi fonte públiku.
 
-Testu ne'e **ajente AI mak hakerek no atualiza**. **La iha ema ida mak revee.** Fonte sira iha lista iha §10.
+Testu ne'e **ajente AI mak hakerek no atualiza**. **La iha ema ida mak revee.** Fonte sira iha lista iha Seksaun 10.
 
 **Se ita-boot hetan sala iha dokumentu ne'e** — liuliu kona-ba ita-boot nia organizasaun rasik — ka
 ita-boot lakohi nia naran iha lista ne'e, favór ida uza ligasaun korresaun iha okos.

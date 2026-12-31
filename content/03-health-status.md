@@ -31,7 +31,7 @@ chronic obstructive pulmonary disease** (WHO CCS 2026–2030). Three of the five
 
 # Mothers and children
 
-Families are smaller than ten years ago, and far more women now give birth with skilled care (§5b). Newborn deaths make up about two-fifths of under-5
+Families are smaller than ten years ago, and far more women now give birth with skilled care (Section 5b). Newborn deaths make up about two-fifths of under-5
 deaths. Children in rural areas are twice as likely to die before age five as children in towns: 48 against 23 per
 1,000.
 
@@ -106,5 +106,5 @@ WHO estimates **159 road deaths** in 2021, against 59 reported. **One in five wo
 | UNICEF Data Warehouse | `sdmx.data.unicef.org/.../TLS.<IND>.?format=sdmx-json` | No key needed |
 | DHS Program | `api.dhsprogram.com/rest/dhs/surveys?countryIds=TL` | Returned only the 2009 and 2016 surveys when tested in August 2026 |
 
-§10 describes the method.
+Section 10 describes the method.
 :::

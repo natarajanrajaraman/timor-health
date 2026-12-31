@@ -11,7 +11,7 @@ do not tell you whether a particular facility has the staff it needs.
 {{chart:asean-workforce}}
 
 **Specialists are the scarcest group.** There is no large specialist training
-programme in the country, so many patients are sent abroad (§7).
+programme in the country, so many patients are sent abroad (Section 7).
 
 :::note Workforce plans and data
 The national workforce plan, PENRUSS (National Strategic Plan for Human Resources for Health 2020–2024), has expired and no successor was found.
@@ -70,13 +70,14 @@ Check with your own national regulator, not with an agent.
 
 # In-service training
 
-**Contact INSP-TL first** (§4). Partners report that training usually takes this form:
+**Contact INSP-TL first** (Section 4). Partners report that training usually takes this form:
 
 - five full working days
 - a textbook (*Matadalan*), a trainer's manual, a participant's manual and job aids
 - a budget for participants' travel, meals and accommodation
 
 The [TL-SG Health Collective](https://sites.google.com/view/tlsghealth/teaching-training) gives detailed practical guidance for visiting trainers.
+Its library, [Health Timor-SG Resources](https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft), has teaching materials you can reuse.
 
 INSP-TL already works with Australia's National Critical Care and Trauma Response Centre and the Regional Emergency Care Systems
 Improvement initiative. A first national policy on in-service training has been developed with WHO support.
@@ -84,7 +85,7 @@ Improvement initiative. A first national policy on in-service training has been 
 {{photo:midwives}}
 
 :::note Sources for this section
-- [WHO CCS 2026–2030](https://iris.who.int/handle/10665/385106) §2.3.3: density, distribution, training institutions, training policy
+- [WHO CCS 2026–2030](https://iris.who.int/handle/10665/385106) section 2.3.3: density, distribution, training institutions, training policy
 - [NHSSP II 2020–2030](https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf): the Cuban Medical Brigade, specialist training
 - WHO National Health Workforce Accounts, through the Global Health Observatory: numbers of doctors
 - [Ministry of Health document directory](https://apps.ms.gov.tl/hris/mdoc/): PENRUSS, organogram, career structure, scholarship manual

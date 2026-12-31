@@ -2,7 +2,7 @@
 
 Edition 2026-Q3-draft | text updated by AI 2026-12-31 | human review none | no-named-reviewer
 
-This is a machine-generated summary. No human has reviewed it. An AI agent wrote this text from published sources and updates it. Nobody checks it before it is published, so expect some errors. Most statements name a source, and every cited link is listed in §10. Check a statement against its source before you rely on it.
+This is a machine-generated summary. No human has reviewed it. An AI agent wrote this text from published sources and updates it. Nobody checks it before it is published, so expect some errors. Most statements name a source, and every cited link is listed in Section 10. Check a statement against its source before you rely on it.
 
 UNOFFICIAL. Not endorsed by the Ministry of Health of Timor-Leste, WHO, or any government.
 
@@ -29,54 +29,55 @@ work.
 **How care is organised**
 
 **1. Care has three levels.** Health posts and most health centres give primary care. Ten larger health centres have a few beds, and one regional
-and four referral hospitals offer specialist care. The national hospital, HNGV in Dili, takes the most complex cases. §5.
+and four referral hospitals offer specialist care. The national hospital, HNGV in Dili, takes the most complex cases. (Section 5)
 
 **2. Primary care is built on family health teams and outreach.** The model is a doctor, a midwife and a nurse for the
 households in an area, though not every area has a full team, and monthly village sessions called SISCa bring vaccines, growth checks and antenatal
-care. §5.
+care. (Section 5)
 
 **3. The current flagship is PIS, *Programa Integradu Saúde*.** It joins facility care, national programmes, community
-care and specialist outreach in one package. Ask where your work fits within it. §5.
+care and specialist outreach in one package. Ask where your work fits within it. (Section 5)
 
 **How well it is working**
 
 **4. Far more women give birth with skilled care.** 72% of births now happen in a health facility, up from 25% in
-2009–10, and 78% have a skilled attendant. These figures count use of care, not its quality. §5b.
+2009–10, and 78% have a skilled attendant. These figures count use of care, not its quality. (Section 5b)
 
 **5. Child health has stalled.** Under-5 mortality was 41 per 1,000 live births in the 2016 survey and is 41 now. **45% of children
-are stunted**, and only about half have all their basic vaccines. §3, §5b.
+are stunted**, and only about half have all their basic vaccines. (Section 3, Section 5b)
 
 **6. Care depends on where you live.** 94% of births in Dili are in a facility, but 45% in Ermera and 49% in Oecusse.
-In Baucau, 44% of mothers had no antenatal care. §5b.
+In Baucau, 44% of mothers had no antenatal care. (Section 5b)
 
 **7. Many facilities lack the basics.** In 2023 about half of health centres had uninterrupted electricity, and
 about a quarter always had drinking water for patients. Medicines for chronic disease were often missing. Only 4% of adults with high
-blood pressure have it under control. §5b.
+blood pressure have it under control. (Section 5b)
 
 **8. Many people bypass primary care.** The national plan describes health centres as underused and the national hospital as
-overcrowded. §5b.
+overcrowded. (Section 5b)
 
 **Who provides and pays for it**
 
 **9. Health workers are unevenly spread, and specialists are few.** There are about 23 doctors,
-nurses and midwives per 10,000 people, but more of them are in towns, and few specialists are trained at home. §6.
+nurses and midwives per 10,000 people, but more of them are in towns, and few specialists are trained at home. (Section 6)
 
 **10. Government pays for most care.** It covers 83% of health spending and households 15%. There is no social health insurance, so
-do not plan on patient fees or insurance payments. §7.
+do not plan on patient fees or insurance payments. (Section 7)
 
 **Before you start work**
 
 **11. Agree your work with the Ministry first.** NGOs need to register and sign a Memorandum of Understanding, which takes at least eight weeks.
-Training and research also go through INSP-TL, the National Institute of Public Health. §4 lists the steps.
+Training and research also go through INSP-TL, the National Institute of Public Health. Section 4 lists the steps.
 
 **12. The Ministry's working public channel is Facebook:
 [facebook.com/MinisteriodaSaudeTL](https://www.facebook.com/MinisteriodaSaudeTL).** Its website is down. National plans and guidelines
-do exist online but are hard to find, so they are linked in §8b. §8 lists who is already working in health.
+do exist online but are hard to find, so they are linked in Section 8b. Many are also in the shared library
+**[Health Timor-SG Resources](https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft)**. Section 8 lists who is already working in health.
 
 # What this page does not do
 
-It does not rank needs or recommend what you should do. §5b reports the gaps that published sources describe. The list of
-organisations in §8 goes out of date fastest, so [tell us](#sec-13) when something is wrong.
+It does not rank needs or recommend what you should do. Section 5b reports the gaps that published sources describe. The list of
+organisations in Section 8 goes out of date fastest, so [tell us](#sec-13) when something is wrong.
 
 ---
 
@@ -144,7 +145,7 @@ sira nian iha rai liur.
 **Dokumentu ne'e la'ós dokumentu ofisiál.** Ministériu Saúde, OMS, ka instituisaun governu ida la
 aprova ka la revee dokumentu ne'e. Ne'e kompilasaun privadu husi fonte públiku.
 
-Testu ne'e **ajente AI mak hakerek no atualiza**. **La iha ema ida mak revee.** Fonte sira iha lista iha §10.
+Testu ne'e **ajente AI mak hakerek no atualiza**. **La iha ema ida mak revee.** Fonte sira iha lista iha Seksaun 10.
 
 **Se ita-boot hetan sala iha dokumentu ne'e** — liuliu kona-ba ita-boot nia organizasaun rasik — ka
 ita-boot lakohi nia naran iha lista ne'e, favór ida uza ligasaun korresaun iha okos.
@@ -199,7 +200,7 @@ spoken.
 - **Indonesian remains widely understood**, particularly by older professionals educated before 1999,
   and some institutional websites are in Indonesian.
 - **Spanish appears in the medical workforce** as a direct consequence of the Cuban training
-  relationship (§6).
+  relationship (Section 6).
 - **English is a working language but is not reliably shared**, especially outside Dili and outside
   senior levels.
 
@@ -209,7 +210,7 @@ spoken.
 - **Timor-Leste is in the WHO South-East Asia Region (SEARO)**, not the Western Pacific Region. Regional guidance,
   meetings and technical support come through SEARO.
 - **Oil and gas revenue, saved in the Petroleum Fund, pays for much of the state budget**, health included. Production has been
-  falling sharply (§7).
+  falling sharply (Section 7).
 
 **Sources for this section**
 
@@ -256,7 +257,7 @@ chronic obstructive pulmonary disease** (WHO CCS 2026–2030). Three of the five
 
 # Mothers and children
 
-Families are smaller than ten years ago, and far more women now give birth with skilled care (§5b). Newborn deaths make up about two-fifths of under-5
+Families are smaller than ten years ago, and far more women now give birth with skilled care (Section 5b). Newborn deaths make up about two-fifths of under-5
 deaths. Children in rural areas are twice as likely to die before age five as children in towns: 48 against 23 per
 1,000.
 
@@ -332,7 +333,7 @@ WHO estimates **159 road deaths** in 2021, against 59 reported. **One in five wo
 | UNICEF Data Warehouse | `sdmx.data.unicef.org/.../TLS.<IND>.?format=sdmx-json` | No key needed |
 | DHS Program | `api.dhsprogram.com/rest/dhs/surveys?countryIds=TL` | Returned only the 2009 and 2016 surveys when tested in August 2026 |
 
-§10 describes the method.
+Section 10 describes the method.
 
 ---
 
@@ -406,7 +407,7 @@ powers of certification or accreditation. The approval requirement comes from th
 139,000 followers and posts almost daily.
 
 - **Phone:** +670 7790 3355 · **Email:** msrdtl@ms.gov.tl · **Address:** Rua de Caicoli, Dili
-- **Documents:** the Ministry's [document directory](https://apps.ms.gov.tl/hris/mdoc/) holds the national plan and other core papers, most in English and Tetun. More are in §8b.
+- **Documents:** the Ministry's [document directory](https://apps.ms.gov.tl/hris/mdoc/) holds the national plan and other core papers, most in English and Tetun. More are in Section 8b and in the shared library [Health Timor-SG Resources](https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft).
 
 **Websites and pages to avoid**
 
@@ -418,10 +419,10 @@ powers of certification or accreditation. The approval requirement comes from th
 
 - **[NHSSP II (PENSS II)](https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf), the National Health Sector Strategic Plan 2020–2030**, is the operative plan. If a partner document cites the 2011–2030 plan, it is out of date.
 - **[WHO Country Cooperation Strategy 2026–2030](https://iris.who.int/handle/10665/385106)** is the most recent description of the whole system.
-- **PENRUSS** is the Ministry's health workforce plan for 2020–2024. It has expired, and no successor was found (§6).
+- **PENRUSS** is the Ministry's health workforce plan for 2020–2024. It has expired, and no successor was found (Section 6).
 
 NHSSP II also plans a new tier of **municipal hospitals** between the regional hospitals and the health centres. They do not exist yet, so plan
-around today's system (§5).
+around today's system (Section 5).
 
 ---
 
@@ -463,10 +464,10 @@ medicines, and take their referrals. A **level-III centre** adds 10–14 staff i
 up in all five.
 
 **HNGV** takes complex cases from the whole country and handles most haemodialysis. Some patients who need care it
-cannot give are sent overseas at public expense (§7).
+cannot give are sent overseas at public expense (Section 7).
 
 **Municipality Health Services** manage health centres and posts in each of the 14 municipality-level units. National directorates own the
-programmes and set the rules (§4).
+programmes and set the rules (Section 4).
 
 # How primary care reaches people
 
@@ -474,7 +475,7 @@ programmes and set the rules (§4).
 
 Primary care follows a family-health model, ***Saúde na Família***: by design, a team of **a doctor, a midwife and a nurse** looks
 after the households in a defined area, with periodic home visits. The model grew out of the Cuban training of
-Timorese doctors (§6). By 2021 it had registered **238,767 households, about 80% of the population**
+Timorese doctors (Section 6). By 2021 it had registered **238,767 households, about 80% of the population**
 ([Tatoli](https://en.tatoli.tl/?p=13447)).
 
 ## SISCa, the monthly village session
@@ -511,7 +512,7 @@ The Ministry and WHO name reviving this network as a current priority.
 # Referral and emergency care
 
 Patients are meant to move from health post to health centre to hospital. The **National Ambulance and Medical Emergency Service
-(SNAEM)** has ambulances at hospitals and municipal stations. In practice many people go straight to hospital (§5b).
+(SNAEM)** has ambulances at hospitals and municipal stations. In practice many people go straight to hospital (Section 5b).
 
 **Before any clinical work, agree with your host** which facility takes your referrals, how patients get there, and how
 an overseas referral is approved. No published guide to these steps was found.
@@ -523,7 +524,7 @@ and in Oecusse, Ainaro and Lautem.
 
 # How the main programmes are delivered
 
-| Programme | How it reaches people | Who else is involved (§8) |
+| Programme | How it reaches people | Who else is involved (Section 8) |
 |---|---|---|
 | **Maternal and newborn** | Family health teams, SISCa for antenatal care, home visits. **Liga Inan** links mothers to midwives by phone | HAMNASA (including the **Prontu** emergency obstetric training at HNGV), Alola, Catalpa, UNFPA |
 | **Child health and nutrition** | Monthly growth monitoring at facilities and SISCa | UNICEF, HIAM Health, the Hamutuk platform |
@@ -554,7 +555,7 @@ HNGV has roughly **260–340 beds**. Its oxygen plant, the country's first, bega
 2026, and a new paediatric and coronary care building is under construction.
 
 **Municipal hospitals** between the health centres and the regional hospitals are planned in NHSSP II but do not
-exist yet (§4).
+exist yet (Section 4).
 
 **Where the bed figure comes from**
 
@@ -566,17 +567,17 @@ The Ministry publishes no bed counts. The HNGV range comes from one paper,
 The private sector is small: **52 registered facilities**, mostly clinics and pharmacies. The best-known private hospital is **StarKing Medical Center** in Dili.
 
 Church and NGO clinics matter more than the statistics suggest, because nobody counts them. **Bairo Pite Clinic**, **Klibur
-Domin** and **Maluk Timor** are examples (§8).
+Domin** and **Maluk Timor** are examples (Section 8).
 
 # Health information
 
 The national system, **TLHIS, runs on DHIS2** and covers immunisation, maternal and child health, nutrition,
 school health, non-communicable and communicable disease. More than 98% of monthly reports arrive. The quality
-of what is recorded is the weaker point (§5b).
+of what is recorded is the weaker point (Section 5b).
 
 **Sources for this section**
 
-- [WHO CCS 2026–2030](https://iris.who.int/handle/10665/385106) §2.3: levels of care, facility counts, outreach platforms, critical care, private facilities
+- [WHO CCS 2026–2030](https://iris.who.int/handle/10665/385106) section 2.3: levels of care, facility counts, outreach platforms, critical care, private facilities
 - [NHSSP II 2020–2030](https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf): staffing and roles by level, *Saúde na Família*, SISCa, referral
 - [National Health Sector Nutrition Strategic Plan 2022–2026](https://www.unicef.org/timorleste/media/4766/file/unicef%20National%20Health%20Sector%20Nutrition%20Strategic%20Plan%202022-2026%20Eng-low%20res.pdf): growth monitoring
 - [General State Budget 2026](https://www.laohamutuk.org/econ/OGE26/FinalBooks/Relatorio_ENG.pdf): HNGV construction
@@ -677,14 +678,14 @@ WHO's 2026 strategy says poor quality at facilities is one reason people stay aw
 
 # Gap 4: staff, supervision and data
 
-- **Staff are unevenly spread** between towns and rural areas, and specialists are few (§6).
+- **Staff are unevenly spread** between towns and rural areas, and specialists are few (Section 6).
 - **Supervision is limited**, within programmes and between them (WHO, 2026).
 - **Data is recorded inconsistently at facilities**, so it is little used for decisions.
 - **Senior officials change often**, which slows programmes down.
 
 # What is planned
 
-The Ministry's integrated health policy (PIS, §5) aims at the first two gaps: better services and supplies, and reaching people
+The Ministry's integrated health policy (PIS, Section 5) aims at the first two gaps: better services and supplies, and reaching people
 who are missed. WHO's strategy to 2030 lists the unfinished work as:
 
 - putting the integrated programme into practice
@@ -703,7 +704,7 @@ that, ask the Ministry and the municipality.
 - [Timor-Leste Demographic and Health Survey 2025–26, final report](https://dhsprogram.com/pubs/pdf/FR405/FR405.pdf) (December 2026): Tables 8.1, 8.2, 9.1, 9.2, 9.7, 9.9, 9.24, 9.25, 10.4 and 11.1, and the trend notes in chapters 7–11. Municipal figures rest on small samples, especially for Atauro.
 - [WHO survey of NCDs and facility readiness, 2023](https://iris.who.int/handle/10665/386866) (published August 2026)
 - [NHSSP II 2020–2030](https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf): use of health centres, referral, HNGV. These statements date from about 2020.
-- [WHO CCS 2026–2030](https://iris.who.int/handle/10665/385106) §2.5 and §2.6: challenges and unfinished work
+- [WHO CCS 2026–2030](https://iris.who.int/handle/10665/385106) sections 2.5 and 2.6: challenges and unfinished work
 
 ---
 
@@ -724,7 +725,7 @@ do not tell you whether a particular facility has the staff it needs.
 
 
 **Specialists are the scarcest group.** There is no large specialist training
-programme in the country, so many patients are sent abroad (§7).
+programme in the country, so many patients are sent abroad (Section 7).
 
 **Workforce plans and data**
 
@@ -783,13 +784,14 @@ Check with your own national regulator, not with an agent.
 
 # In-service training
 
-**Contact INSP-TL first** (§4). Partners report that training usually takes this form:
+**Contact INSP-TL first** (Section 4). Partners report that training usually takes this form:
 
 - five full working days
 - a textbook (*Matadalan*), a trainer's manual, a participant's manual and job aids
 - a budget for participants' travel, meals and accommodation
 
 The [TL-SG Health Collective](https://sites.google.com/view/tlsghealth/teaching-training) gives detailed practical guidance for visiting trainers.
+Its library, [Health Timor-SG Resources](https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft), has teaching materials you can reuse.
 
 INSP-TL already works with Australia's National Critical Care and Trauma Response Centre and the Regional Emergency Care Systems
 Improvement initiative. A first national policy on in-service training has been developed with WHO support.
@@ -798,7 +800,7 @@ Improvement initiative. A first national policy on in-service training has been 
 
 **Sources for this section**
 
-- [WHO CCS 2026–2030](https://iris.who.int/handle/10665/385106) §2.3.3: density, distribution, training institutions, training policy
+- [WHO CCS 2026–2030](https://iris.who.int/handle/10665/385106) section 2.3.3: density, distribution, training institutions, training policy
 - [NHSSP II 2020–2030](https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf): the Cuban Medical Brigade, specialist training
 - WHO National Health Workforce Accounts, through the Global Health Observatory: numbers of doctors
 - [Ministry of Health document directory](https://apps.ms.gov.tl/hris/mdoc/): PENRUSS, organogram, career structure, scholarship manual
@@ -908,7 +910,7 @@ Financing data read on 29 December 2026.
 
 **A dead website here does not mean a dead organisation.** Many are active only on Facebook.
 
-If you are listed and something is wrong, or you would rather not be listed, use the form in §13.
+If you are listed and something is wrong, or you would rather not be listed, use the form in Section 13.
 
 **Web addresses that mislead**
 
@@ -1014,7 +1016,7 @@ service delivery** — mobile learning platforms, referral systems, public finan
 In Timor-Leste health specifically:
 
 - **Liga Inan** — the mobile maternal-health programme connecting mothers to midwives, scaled
-  nationwide by 2019 (§5). It **originated with Health Alliance International**,
+  nationwide by 2019 (Section 5). It **originated with Health Alliance International**,
   whose Timor-Leste operations transferred to **HAMNASA** in 2021, and Catalpa lists it among its own
   current health projects. Ask which of them operates it today.
 - **Jerasaun Foun** — a social protection programme covering child health, nutrition and learning.
@@ -1055,7 +1057,7 @@ Ministry of Health and Estrela+. **A sub-recipient of the Global Fund grant to t
 UNFPA's contribution to reaching key populations *"would not have been possible without"* this
 partnership, per the National AIDS Control Programme Manager.
 
-No website or contact was found. Ask the Ministry's partnership department (§4) or FONGTIL to put you in touch.
+No website or contact was found. Ask the Ministry's partnership department (Section 4) or FONGTIL to put you in touch.
 
 ## Fundasaun Alola (Alola Foundation)
 
@@ -1107,7 +1109,9 @@ No website or contact was found. [facebook.com/EstrelaPlus](https://www.facebook
   than a local NGO, but a major sexual and reproductive health provider that **supports public
   facilities with implant and IUCD insertion where no skilled provider exists**, co-delivers family
   planning provider training, and has helped the Ministry refine FP indicators including HIV/STI
-  screening and referral.
+  screening and referral. Also called MSI Timor-Leste. It was still working in late 2026: it advertised for
+  [ten doctors and midwives](https://www.vagaservisu.com/2026/11/vaga-servisu-medical-doctor-and-midwife.html) in November and for a
+  [country director](https://www.vagaservisu.com/2026/12/vaga-servisu-country-director-timor.html) in December.
 - **Rede Feto Timor-Leste** — an advocacy peak body, **not a service provider**. Founded 10 March 2000.
   [facebook.com/RedeFetoTimorLeste](https://www.facebook.com/RedeFetoTimorLeste/)
 
@@ -1189,7 +1193,7 @@ Only organisations' own published contacts are given.
 
 **The person who maintains this page is involved with Equitech Collective**, which is listed above. It is included because it works with
 SABEH, the Ministry of Health and WHO on primary care in Timor-Leste. Its entry says only what the organisation publishes about itself and
-does not judge its quality or reach. If it reads as promotional, please say so in §13.
+does not judge its quality or reach. If it reads as promotional, please say so in Section 13.
 
 ---
 
@@ -1197,9 +1201,20 @@ does not judge its quality or reach. If it reads as promotional, please say so i
 
 (text updated 2026-12-31; NOT reviewed by a human)
 
+# Start with the shared library
+
+**[Health Timor-SG Resources](https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft)** is a Google Drive library that anyone can open. It holds about a hundred
+files, sorted by topic: national guidelines, the Ministry's partnership manuals, teaching materials, health talks, medication lists and published
+research. It is kept by the people behind the TL-SG Health Collective.
+
+**About the library**
+
+It is linked with its owner's permission and was last inventoried on 28 August 2026. Files can change, and being in the library does
+not mean the Ministry endorses a document. If you know of a national guideline that is missing here, tell us in Section 13.
+
 # Where to find national documents
 
-**The best public source is the medicines regulator's file directory:
+**The best government source is the medicines regulator's file directory:
 [`apps.ms.gov.tl/dnfm/docs/`](https://apps.ms.gov.tl/dnfm/docs/).** It holds more than 40 files, but the regulator's website does not link to
 it, so few people find it. Links on this page were checked in August 2026.
 
@@ -1269,7 +1284,7 @@ library (below).
 
 **Non-communicable diseases**
 - The Ministry uses WHO's essential package for primary care (PEN): [Timor-Leste package, 2017](https://drive.google.com/file/d/1m6tI8tLzGZ5Q9S0n80bCFZfyLR6CHSZ3/view) · [protocols for primary care, 2021](https://drive.google.com/file/d/1CYrT62a7PodEUa8ZYipeHmhyxeRocdA8/view) · [Tetun guide](https://drive.google.com/file/d/1xvrfmaXe32MrSqYVDo7WR2lv47Ftz0Q1/view)
-- [WHO survey of NCDs and facility readiness, 2023](https://iris.who.int/handle/10665/386866) (§5b)
+- [WHO survey of NCDs and facility readiness, 2023](https://iris.who.int/handle/10665/386866) (Section 5b)
 
 **Nutrition**
 - **[National Health Sector Nutrition Strategic Plan 2022–2026](https://www.unicef.org/timorleste/media/4766/file/unicef%20National%20Health%20Sector%20Nutrition%20Strategic%20Plan%202022-2026%20Eng-low%20res.pdf)** **Ends 2026.**
@@ -1297,7 +1312,7 @@ library (below).
 Most laws are published only in Portuguese. More are in [`/dnfm/docs/law/`](https://apps.ms.gov.tl/dnfm/docs/law/).
 
 - **[Organic Law of the IX Constitutional Government, Decree-Law No. 46/2023](https://faolex.fao.org/docs/pdf/tim221893.pdf)** — the Ministry's current legal basis
-- **[Decree-Law No. 84/2022](https://www.mj.gov.tl/jornal/public/docs/2022/serie_1/SERIE_I_NO_47.pdf)** — creates INSP-TL (§4)
+- **[Decree-Law No. 84/2022](https://www.mj.gov.tl/jornal/public/docs/2022/serie_1/SERIE_I_NO_47.pdf)** — creates INSP-TL (Section 4)
 - **Decree-Law No. 12/2004** on medicines — [English](https://apps.ms.gov.tl/dnfm/docs/law/degree/Decree%20Law%20No.122_2004_English.pdf) · [Portuguese](https://apps.ms.gov.tl/dnfm/docs/law/degree/Decreto%20Lei%20No.12_2004_Portugues.pdf)
 - **[Lei Orgânica do Ministério da Saúde 2015](https://apps.ms.gov.tl/dnfm/docs/law/organica/Lei%20Organica%20MdS%202015.pdf)**
 - **Ministerial Diplomas** on medicine classification and prescription, pharmacy licensing and
@@ -1311,17 +1326,6 @@ Importer checklists and application forms (Routes A/B/C), ASEAN compliance decla
 supplements and traditional medicines, GMP declarations, the medicine registration SOP, a
 falsified-medicines circular, pharmacy and importer lists, and Ministry and NRA organograms in English
 and Tetum. Browse [`/dnfm/docs/doc/`](https://apps.ms.gov.tl/dnfm/docs/doc/).
-
-# The shared document library
-
-**[Health Timor-SG Resources](https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft)** is a Google Drive collection kept by the
-people behind the TL-SG Health Collective. It holds about a hundred files and anyone with the link can open it.
-Besides the documents above, it has training materials and published research on Timor-Leste.
-
-**About the library**
-
-It is linked with its owner's permission and was last inventoried on 28 August 2026. Files can change, and being in the library does
-not mean the Ministry endorses a document. If you know of a national guideline that is missing here, tell us in §13.
 
 ---
 
@@ -1354,13 +1358,14 @@ Where good sources disagree, the text uses one figure and a note explains the ot
 
 This list is built automatically, section by section.
 
-**§1 Executive summary**
+**Section 1: Executive summary**
 
 - National Health Sector Strategic Plan II (2020–2030): https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf
 - WHO Country Cooperation Strategy 2026–2030: https://iris.who.int/handle/10665/385106
 - facebook.com/MinisteriodaSaudeTL: https://www.facebook.com/MinisteriodaSaudeTL
+- Health Timor-SG Resources: https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft
 
-**§2 Country context**
+**Section 2: Country context**
 
 - WHO Country Cooperation Strategy 2026–2030: https://iris.who.int/handle/10665/385106
 - Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Municipalities_of_Timor-Leste.png
@@ -1369,7 +1374,7 @@ This list is built automatically, section by section.
 - National Health Sector Strategic Plan II (2020–2030): https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf
 - Leveling Up: How ASEAN Membership Can Support Timor-Leste's Economic Transformation: https://documents1.worldbank.org/curated/en/099041526055538891/pdf/P513278-2731b35e-378d-4386-ac80-2602afbc0633.pdf
 
-**§3 Health status**
+**Section 3: Health status**
 
 - Timor-Leste Demographic and Health Survey 2025–26, final report: https://dhsprogram.com/pubs/pdf/FR405/FR405.pdf
 - WHO Country Cooperation Strategy 2026–2030: https://iris.who.int/handle/10665/385106
@@ -1380,7 +1385,7 @@ This list is built automatically, section by section.
 - Global Health Data Exchange: https://ghdx.healthdata.org/record/timor-leste-national-expanded-program-immunization-coverage-evaluation-survey-2023
 - WHO survey of NCDs and facility readiness, 2023: https://iris.who.int/handle/10665/386866
 
-**§4 Governance**
+**Section 4: Governance**
 
 - Decree-Law No. 46/2023: https://faolex.fao.org/docs/pdf/tim221893.pdf
 - Ministry of Health Partnership Manual (2022): https://drive.google.com/file/d/1iaBFMu0xZHt3sWb0o5tu4kI3TtE4Z9zm/view
@@ -1389,12 +1394,13 @@ This list is built automatically, section by section.
 - TL-SG Health Collective: https://sites.google.com/view/tlsghealth/teaching-training
 - facebook.com/MinisteriodaSaudeTL: https://www.facebook.com/MinisteriodaSaudeTL
 - document directory: https://apps.ms.gov.tl/hris/mdoc/
+- Health Timor-SG Resources: https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft
 - National Health Sector Strategic Plan II (2020–2030): https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf
 - National Health Sector Strategic Plan 2011–2030 (superseded): https://aidsdatahub.org/resource/national-health-sector-strategic-plan-2011-2030
 - WHO Country Cooperation Strategy 2026–2030: https://iris.who.int/handle/10665/385106
 - PENRUSS, National Strategic Plan for Human Resources for Health 2020–2024: https://apps.ms.gov.tl/hris/mdoc/PENRUSS_eng.pdf
 
-**§5 How health services are organised and delivered**
+**Section 5: How health services are organised and delivered**
 
 - WHO Country Cooperation Strategy 2026–2030: https://iris.who.int/handle/10665/385106
 - WHO survey of NCDs and facility readiness, 2023: https://iris.who.int/handle/10665/386866
@@ -1407,7 +1413,7 @@ This list is built automatically, section by section.
 - General State Budget 2026: https://www.laohamutuk.org/econ/OGE26/FinalBooks/Relatorio_ENG.pdf
 - DHIS2 case study on Timor-Leste immunisation: https://dhis2.org/timor-leste-immunization/
 
-**§5b How services are performing, and where the gaps are**
+**Section 5b: How services are performing, and where the gaps are**
 
 - Timor-Leste Demographic and Health Survey 2025–26, final report: https://dhsprogram.com/pubs/pdf/FR405/FR405.pdf
 - WHO survey of NCDs and facility readiness, 2023: https://iris.who.int/handle/10665/386866
@@ -1415,7 +1421,7 @@ This list is built automatically, section by section.
 - National Health Sector Strategic Plan II (2020–2030): https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf
 - National Multisector Nutrition Action Plan 2024–2030: https://www.unicef.org/timorleste/reports/national-multisector-nutrition-action-plan-2024-2030
 
-**§6 Workforce and training**
+**Section 6: Workforce and training**
 
 - WHO Country Cooperation Strategy 2026–2030: https://iris.who.int/handle/10665/385106
 - PENRUSS, National Strategic Plan for Human Resources for Health 2020–2024: https://apps.ms.gov.tl/hris/mdoc/PENRUSS_eng.pdf
@@ -1426,10 +1432,11 @@ This list is built automatically, section by section.
 - Tatoli: https://tatoli.tl/2025/02/12/uct-simu-estudante-estranjeiru-144-ba-kursu-medisina/
 - Tatoli: https://tatoli.tl/2024/11/05/estudante-klase-internasional-unpaz-hahu-ona-orientasaun-iha-india/
 - TL-SG Health Collective: https://sites.google.com/view/tlsghealth/teaching-training
+- Health Timor-SG Resources: https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft
 - National Health Sector Strategic Plan II (2020–2030): https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf
 - Ministry of Health document directory: https://apps.ms.gov.tl/hris/mdoc/
 
-**§7 Financing**
+**Section 7: Financing**
 
 - WHO Global Health Expenditure Database: https://apps.who.int/nha/database
 - government share: https://ghoapi.azureedge.net/api/GHED_GGHE-DCHE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27
@@ -1455,7 +1462,7 @@ This list is built automatically, section by section.
 - budgettransparency.gov.tl: https://budgettransparency.gov.tl
 - Leveling Up: How ASEAN Membership Can Support Timor-Leste's Economic Transformation: https://documents1.worldbank.org/curated/en/099041526055538891/pdf/P513278-2731b35e-378d-4386-ac80-2602afbc0633.pdf
 
-**§8 Who is doing what**
+**Section 8: Who is doing what**
 
 - fongtil.org.tl: https://fongtil.org.tl/
 - facebook.com/HamutukNasaunSaudavel: https://www.facebook.com/HamutukNasaunSaudavel/
@@ -1473,6 +1480,8 @@ This list is built automatically, section by section.
 - kliburdomin.tl: https://kliburdomin.tl/
 - hiamhealth.org: https://hiamhealth.org/
 - mariestopes.tl: https://www.mariestopes.tl/
+- ten doctors and midwives: https://www.vagaservisu.com/2026/11/vaga-servisu-medical-doctor-and-midwife.html
+- country director: https://www.vagaservisu.com/2026/12/vaga-servisu-country-director-timor.html
 - facebook.com/RedeFetoTimorLeste: https://www.facebook.com/RedeFetoTimorLeste/
 - bafuturu.org: https://www.bafuturu.org/
 - belun.tl: https://www.belun.tl/
@@ -1481,8 +1490,9 @@ This list is built automatically, section by section.
 - Timor-Leste Demographic and Health Survey 2025–26, final report: https://dhsprogram.com/pubs/pdf/FR405/FR405.pdf
 - PDF, 253pp: https://www.unfpa.org/sites/default/files/2025-03/Annexes-UNFPA%20Timor-Leste%204th%20Country%20Programme%20Evaluation%20%282021-2025%29.pdf
 
-**§8b National guidelines, policies and key documents**
+**Section 8b: National guidelines, policies and key documents**
 
+- Health Timor-SG Resources: https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft
 - apps.ms.gov.tl/dnfm/docs/: https://apps.ms.gov.tl/dnfm/docs/
 - Essential Medicines List 2025: https://apps.ms.gov.tl/dnfm/docs/doc/EMLTL%202025,%20Approved.pdf
 - National Medicines and Health Products Policy 2025: https://apps.ms.gov.tl/dnfm/docs/doc/Timor-Leste%20National%20Medicines%20and%20Health%20Products%20Policy%202025%20.pdf
@@ -1556,9 +1566,8 @@ This list is built automatically, section by section.
 - Regime de Prescrição Médica, Decree-Law No. 7/2025 of 16 April: https://apps.ms.gov.tl/dnfm/docs/doc/Regime%20de%20Prescric%CC%A7a%CC%83o%20Me%CC%81dica-DL%20n%C2%BA7-2025-16%20Abril%20%281%29.pdf
 - Decree-Law No. 3/2019 — Orgânica do Ministério da Saúde: https://apps.ms.gov.tl/dnfm/docs/doc/Decreto-Lei%20N.%C2%BA%203%20-2019%20de%205%20de%20Mar%C3%A7o%20Organica%20do%20Ministerio%20da%20Saude.pdf
 - /dnfm/docs/doc/: https://apps.ms.gov.tl/dnfm/docs/doc/
-- Health Timor-SG Resources: https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft
 
-**§10 Sources and method**
+**Section 10: Sources and method**
 
 - WHO Country Cooperation Strategy 2026–2030: https://iris.who.int/handle/10665/385106
 - Timor-Leste Demographic and Health Survey 2025–26, final report: https://dhsprogram.com/pubs/pdf/FR405/FR405.pdf
@@ -1568,20 +1577,20 @@ This list is built automatically, section by section.
 - WHO Global Health Expenditure Database: https://apps.who.int/nha/database
 - UNFPA country programme evaluation, annexes: https://www.unfpa.org/sites/default/files/2025-03/Annexes-UNFPA%20Timor-Leste%204th%20Country%20Programme%20Evaluation%20%282021-2025%29.pdf
 
-**§12 What has changed**
+**Section 12: What has changed**
 
 - Timor-Leste Demographic and Health Survey 2025–26, final report: https://dhsprogram.com/pubs/pdf/FR405/FR405.pdf
 - WHO survey of NCDs and facility readiness, 2023: https://iris.who.int/handle/10665/386866
 - Decree-Law No. 84/2022: https://www.mj.gov.tl/jornal/public/docs/2022/serie_1/SERIE_I_NO_47.pdf
+- Health Timor-SG Resources: https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft
 - Tatoli: https://tatoli.tl/2026/12/17/inetl-lansa-relatoriu-final-levantamentu-demografiku-no-saude-tl-2025-2026/
 - WHO Global Tuberculosis Report 2026: https://iris.who.int/server/api/core/bitstreams/726b4727-ac22-432d-96e7-563210b8fb32/content
 - Global Fund data: https://data-service.theglobalfund.org/iati/activities-xml/TLS-C-MOH
-- Health Timor-SG Resources: https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft
 - Standard Treatment Guidelines for Primary Healthcare, 2022: https://drive.google.com/file/d/1R-SDhG2JbJKd-AA0Gidl4Beb9Kz4xA_H/view
 - National Health Sector Strategic Plan 2011–2030 (superseded): https://aidsdatahub.org/resource/national-health-sector-strategic-plan-2011-2030
 - National Health Sector Strategic Plan II (2020–2030): https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf
 
-**§13 Suggest an addition or correction**
+**Section 13: Suggest an addition or correction**
 
 - Suggest an addition or correction: https://docs.google.com/forms/d/e/1FAIpQLSelnnVhohWkmmCZB94H0Y50TcVswLJQP0T6LwfizEKkIW17rg/viewform
 
@@ -1618,7 +1627,7 @@ A few statements name a source with no link, because no working one was found. T
 # What this page cannot tell you
 
 - **It is a desk review.** There was no fieldwork and there were no interviews.
-- **It does not rank needs or recommend where to work.** §5b reports only the gaps that published sources describe.
+- **It does not rank needs or recommend where to work.** Section 5b reports only the gaps that published sources describe.
 - **The Tetun summary is a machine translation** that no Tetun speaker has checked. Use the English where precision matters.
 
 # What could not be found
@@ -1632,21 +1641,21 @@ These may exist. Ask the institution concerned.
 - The number of international medical students now enrolled
 - Training in physiotherapy, radiography, occupational therapy and speech therapy
 - Final results of the 2023 national TB prevalence survey
-- A written rule for INSP-TL's approval of training and research (§4)
-- A governing document for PIS, the flagship primary care programme (§5)
+- A written rule for INSP-TL's approval of training and research (Section 4)
+- A governing document for PIS, the flagship primary care programme (Section 5)
 
 # What goes out of date fastest
 
-1. Contact details and the status of organisations (§8)
-2. Names of office-holders (§4)
-3. Grants and programme plans, several of which end in 2026 (§5)
-4. Budget figures (§7)
+1. Contact details and the status of organisations (Section 8)
+2. Names of office-holders (Section 4)
+3. Grants and programme plans, several of which end in 2026 (Section 5)
+4. Budget figures (Section 7)
 
 The structure of the health system changes slowest.
 
 # Corrections
 
-If something is wrong, especially about your own organisation, please use the form in §13. Requests not to be listed are honoured.
+If something is wrong, especially about your own organisation, please use the form in Section 13. Requests not to be listed are honoured.
 
 ---
 
@@ -1668,66 +1677,68 @@ live on those dates.
 
 ## Updated 2026-12-31
 
-- **Order of sections** — service delivery is now §5 and financing is §7. **Entries below use the old numbers**, where financing was §5 and
-  service delivery §7.
-- **§5b, new** — how services are performing and where the gaps are, by municipality, from the final report of the
+- **Order of sections** — service delivery is now Section 5 and financing is Section 7. **Entries below use the old numbers**, where financing was number 5 and
+  service delivery number 7.
+- **Section 5b, new** — how services are performing and where the gaps are, by municipality, from the final report of the
   Demographic and Health Survey 2025–26 and WHO's 2023 facility survey.
-- **§3 Health status** — figures updated from the final survey report. Under-5 mortality is 41 per 1,000, unchanged since 2016, and stunting is 45%.
-- **§4 Governance** — the law that created INSP-TL is now cited (Decree-Law No. 84/2022). It gives INSP-TL a coordinating role in research and training but has
+- **Section 3 Health status** — figures updated from the final survey report. Under-5 mortality is 41 per 1,000, unchanged since 2016, and stunting is 45%.
+- **Section 4 Governance** — the law that created INSP-TL is now cited (Decree-Law No. 84/2022). It gives INSP-TL a coordinating role in research and training but has
   no explicit approval rule.
-- **§6 Workforce** — international medical students, most of them Indian, are now described. Two statements are corrected: both private schools
+- **Section 6 Workforce** — international medical students, most of them Indian, are now described. Two statements are corrected: both private schools
   recruit internationally, not one, and UCT's first 76 Timorese students have finished their academic stage.
-- **§7 Financing** — shortened. Older figures and disagreements between sources are now in notes.
-- **§8b Guidelines** — direct links to national documents added.
-- **Whole page** — caveats and source lists moved into notes that open when selected, photographs added, and the
+- **Section 7 Financing** — shortened. Older figures and disagreements between sources are now in notes.
+- **Section 8b Guidelines** — direct links to national documents added.
+- **Shared library** — [Health Timor-SG Resources](https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft) is now linked at the top of the page, in the summary and in Sections 4 and 6, and opens Section 8b.
+- **Section 8** — Marie Stopes Timor-Leste checked: it was still recruiting staff in November and December 2026.
+- **Whole page** — sections are referred to by plain numbers. Caveats and source lists moved into notes that open when selected, photographs added, and the
   description of how the page is made moved to the end.
 
 ## Updated 2026-12-29
 
 - **Whole document** — it now describes itself as a **machine-generated summary that no human has reviewed**. It
   previously named a human reviewer, whose last review was on 25 August 2026; that claim is withdrawn.
-- **§10 Sources** — a list of every link cited on the page has been added, and direct links were added in §2–`§7`
+- **Section 10 Sources** — a list of every link cited on the page has been added, and direct links were added in sections 2 to 7 (old numbers)
   for sources that had been named without one. Links to addresses containing brackets were cut short and are fixed.
-- **§1, §3 and `§5`** — health-financing figures replaced with the series **WHO has since revised** (data dated 15 December 2026). For
+- **Section 1, Section 3 and old section 5** — health-financing figures replaced with the series **WHO has since revised** (data dated 15 December 2026). For
   2023: out-of-pocket 6.99% → 15.6%, health spending 9.60% → 5.28% of GDP and US$144 → US$79 per person. The headline
   figures are now for 2024.
-- **§1, §3 and `§5`** — four statements based on the old figures are withdrawn: that out-of-pocket spending is the
+- **Section 1, Section 3 and old section 5** — four statements based on the old figures are withdrawn: that out-of-pocket spending is the
   lowest in ASEAN, that health spending per person is mid-pack in ASEAN, that two WHO products disagree by 60%, and
   that the donor share fell from 30.7% to 15.3%.
-- **§3** — life expectancy corrected to 10th of 11 in ASEAN (it said 9th, above Laos).
-- **§3 and `§7` Immunisation** — two statements had no source and wrong dates. HPV vaccine was launched on 19 July 2024
+- **Section 3** — life expectancy corrected to 10th of 11 in ASEAN (it said 9th, above Laos).
+- **Section 3 and old section 7 Immunisation** — two statements had no source and wrong dates. HPV vaccine was launched on 19 July 2024
   (not 22 July), and the immunisation e-tracker was introduced in April 2026 as a pilot (not launched on 4 June). Both now cite their sources.
 - **Tetun summary** — the same figures updated, and the sentence saying an editor reviews the text removed. It is
   still an unchecked machine translation.
 
 ## Updated 2026-12-28
 
-- **§3 Health status** — the full TLDHS 2025–26 final report is now recorded as launched on
+- **Section 3 Health status** — the full TLDHS 2025–26 final report is now recorded as launched on
   17 December 2026 (previously "due later in 2026"); the TLDHS figures in this document have not yet
   been re-checked against it, per [Tatoli](https://tatoli.tl/2026/12/17/inetl-lansa-relatoriu-final-levantamentu-demografiku-no-saude-tl-2025-2026/) (2026).
-- **§3 Health status** — the national TB prevalence survey results are now recorded as not yet final,
+- **Section 3 Health status** — the national TB prevalence survey results are now recorded as not yet final,
   and the country's TB incidence estimates as provisional until they are (previously "unverified
   whether published"), per [WHO Global Tuberculosis Report 2026](https://iris.who.int/server/api/core/bitstreams/726b4727-ac22-432d-96e7-563210b8fb32/content) (2026).
-- **§3 Health status** — a 2027–2029 Global Fund HIV/TB grant is now recorded, following the grant
+- **Section 3 Health status** — a 2027–2029 Global Fund HIV/TB grant is now recorded, following the grant
   periods that end on 31 December 2026; no successor malaria grant appeared as of 28 December 2026,
   per [Global Fund data](https://data-service.theglobalfund.org/iati/activities-xml/TLS-C-MOH) (2026).
 
 ## Updated 2026-08-28
 
-- **`§5` Financing** — historical arc, the 2002 framework and financing-strategy objectives added from
+- **old section 5 Financing** — historical arc, the 2002 framework and financing-strategy objectives added from
   Guterres Correia (2025), with a source-quality warning on that reference.
-- **§8b** — the partner document library **[Health Timor-SG Resources](https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft)**
+- **Section 8b** — the partner document library **[Health Timor-SG Resources](https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft)**
   is now linked, with the owner's permission, and was inventoried in full.
-- **§8b** — the clinical-guidelines finding was revised: a **2022 edition of the primary-care STG**
+- **Section 8b** — the clinical-guidelines finding was revised: a **2022 edition of the primary-care STG**
   and **December 2021 national ANC and PNC protocols** were obtained via that library and verified.
   The government's own library still posts nothing newer than 2010; the gap between the two is now
   the stated finding.
-- **§8b** — the previous edition's unverified flag on a Timor-Leste-specific PEN protocol is
+- **Section 8b** — the previous edition's unverified flag on a Timor-Leste-specific PEN protocol is
   **resolved**: the 2017 PEN package and the Version-1 PEN protocols were opened and verified.
 
 # Corrections to this document itself
 
-**2026-08-25 — two significant organisations were missing from §8 and have been added:**
+**2026-08-25 — two significant organisations were missing from Section 8 and have been added:**
 
 - **Maluk Timor** — one of the largest health NGOs working in the country, whose integrated primary
   health care training curriculum the Ministry of Health accepted for 2024–2026.
@@ -1735,7 +1746,7 @@ live on those dates.
   care in Timor-Leste.
 
 **Why they were missing is worth stating, because it tells you what else might be.** The richest
-roster used to build §8 was a **UNFPA country programme evaluation**, which is excellent but scoped to
+roster used to build Section 8 was a **UNFPA country programme evaluation**, which is excellent but scoped to
 **sexual and reproductive health and gender-based violence**. Organisations outside that frame are
 systematically under-represented in it. Maluk Timor was in fact named in the WHO CCS stakeholder annex
 all along and still did not reach the actor map — so this was a compilation failure, not only a
@@ -1757,7 +1768,7 @@ elsewhere should know they have been checked.
 | Timor-Leste is in WHO's Western Pacific Region | **It is in the South-East Asia Region (SEARO)** — verified three ways |
 | Health Alliance International closed | **It localised into HAMNASA** in October 2021 and the successor organisation is the country's largest Timorese primary-health-systems NGO |
 | The national plan is NHSSP 2011–2030 | **The operative plan is NHSSP II 2020–2030.** WHO's own planning database still lists the superseded one |
-| Health expenditure is 11.4% of GDP (2021) | **4.92%.** The 11.4% figure implies a non-oil-GDP denominator and cannot be reproduced from published primitives — and the GDP ratio is the wrong indicator for this country anyway (`§5`) |
+| Health expenditure is 11.4% of GDP (2021) | **4.92%.** The 11.4% figure implies a non-oil-GDP denominator and cannot be reproduced from published primitives — and the GDP ratio is the wrong indicator for this country anyway (old section 5) |
 | `moh.gov.tl` is the Ministry website | **Dead since 2020.** The live Ministry surface is `apps.ms.gov.tl` |
 
 # Organisations checked and found not to exist
@@ -1765,7 +1776,7 @@ elsewhere should know they have been checked.
 **Kmanek** · **Instituto Alberto Ricardo** · **Hadomi Timor Foundation** · **Fundasaun Ita Nia Rai**
 
 Each circulates in partner lists. Each was checked against a 253-page authoritative civil-society roster
-and found to have zero mentions. See §8 for what each is actually a garbling of.
+and found to have zero mentions. See Section 8 for what each is actually a garbling of.
 
 # Planned for the next edition
 
@@ -1773,7 +1784,7 @@ and found to have zero mentions. See §8 for what each is actually a garbling of
 - Confirm **INSP-TL's current rules** for approving training and research.
 - **Name the five private health-training institutions** counted by WHO.
 - Confirm the current status of the **Cooperativa Café Timor clinic network** — the highest-value open
-  question in §8.
+  question in Section 8.
 - Re-test the **DHS Program API** for the 2025–26 survey, and replace hard-coded figures if it has
   updated.
 - Read the **WDOMS sponsor notes** for all three medical schools before saying anything about
@@ -1799,14 +1810,14 @@ If you know something this page does not, or it is wrong about you, tell us. You
 
 Especially welcome:
 
-- **An organisation missing from §8**, or one listed that has closed, merged or changed its work.
+- **An organisation missing from Section 8**, or one listed that has closed, merged or changed its work.
 - **A contact detail that is wrong**, or a request **not to be listed** — always honoured.
 - **A document or dataset** that should be in the source list, particularly anything published only in
   **Tetun, Portuguese or Indonesian**.
 - **A correction to a figure**, ideally with the source you would use instead.
 - **Where published policy differs from actual practice** — which requirements are genuinely enforced
   and which are not.
-- **Answers to the open questions in §11**.
+- **Answers to the open questions in Section 11**.
 
 
 
@@ -1845,7 +1856,7 @@ work there. It aims to help you **act in line with national priorities** and avo
 **This is a machine-generated summary. No human has reviewed it.** An AI agent finds the sources, writes the text
 and updates it about every 90 days. Expect some errors.
 
-**Sources are linked so that you can check them.** Every link is also listed in §10. Open the source before you rely on a statement.
+**Sources are linked so that you can check them.** Every link is also listed in Section 10. Open the source before you rely on a statement.
 Where sources disagree, the page uses one figure and explains the difference in a note you can open.
 
 # What it is not
@@ -1860,7 +1871,7 @@ The page is in English, with a summary in **Tetun by machine translation** that 
 Portuguese, Tetun or Indonesian.
 
 Only organisations' published contact details appear, never a private mobile or email. If you are listed and
-something is wrong, or you would rather not be listed, use the form in §13.
+something is wrong, or you would rather not be listed, use the form in Section 13.
 
 When you reuse something, cite the original source as well as this page and its edition date.
 

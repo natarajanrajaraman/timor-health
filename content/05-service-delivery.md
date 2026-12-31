@@ -32,10 +32,10 @@ medicines, and take their referrals. A **level-III centre** adds 10–14 staff i
 up in all five.
 
 **HNGV** takes complex cases from the whole country and handles most haemodialysis. Some patients who need care it
-cannot give are sent overseas at public expense (§7).
+cannot give are sent overseas at public expense (Section 7).
 
 **Municipality Health Services** manage health centres and posts in each of the 14 municipality-level units. National directorates own the
-programmes and set the rules (§4).
+programmes and set the rules (Section 4).
 
 # How primary care reaches people
 
@@ -43,7 +43,7 @@ programmes and set the rules (§4).
 
 Primary care follows a family-health model, ***Saúde na Família***: by design, a team of **a doctor, a midwife and a nurse** looks
 after the households in a defined area, with periodic home visits. The model grew out of the Cuban training of
-Timorese doctors (§6). By 2021 it had registered **238,767 households, about 80% of the population**
+Timorese doctors (Section 6). By 2021 it had registered **238,767 households, about 80% of the population**
 ([Tatoli](https://en.tatoli.tl/?p=13447)).
 
 ## SISCa, the monthly village session
@@ -80,7 +80,7 @@ The Ministry and WHO name reviving this network as a current priority.
 # Referral and emergency care
 
 Patients are meant to move from health post to health centre to hospital. The **National Ambulance and Medical Emergency Service
-(SNAEM)** has ambulances at hospitals and municipal stations. In practice many people go straight to hospital (§5b).
+(SNAEM)** has ambulances at hospitals and municipal stations. In practice many people go straight to hospital (Section 5b).
 
 **Before any clinical work, agree with your host** which facility takes your referrals, how patients get there, and how
 an overseas referral is approved. No published guide to these steps was found.
@@ -92,7 +92,7 @@ and in Oecusse, Ainaro and Lautem.
 
 # How the main programmes are delivered
 
-| Programme | How it reaches people | Who else is involved (§8) |
+| Programme | How it reaches people | Who else is involved (Section 8) |
 |---|---|---|
 | **Maternal and newborn** | Family health teams, SISCa for antenatal care, home visits. **Liga Inan** links mothers to midwives by phone | HAMNASA (including the **Prontu** emergency obstetric training at HNGV), Alola, Catalpa, UNFPA |
 | **Child health and nutrition** | Monthly growth monitoring at facilities and SISCa | UNICEF, HIAM Health, the Hamutuk platform |
@@ -123,7 +123,7 @@ HNGV has roughly **260–340 beds**. Its oxygen plant, the country's first, bega
 2026, and a new paediatric and coronary care building is under construction.
 
 **Municipal hospitals** between the health centres and the regional hospitals are planned in NHSSP II but do not
-exist yet (§4).
+exist yet (Section 4).
 
 :::note Where the bed figure comes from
 The Ministry publishes no bed counts. The HNGV range comes from one paper,
@@ -135,16 +135,16 @@ The Ministry publishes no bed counts. The HNGV range comes from one paper,
 The private sector is small: **52 registered facilities**, mostly clinics and pharmacies. The best-known private hospital is **StarKing Medical Center** in Dili.
 
 Church and NGO clinics matter more than the statistics suggest, because nobody counts them. **Bairo Pite Clinic**, **Klibur
-Domin** and **Maluk Timor** are examples (§8).
+Domin** and **Maluk Timor** are examples (Section 8).
 
 # Health information
 
 The national system, **TLHIS, runs on DHIS2** and covers immunisation, maternal and child health, nutrition,
 school health, non-communicable and communicable disease. More than 98% of monthly reports arrive. The quality
-of what is recorded is the weaker point (§5b).
+of what is recorded is the weaker point (Section 5b).
 
 :::note Sources for this section
-- [WHO CCS 2026–2030](https://iris.who.int/handle/10665/385106) §2.3: levels of care, facility counts, outreach platforms, critical care, private facilities
+- [WHO CCS 2026–2030](https://iris.who.int/handle/10665/385106) section 2.3: levels of care, facility counts, outreach platforms, critical care, private facilities
 - [NHSSP II 2020–2030](https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf): staffing and roles by level, *Saúde na Família*, SISCa, referral
 - [National Health Sector Nutrition Strategic Plan 2022–2026](https://www.unicef.org/timorleste/media/4766/file/unicef%20National%20Health%20Sector%20Nutrition%20Strategic%20Plan%202022-2026%20Eng-low%20res.pdf): growth monitoring
 - [General State Budget 2026](https://www.laohamutuk.org/econ/OGE26/FinalBooks/Relatorio_ENG.pdf): HNGV construction

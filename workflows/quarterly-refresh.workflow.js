@@ -104,7 +104,8 @@ const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase()
 const STYLE = `STYLE: readers are practitioners, not researchers. The text gives ONE plain figure or statement. A caveat, a second
 version of a figure or a method point goes inside a collapsed ":::note Title" ... ":::" box, never in the running text. No warning
 symbols. How services are organised, delivered and performing (sections 05, 05b) matters more than financing (07). Name official
-documents by the names in data/documents.json; the build links them.`
+documents by the names in data/documents.json; the build links them.
+Never write the section sign (\u00a7), readers do not know it and the build refuses it: write "Section 5" for this page and "section 2.3" for another document.`
 
 const ANGLES = [
   { key: 'moh', title: 'Ministry of Health and the Government gazette',
@@ -252,7 +253,7 @@ function writerPrompt(f, start) {
   not lastReviewedByHuman, not conceptDoi, not any other section.
 - In ${ROOT}/content/12-changelog.md, under "# This edition", use the heading "## Updated ${CYCLE}" (create it directly
   above any older "## Updated" heading if it does not exist yet) and add ONE bullet in the existing style:
-  "- **§<id> <section title>** — <what changed>, per <source> (<source year>)." Also stamp section 12 as above.`
+  "- **Section <id without its leading zero> <section title>** — <what changed>, per <source> (<source year>)." Also stamp section 12 as above.`
   return `You are the WRITER in the quarterly refresh of "Start Here - Health in Timor-Leste". Apply ONE verified finding.
 Repo: ${ROOT}   Cycle date: ${CYCLE}
 

@@ -42,7 +42,7 @@ spoken.
 - **Indonesian remains widely understood**, particularly by older professionals educated before 1999,
   and some institutional websites are in Indonesian.
 - **Spanish appears in the medical workforce** as a direct consequence of the Cuban training
-  relationship (§6).
+  relationship (Section 6).
 - **English is a working language but is not reliably shared**, especially outside Dili and outside
   senior levels.
 
@@ -52,7 +52,7 @@ spoken.
 - **Timor-Leste is in the WHO South-East Asia Region (SEARO)**, not the Western Pacific Region. Regional guidance,
   meetings and technical support come through SEARO.
 - **Oil and gas revenue, saved in the Petroleum Fund, pays for much of the state budget**, health included. Production has been
-  falling sharply (§7).
+  falling sharply (Section 7).
 
 :::note Sources for this section
 - [WHO Country Cooperation Strategy 2026–2030](https://iris.who.int/handle/10665/385106)

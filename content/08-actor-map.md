@@ -5,7 +5,7 @@
 
 **A dead website here does not mean a dead organisation.** Many are active only on Facebook.
 
-If you are listed and something is wrong, or you would rather not be listed, use the form in §13.
+If you are listed and something is wrong, or you would rather not be listed, use the form in Section 13.
 
 :::note Web addresses that mislead
 - `casavida.org` is a parked domain. Casa Vida is at `casavidatimorleste.org`.
@@ -111,7 +111,7 @@ service delivery** — mobile learning platforms, referral systems, public finan
 In Timor-Leste health specifically:
 
 - **Liga Inan** — the mobile maternal-health programme connecting mothers to midwives, scaled
-  nationwide by 2019 (§5). It **originated with Health Alliance International**,
+  nationwide by 2019 (Section 5). It **originated with Health Alliance International**,
   whose Timor-Leste operations transferred to **HAMNASA** in 2021, and Catalpa lists it among its own
   current health projects. Ask which of them operates it today.
 - **Jerasaun Foun** — a social protection programme covering child health, nutrition and learning.
@@ -152,7 +152,7 @@ Ministry of Health and Estrela+. **A sub-recipient of the Global Fund grant to t
 UNFPA's contribution to reaching key populations *"would not have been possible without"* this
 partnership, per the National AIDS Control Programme Manager.
 
-No website or contact was found. Ask the Ministry's partnership department (§4) or FONGTIL to put you in touch.
+No website or contact was found. Ask the Ministry's partnership department (Section 4) or FONGTIL to put you in touch.
 
 ## Fundasaun Alola (Alola Foundation)
 
@@ -204,7 +204,9 @@ No website or contact was found. [facebook.com/EstrelaPlus](https://www.facebook
   than a local NGO, but a major sexual and reproductive health provider that **supports public
   facilities with implant and IUCD insertion where no skilled provider exists**, co-delivers family
   planning provider training, and has helped the Ministry refine FP indicators including HIV/STI
-  screening and referral.
+  screening and referral. Also called MSI Timor-Leste. It was still working in late 2026: it advertised for
+  [ten doctors and midwives](https://www.vagaservisu.com/2026/11/vaga-servisu-medical-doctor-and-midwife.html) in November and for a
+  [country director](https://www.vagaservisu.com/2026/12/vaga-servisu-country-director-timor.html) in December.
 - **Rede Feto Timor-Leste** — an advocacy peak body, **not a service provider**. Founded 10 March 2000.
   [facebook.com/RedeFetoTimorLeste](https://www.facebook.com/RedeFetoTimorLeste/)
 
@@ -286,4 +288,4 @@ Only organisations' own published contacts are given.
 
 **The person who maintains this page is involved with Equitech Collective**, which is listed above. It is included because it works with
 SABEH, the Ministry of Health and WHO on primary care in Timor-Leste. Its entry says only what the organisation publishes about itself and
-does not judge its quality or reach. If it reads as promotional, please say so in §13.
+does not judge its quality or reach. If it reads as promotional, please say so in Section 13.

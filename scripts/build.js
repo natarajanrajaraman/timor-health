@@ -222,7 +222,7 @@ ul.sugg{list-style:none; padding:0; margin:1rem 0}
   figure.fig{break-inside:avoid}
   h2{break-after:avoid}
   a[href^="http"]::after{content:" (" attr(href) ")"; font-size:.75em; color:#555; word-break:break-all}
-  /* the same few documents are named all over the text; \u00a710 prints each address once */
+  /* the same few documents are named all over the text; Section 10 prints each address once */
   a.doc[href^="http"]::after,.credit a[href^="http"]::after{content:none}
   figure.hero img{max-height:7cm}
   body{font-size:11pt}
@@ -258,7 +258,7 @@ code{overflow-wrap:anywhere}
 .toc-omitted{color:var(--muted);padding:.28rem .6rem .28rem 3.2em;text-indent:-2.6em}
 nav.toc ol{list-style:none;padding-left:.2rem}
 .secnum{color:var(--muted);font-weight:600;margin-right:.55rem;font-size:.92em}
-a.xref{text-decoration:none;border-bottom:1px dotted var(--accent)}
+a.xref{white-space:nowrap;text-decoration:none;border-bottom:1px dotted var(--accent)}
 
 /* ---- left outline navigator (desktop only) ----
    Shown ONLY where the empty left gutter can hold it without touching the content column:
@@ -659,7 +659,7 @@ function suggestionsBlock(m, dataDir) {
         <p class="sg-meta"><span class="sg-status st-${esc(st)}">${esc(LABEL[st] || st)}</span>
           <span class="sg-who">${who}</span>
           <span class="sg-date">${esc(s.date || '')}</span>
-          ${s.section ? `<span class="sg-sec">on &sect;${esc(s.section)}</span>` : ''}</p>
+          ${s.section ? `<span class="sg-sec">on section ${esc(s.section)}</span>` : ''}</p>
         <p class="sg-text">${esc(s.text || '')}</p>
         ${s.response ? `<p class="sg-resp"><b>Editor:</b> ${esc(s.response)}</p>` : ''}
       </li>`;
@@ -701,10 +701,11 @@ function tooltipScript() {
 
 /* -------------------------------------------------------- section numbering & navigation */
 
-/** '§3' from id '03', '§8b' from '08b', '§10' from '10'. The display number every cross-reference
+/** '3' from id '03', '8b' from '08b', '10' from '10'. A plain number: many readers do not know the section sign (Raj, 2026-12-31). The display number every cross-reference
  *  in the prose already uses - the TOC used to auto-number 1..15 against it, which made "Health
  *  status" section 3 in the text and item 5 in the contents. */
-function secNum(id) { return String(id) === '00' ? '' : '\u00a7' + String(id).replace(/^0/, ''); }   // "About this page" has no number
+function secNum(id) { return String(id) === '00' ? '' : String(id).replace(/^0/, ''); }   // "About this page" has no number
+function secLabel(id) { return secNum(id) ? 'Section ' + secNum(id) + ': ' : ''; }
 
 /** ordering key so omitted-section notices can be interleaved at their true position:
  *  '08b' sits between '08' -> 8 and '10' -> 10, with the omitted '09' -> 9 after it.
@@ -1017,19 +1018,19 @@ function linkDocuments(html, documents, named) {
 const XREF_SKIP = new Set(['a', 'code', 'pre', 'summary', 'svg']);
 
 /**
- * Make the cross-references (\u00a78, \u00a75b...) actual links. External document references are never
- * linkified: they are always decimal-suffixed ("CCS \u00a72.3.1", "NHSSP II \u00a75.1"), which the
- * negative lookahead excludes. \u00a79 links to the omitted-section notice; a number with no matching
+ * Make the cross-references ("Section 8", "Section 5b"; "Seksaun" in the Tetun summary) actual links.
+ * External document references are never linkified: they are lower-case and decimal-suffixed ("CCS section
+ * 2.3.1"), and the negative lookahead excludes the decimals. "Section 9" links to the omitted-section notice; a number with no matching
  * section is left as plain text rather than becoming a broken link.
  */
 function linkCrossRefs(html, m) {
   const secIds = new Set(m.sections.map(x => x.id));
   const omIds = new Set((m.omittedSections || []).filter(x => x.renderNotice).map(x => x.id));
   return mapText(html, XREF_SKIP, (text) =>
-    text.replace(/(?:\u00a7|&sect;)(\d{1,2}(?:[a-z](?![a-zA-Z0-9]))?)(?![a-zA-Z]?\.?\d)/g, (m0, num) => {
+    text.replace(/\b(?:Section|Seksaun)\s+(\d{1,2}(?:[a-z](?![a-zA-Z0-9]))?)(?![a-zA-Z]?\.?\d)/g, (m0, num) => {
       const id = /^\d(?!\d)/.test(num) ? '0' + num : num;
-      if (secIds.has(id)) return `<a class="xref" href="#sec-${id}">\u00a7${num}</a>`;
-      if (omIds.has(id)) return `<a class="xref" href="#omitted-${id}">\u00a7${num}</a>`;
+      if (secIds.has(id)) return `<a class="xref" href="#sec-${id}">${m0}</a>`;
+      if (omIds.has(id)) return `<a class="xref" href="#omitted-${id}">${m0}</a>`;
       return m0;
     }));
 }
@@ -1059,7 +1060,7 @@ function citedLinks(html, documents) {
 function sourcesMarkdown(sections) {
   const plain = (x) => x.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
   return sections.filter(s => (s.cited || []).length).map(s =>
-    '**' + secNum(s.id) + ' ' + s.title + '**\n\n' +
+    '**' + secLabel(s.id) + s.title + '**\n\n' +
     s.cited.map(([u, label]) => '- ' + (label && !/^https?:/.test(label) ? plain(label) + ': ' : '') + plain(u)).join('\n')
   ).join('\n\n');
 }
@@ -1068,7 +1069,7 @@ function sourcesList(sections) {
   return sections.map(s => {
     const links = s.cited;
     if (!links.length) return '';
-    return '<p class="src-head"><b>' + secNum(s.id) + ' ' + esc(s.title) + '</b></p><ul class="src-list">' +
+    return '<p class="src-head"><b>' + secLabel(s.id) + esc(s.title) + '</b></p><ul class="src-list">' +
       links.map(([u, label]) => {
         const bare = u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
         const own = label && label.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') !== bare;
@@ -1107,6 +1108,8 @@ function headerHtml(m, sections, disc, hero) {
   const heroFig = hero
     ? `<figure class="hero">${photoImg(hero, false)}<figcaption class="credit">${photoCredit(hero)}</figcaption></figure>` : '';
   if (disc.state === 'no-named-reviewer') {
+    const lib = m.referenceLibrary && m.referenceLibrary.linkApproved === true
+      ? ` <a class="btn btn-2" href="${esc(m.referenceLibrary.url)}" target="_blank" rel="noopener noreferrer">Document library: ${esc(m.referenceLibrary.name)}</a>` : '';
     const go = (id, label, cls) => sections.some(s => s.id === id) ? `<a class="${cls}" href="#sec-${id}">${label}</a>` : '';
     return `
 <header id="top">
@@ -1114,7 +1117,7 @@ function headerHtml(m, sections, disc, hero) {
   <h1>${esc(m.title)}</h1>
   <p class="tagline">${esc(m.tagline || TAGLINE)}</p>
   <p class="status">Unofficial. Written by AI from published sources and not reviewed by a person. Updated ${esc(m.lastUpdatedByAI || 'unknown')}. <a href="#sec-00">About this page</a></p>
-  <p class="quick">${go('01', 'Executive summary', 'btn')} ${go('01b', 'Rezumu iha Tetun', 'btn btn-2')}</p>
+  <p class="quick">${go('01', 'Executive summary', 'btn')} ${go('01b', 'Rezumu iha Tetun', 'btn btn-2')}${lib}</p>
   ${shareRow(m)}
 </header>`;
   }
@@ -1187,7 +1190,7 @@ function buildHtml(m, sections, opts) {
   for (const om of (m.omittedSections || []).filter(x => x.renderNotice)) {
     flow.push({ key: ordKey(om.id), html: `
     <div class="notice" id="omitted-${esc(om.id)}">
-      <p class="n-head">${secNum(om.id)} &mdash; ${esc(om.title)} &mdash; is deliberately not included.</p>
+      <p class="n-head">Section ${secNum(om.id)} is deliberately not included: ${esc(om.title)}</p>
       <p>${esc(om.reason)}</p>
     </div>` });
   }
@@ -1337,6 +1340,8 @@ function loadSections(m, opts) {
     // the Tetun summary is frozen until a native speaker checks it: nothing outside its own file may change it
     const linked = linkCrossRefs(s.id === '01b' ? html : linkDocuments(html, documents, named), m);
     if (/\{\{\s*(?:charts?|photos?)\b/i.test(linked.replace(/<code>[\s\S]*?<\/code>/g, ''))) throw new Error(`${s.file}: a malformed chart or photo placeholder survived rendering - write {{photo:some-id}} or {{chart:some-id}}, alone in its own paragraph`);
+
+    if (/\u00a7|&sect;/.test(raw)) throw new Error(`${s.file}: contains the section sign (\u00a7), which many readers do not know - write "Section 5"`);
 
     return Object.assign({}, s, {
       html: linked, headings: r.headings,
@@ -1505,10 +1510,10 @@ if (require.main === module && process.argv.includes('--self-test')) {
   const PHOTO = () => ({ id: 'clinic', file: 'clinic.jpg', alt: 'A health post & its garden', caption: 'A health post in Ermera.', credit: 'J. Doe', licence: 'CC BY 4.0',
     licenceUrl: 'https://creativecommons.org/licenses/by/4.0/', sourceUrl: 'https://commons.example/clinic', changes: 'Cropped.', width: 1200, height: 800 });
   const CONTENT_FX = () => ({
-    '00': '# How it is made' + NL + NL + 'Sources are listed in §10.',
+    '00': '# How it is made' + NL + NL + 'Sources are listed in Section 10.',
     '01': 'The summary. PRADET works in Dili.',
     '01b': 'Rezumu badak.',
-    '02': 'Context, see §5b, §8b and §9. But CCS §2.3.1 and NHSSP II §5.1 are other documents, as is §77.',
+    '02': 'Context, see Section 5b, Section' + NL + '8b and Section 9. But CCS Section 2.3.1 and NHSSP II Section 5.1 are other documents, as is Section 77.',
     '05': 'Money[^a].' + NL + NL + ':::note How it was counted' + NL + '## Inside' + NL + 'Detail with [a source](https://src.example/x).' + NL + ':::' + NL + NL + '[^a]: From [the budget](https://budget.example/2026).',
     '05b': 'More money[^a].' + NL + NL + '[^a]: Another note.',
     '08': 'Actors.', '08b': 'Guidelines.',
@@ -1621,7 +1626,7 @@ if (require.main === module && process.argv.includes('--self-test')) {
   });
   t('FOLD: 01b is a closed details whose summary is its title, inside an element that carries the id', () => {
     const h = make().html;
-    has(h, '<section id="sec-01b">\n      <details class="sec-fold"><summary><h2><span class="secnum">\u00a71b</span>Title 01b</h2></summary>');
+    has(h, '<section id="sec-01b">\n      <details class="sec-fold"><summary><h2><span class="secnum">1b</span>Title 01b</h2></summary>');
     eq(count(h, 'class="sec-fold"'), 1);
   });
   t('NOTES: a :::note and footnotes render per section, anchors unique across the page, headings out of the lists', () => {
@@ -1850,6 +1855,10 @@ if (require.main === module && process.argv.includes('--self-test')) {
     const h = buildHtml(M(), S(), { today: '2026-08-25' });
     hasnt(h, 'https://drive.google.com/x', 'must not publish an unapproved link');
   });
+  t('the header names the library only once its owner has approved the link', () => {
+    const top = (ok) => { const x = M(); x.referenceLibrary.linkApproved = ok; return headerHtml(x, S(), { state: 'no-named-reviewer' }, null); };
+    has(top(true), 'Document library: Lib</a>'); hasnt(top(false), 'Document library');
+  });
   t('the library link IS rendered once approved', () => {
     const m = M(); m.referenceLibrary.linkApproved = true;
     has(buildHtml(m, S(), { today: '2026-08-25' }), 'https://drive.google.com/x');
@@ -1969,22 +1978,27 @@ if (require.main === module && process.argv.includes('--self-test')) {
   });
   t('NAV: TOC and headings carry the REAL section numbers, not auto-numbering', () => {
     const h = make().html;
-    has(h, 'class="secnum">\u00a75b<');
-    has(h, 'class="tnum">\u00a78b<');
+    has(h, 'class="secnum">5b<');
+    has(h, 'class="tnum">8b<');
     has(h, 'list-style:none', 'the TOC ol must not double-number');
   });
   t('NAV: cross-references are links, and external document refs are NOT', () => {
     const h = make().html;
-    has(h, 'class="xref" href="#sec-05b">\u00a75b</a>');
-    has(h, 'class="xref" href="#sec-08b">\u00a78b</a>');
-    has(h, 'class="xref" href="#omitted-09">\u00a79</a>');
-    has(h, 'as is \u00a777.', 'a number with no section stays plain text');
-    has(h, 'CCS \u00a72.3.1', 'a decimal-suffixed external ref must stay plain text');
-    has(h, 'NHSSP II \u00a75.1', 'a decimal-suffixed external ref must stay plain text');
+    has(h, 'class="xref" href="#sec-05b">Section 5b</a>');
+    has(h, 'class="xref" href="#sec-08b">Section 8b</a>');
+    has(h, 'class="xref" href="#omitted-09">Section 9</a>');
+    has(h, 'as is Section 77.', 'a number with no section stays plain text');
+    has(h, 'CCS Section 2.3.1', 'a decimal-suffixed external ref must stay plain text');
+    has(h, 'NHSSP II Section 5.1', 'a decimal-suffixed external ref must stay plain text');
   });
   t('NAV: a cross-reference is never linked inside an attribute, a link, code or a note title', () => {
-    const src = '<p title="\u00a75">x <a href="#y">\u00a75</a> <code>\u00a75</code></p><summary>\u00a75</summary>';
+    const src = '<p title="Section 5">x <a href="#y">Section 5</a> <code>Section 5</code></p><summary>Section 5</summary>';
     eq(linkCrossRefs(src, { sections: [{ id: '05' }] }), src);
+    eq(linkCrossRefs('iha Seksaun 5.', { sections: [{ id: '05' }] }), 'iha <a class="xref" href="#sec-05">Seksaun 5</a>.');
+  });
+  t('NAV: the section sign never reaches the page', () => {
+    for (const x of ['See \u00a75.', 'See &sect;5.']) throws(() => make(withText('05', x)), /section sign/);
+    hasnt(build().html.replace(/<ul class="sugg">[\s\S]*?<\/ul>/g, ''), '\u00a7');
   });
   t('NAV: the omitted section 9 notice sits in flow between 8b and 10, and the TOC lists it', () => {
     const h = make().html;

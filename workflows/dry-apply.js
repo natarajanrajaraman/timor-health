@@ -71,7 +71,7 @@ function apply(root, cycle, id, ops) {
   meta.lastUpdatedByAI = cycle;
   const files = new Set([...touched, CHANGELOG].map((p) => p.replace(/^content\//, '')));
   const titles = [];
-  for (const s of meta.sections) if (files.has(s.file)) { s.lastUpdatedByAI = cycle; if (s.file !== '12-changelog.md') titles.push(`§${s.id} ${s.title}`); }
+  for (const s of meta.sections) if (files.has(s.file)) { s.lastUpdatedByAI = cycle; if (s.file !== '12-changelog.md') titles.push(`Section ${s.id.replace(/^0/, '')} ${s.title}`); }
   writeText(mf, JSON.stringify(meta, null, 2) + '\n', m.eol);
 
   const cf = path.join(root, CHANGELOG);
@@ -141,7 +141,7 @@ function selfTest() {
       m.lastUpdatedByAI === '2026-10-10' && m.sections[0].lastUpdatedByAI === '2026-10-10' && m.sections[2].lastUpdatedByAI === '2026-10-10' && m.sections[1].lastUpdatedByAI === '2026-08-25');
     const log = fs.readFileSync(path.join(R, CHANGELOG), 'utf8');
     t('adds the dated heading ABOVE the older one, with one bullet, history untouched',
-      /## Updated 2026-10-10\r\n\r\n- \*\*§04 Governance\*\* — dry-cycle fixture D02\.\r\n\r\n## Updated 2026-08-28\r\n\r\n- old\r\n$/.test(log), JSON.stringify(log));
+      /## Updated 2026-10-10\r\n\r\n- \*\*Section 4 Governance\*\* — dry-cycle fixture D02\.\r\n\r\n## Updated 2026-08-28\r\n\r\n- old\r\n$/.test(log), JSON.stringify(log));
     apply(R, '2026-10-10', 'D03', [{ kind: 'append', file: 'content/11-limitations.md', text: 'Appended.' }]);
     t('append adds a final paragraph', fs.readFileSync(path.join(R, 'content/11-limitations.md'), 'utf8') === 'Limits.\r\n\r\nAppended.\r\n');
     t('a second fixture reuses the cycle heading instead of adding another',

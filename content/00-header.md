@@ -8,7 +8,7 @@ work there. It aims to help you **act in line with national priorities** and avo
 **This is a machine-generated summary. No human has reviewed it.** An AI agent finds the sources, writes the text
 and updates it about every 90 days. Expect some errors.
 
-**Sources are linked so that you can check them.** Every link is also listed in §10. Open the source before you rely on a statement.
+**Sources are linked so that you can check them.** Every link is also listed in Section 10. Open the source before you rely on a statement.
 Where sources disagree, the page uses one figure and explains the difference in a note you can open.
 
 # What it is not
@@ -23,6 +23,6 @@ The page is in English, with a summary in **Tetun by machine translation** that 
 Portuguese, Tetun or Indonesian.
 
 Only organisations' published contact details appear, never a private mobile or email. If you are listed and
-something is wrong, or you would rather not be listed, use the form in §13.
+something is wrong, or you would rather not be listed, use the form in Section 13.
 
 When you reuse something, cite the original source as well as this page and its edition date.

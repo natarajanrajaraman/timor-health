@@ -1,6 +1,17 @@
+# Start with the shared library
+
+**[Health Timor-SG Resources](https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft)** is a Google Drive library that anyone can open. It holds about a hundred
+files, sorted by topic: national guidelines, the Ministry's partnership manuals, teaching materials, health talks, medication lists and published
+research. It is kept by the people behind the TL-SG Health Collective.
+
+:::note About the library
+It is linked with its owner's permission and was last inventoried on 28 August 2026. Files can change, and being in the library does
+not mean the Ministry endorses a document. If you know of a national guideline that is missing here, tell us in Section 13.
+:::
+
 # Where to find national documents
 
-**The best public source is the medicines regulator's file directory:
+**The best government source is the medicines regulator's file directory:
 [`apps.ms.gov.tl/dnfm/docs/`](https://apps.ms.gov.tl/dnfm/docs/).** It holds more than 40 files, but the regulator's website does not link to
 it, so few people find it. Links on this page were checked in August 2026.
 
@@ -70,7 +81,7 @@ library (below).
 
 **Non-communicable diseases**
 - The Ministry uses WHO's essential package for primary care (PEN): [Timor-Leste package, 2017](https://drive.google.com/file/d/1m6tI8tLzGZ5Q9S0n80bCFZfyLR6CHSZ3/view) · [protocols for primary care, 2021](https://drive.google.com/file/d/1CYrT62a7PodEUa8ZYipeHmhyxeRocdA8/view) · [Tetun guide](https://drive.google.com/file/d/1xvrfmaXe32MrSqYVDo7WR2lv47Ftz0Q1/view)
-- [WHO survey of NCDs and facility readiness, 2023](https://iris.who.int/handle/10665/386866) (§5b)
+- [WHO survey of NCDs and facility readiness, 2023](https://iris.who.int/handle/10665/386866) (Section 5b)
 
 **Nutrition**
 - **[National Health Sector Nutrition Strategic Plan 2022–2026](https://www.unicef.org/timorleste/media/4766/file/unicef%20National%20Health%20Sector%20Nutrition%20Strategic%20Plan%202022-2026%20Eng-low%20res.pdf)** **Ends 2026.**
@@ -98,7 +109,7 @@ library (below).
 Most laws are published only in Portuguese. More are in [`/dnfm/docs/law/`](https://apps.ms.gov.tl/dnfm/docs/law/).
 
 - **[Organic Law of the IX Constitutional Government, Decree-Law No. 46/2023](https://faolex.fao.org/docs/pdf/tim221893.pdf)** — the Ministry's current legal basis
-- **[Decree-Law No. 84/2022](https://www.mj.gov.tl/jornal/public/docs/2022/serie_1/SERIE_I_NO_47.pdf)** — creates INSP-TL (§4)
+- **[Decree-Law No. 84/2022](https://www.mj.gov.tl/jornal/public/docs/2022/serie_1/SERIE_I_NO_47.pdf)** — creates INSP-TL (Section 4)
 - **Decree-Law No. 12/2004** on medicines — [English](https://apps.ms.gov.tl/dnfm/docs/law/degree/Decree%20Law%20No.122_2004_English.pdf) · [Portuguese](https://apps.ms.gov.tl/dnfm/docs/law/degree/Decreto%20Lei%20No.12_2004_Portugues.pdf)
 - **[Lei Orgânica do Ministério da Saúde 2015](https://apps.ms.gov.tl/dnfm/docs/law/organica/Lei%20Organica%20MdS%202015.pdf)**
 - **Ministerial Diplomas** on medicine classification and prescription, pharmacy licensing and
@@ -112,14 +123,3 @@ Importer checklists and application forms (Routes A/B/C), ASEAN compliance decla
 supplements and traditional medicines, GMP declarations, the medicine registration SOP, a
 falsified-medicines circular, pharmacy and importer lists, and Ministry and NRA organograms in English
 and Tetum. Browse [`/dnfm/docs/doc/`](https://apps.ms.gov.tl/dnfm/docs/doc/).
-
-# The shared document library
-
-**[Health Timor-SG Resources](https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft)** is a Google Drive collection kept by the
-people behind the TL-SG Health Collective. It holds about a hundred files and anyone with the link can open it.
-Besides the documents above, it has training materials and published research on Timor-Leste.
-
-:::note About the library
-It is linked with its owner's permission and was last inventoried on 28 August 2026. Files can change, and being in the library does
-not mean the Ministry endorses a document. If you know of a national guideline that is missing here, tell us in §13.
-:::

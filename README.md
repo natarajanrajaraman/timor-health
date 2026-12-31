@@ -81,6 +81,7 @@ machine-generated. The rest of that disclosure is in "About this page" (section 
 - **Give one bottom-line figure in the text.** Caveats, rival figures and source lists go in a collapsed `:::note Title` … `:::` box, or a footnote (`[^id]`).
 - **Services come before money.** How care is organised (05), how it performs and where the gaps are (05b) carry more weight than financing (07).
 - **Every official document named is linked.** Add new ones to `data/documents.json`; the build links the first mention in each block.
+- **No section signs.** Write "Section 5"; the build links it and refuses `§`. Headings and menus show the plain number.
 - **Photographs** are real, freely licensed, stored in `docs/img/` and described in `data/photos.json` with credit and licence.
 
 ## Design rules that are load-bearing
