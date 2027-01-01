@@ -66,6 +66,11 @@ return.
 **HIV:** an estimated **2,153 people** were living with HIV at the end of 2025. Few people have been tested: 5% of women and
 3% of men have ever had a test and received the result. Stigma is common.
 
+**Dengue:** in March 2026 the Ministry and its partners finished [releasing mosquitoes that carry *Wolbachia*](https://www.menzies.edu.au/icms_docs/344751_MEDIA_RELEASE_Completion_of_Wolbachia_mosquito_release_activities_in_Dili.pdf) in Dili,
+a bacterium that helps prevent them spreading dengue. The full effect is not yet known.
+
+{{photo:spraying}}
+
 **Lymphatic filariasis** was eliminated as a public health problem in 2024. No cases of trachoma or yaws are being found, and
 elimination is awaiting validation.
 
@@ -92,7 +97,7 @@ From WHO's [2023 national survey](https://iris.who.int/handle/10665/386866) of a
 - **Tobacco:** 60% use it, including 78% of men.
 - **High blood pressure:** 22%. Only 4% of those affected have it controlled.
 - **Raised blood glucose:** 5%. One in five of them know.
-- **Dental care:** fewer than 2% have ever seen a dentist.
+- **Dental care:** fewer than 2% have ever seen a dentist (Section 5).
 
 # Injury and violence
 

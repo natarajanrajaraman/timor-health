@@ -25,6 +25,8 @@ being linked to the health information system.
 **Universidade Nacional Timor Lorosa'e (UNTL)**. It teaches medicine, nursing, midwifery, pharmacy, laboratory techniques,
 nutrition and biomedicine.
 
+{{photo:doctors-assessment}}
+
 **Most of the country's doctors were trained by Cuba**, in Cuba or by the Cuban Medical Brigade in Timor-Leste. That is why primary care follows a family-health model and why some clinicians work in
 Spanish. In 2010 about 450 Timorese students were studying medicine in Cuba.
 

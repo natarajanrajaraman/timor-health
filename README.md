@@ -15,6 +15,7 @@ node scripts/publish.js          # dry run: show what would be committed
 node scripts/publish.js --apply  # commit and push (the ONLY publisher)
 node scripts/pull-data.js        # re-pull TL indicators; reports drift, edits nothing
 node scripts/check-links.js      # fetch + fingerprint every citation (never a status ping)
+node scripts/videos.js           # ages of the recent videos (Section 5c); --verify, --find, --show <id>
 node scripts/archive.js          # snapshot the published edition to the Wayback Machine
 node scripts/check-facts.js      # the facts register against the BUILT page (8 facts, built-in mutant controls)
 node scripts/refresh-change.js   # the refresh commit gate: start | gate | commit | revert | finish
@@ -30,6 +31,7 @@ node scripts/publish.js  --self-test
 node scripts/check-links.js       --self-test
 node scripts/pull-data.js         --self-test
 node scripts/archive.js           --self-test
+node scripts/videos.js            --self-test
 node scripts/refresh-preflight.js --self-test
 node scripts/check-facts.js       --self-test
 node scripts/refresh-change.js    --self-test   # uses a throwaway local clone, ~20 s

@@ -122,6 +122,10 @@ const ANGLES = [
     brief: 'The "Health Timor-SG Resources" Google Drive folder (id 1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft; read with gog as natarajan.rajaraman@gmail.com - READ-ONLY: list and read, never upload, move, rename, share or delete). Documents added or updated since the edition date that change what the page says - e.g. a newer national guideline or protocol. Filenames there mislead: open each document before relying on it.' },
   { key: 'news', title: 'News and announcements since the last edition',
     brief: 'Tatoli, Lusa, ABC, UN News, ReliefWeb, partner announcements, since the edition date: health-system events that make a sentence on the page out of date (new facilities, policy changes, outbreaks, funding shifts, leadership changes).' },
+  { key: 'videos', max: 15, title: 'Recent videos (section 05c)',
+    brief: 'Every video in section 05c must stay under six months old until the next review, so a replacement must be under 93 days old. Run "node scripts/videos.js" (ages), "node scripts/videos.js --verify" (still public?) and "node scripts/videos.js --find" (recent candidates) in the repo; all three only read. For each video marked expired or expiring, or no longer public, propose a replacement on the same theme where there is one: currentText is the whole old list line, proposedText the whole new line in exactly the format that scripts/videos.js documents. If there is no good replacement, return the old line with remove: true. Run "node scripts/videos.js --show <id>" for the exact date and description, and quote that output, with the watch page as the source url. Say only what the title, description or captions support. Prefer Timorese channels and Timorese people doing the work; no videos made by Maluk Timor, SABEH or Equitech (the maintainer has ties to them), no identifiable patients in distress, nothing partisan.' },
+  { key: 'people', max: 15, title: 'People and organisations (section 14)',
+    brief: 'Re-check EVERY row of section 14, and the office-holders in section 04: is the person still in the post? Look for a newer public page (Tatoli, the organisation itself) that names the holder, starting with the rows whose source is oldest. If the post has changed hands, propose the whole new table row with the new source and its date; if nobody can be confirmed, return the row as currentText with remove: true and say in the claim where you looked. Name, public position and link only: never a phone number, email, photo or anything personal. No names at organisations that support survivors of violence. Never (re-)add anyone or any organisation in data/suppression.json.' },
 ]
 
 const FINDINGS_SCHEMA = {
@@ -150,6 +154,7 @@ const FINDINGS_SCHEMA = {
             },
           },
           confidence: { type: 'string', enum: ['high', 'medium', 'low'] },
+          remove: { type: 'boolean', description: 'the whole line should come off and nothing replaces it (a video, a person or an office-holder). proposedText is then empty. A person decides.' },
           unverified: { type: 'boolean', description: 'true if any part rests on something you could not fetch and read' },
         },
         required: ['claim', 'sectionId', 'currentText', 'proposedText', 'sources', 'confidence', 'unverified'],
@@ -199,7 +204,7 @@ RULES
 - Never read the suggestions form or its responses, and never read state/refresh-brief-*.md: reader submissions reach
   you only after Raj has triaged them into data/suggestions.json.
 - Do not edit, create or delete any file. Do not run git. Your output is the findings.
-- Return the most consequential findings, at most 8; say in "omitted" how many more you saw.`
+- Return the most consequential findings, at most ${angle.max || 8}; say in "omitted" how many more you saw.`
 }
 
 /* ------------------------------------------------------------- the dry-cycle fixture */
@@ -298,7 +303,7 @@ ${JSON.stringify({ claim: f.claim, section: f.sectionId, currentText: f.currentT
 The change is already applied in the working tree: run "git -C ${ROOT} diff -- content" to see exactly what the writer did.
 Fetch each source yourself. Refute if: a quote is not on the page, or does not support the exact number, year, unit or
 name in the proposed text; the source year is missing or older than what it replaces; a fresher authoritative source
-contradicts it; or the writer's diff says more than the finding. Read only - edit nothing, run no git command but diff.`
+contradicts it; or the writer's diff says more than the finding. For a YouTube link run "node ${ROOT}/scripts/videos.js --show <id>": the page itself answers 200 even for a deleted video. Read only - edit nothing, run no git command but diff.`
 }
 
 const LENSES = [
@@ -309,7 +314,7 @@ const LENSES = [
 
 /* ================================================================ the cycle */
 
-const out = { cycle: CYCLE, root: ROOT, dry: DRY, committed: [], blocked: [], skipped: [], dropped: [], tetunCarried: [], blockedSources: [], omittedByResearchers: 0, aborted: null }
+const out = { cycle: CYCLE, root: ROOT, dry: DRY, committed: [], blocked: [], skipped: [], dropped: [], removals: [], overCap: [], tetunCarried: [], blockedSources: [], omittedByResearchers: 0, aborted: null }
 
 if (!/^(?:\d{4}-\d{2}-\d{2}|today)$/.test(String(CYCLE))) {
   return Object.assign(out, { status: 'refused', reason: 'args.cycle must be YYYY-MM-DD or "today" - it is also the date the writer stamps' })
@@ -352,6 +357,7 @@ if (DRY) {
   for (const x of results) {
     if (!x || !x.r) { out.blockedSources.push({ url: `(researcher ${x ? x.angle : '?'})`, reason: 'the researcher agent died - this angle was NOT covered' }); continue }
     out.omittedByResearchers += x.r.omitted || 0
+    if (x.r.omitted > 0 && ['videos', 'people'].includes(x.angle)) out.overCap.push(`the ${x.angle} researcher saw ${x.r.omitted} more than it could return`)
     for (const b of x.r.blockedSources || []) out.blockedSources.push(Object.assign({ angle: x.angle }, b))
     for (const f of x.r.findings || []) candidates.push(Object.assign({ angle: x.angle }, f))
   }
@@ -364,12 +370,19 @@ phase('Triage')
 const secById = {}
 for (const s of start.sections) secById[s.id] = s
 const kept = new Map()
+const LISTS = ['05c', '14']
 for (const f of candidates) {
   const drop = (why) => out.dropped.push({ angle: f.angle, sectionId: f.sectionId, claim: f.claim, why })
   const sec = secById[f.sectionId]
   if (!sec) { drop(`unknown section "${f.sectionId}"`); continue }
   if (sec.frozen) { out.tetunCarried.push({ claim: f.claim, sources: f.sources }); continue }
   if (f.sectionId === '12') { drop('the changelog is maintained by the writer, not proposed'); continue }
+  // A removal has no new text and often no quote, so it cannot go through the writer and the refuters: a
+  // person decides, and publishing waits for it. Dropping it would leave a wrong name up in silence.
+  if (!DRY && f.remove === true) {
+    out.removals.push({ sectionId: f.sectionId, line: f.currentText, why: f.claim })
+    continue
+  }
   if (!DRY) {
     // Case-sensitive: a case-only correction ("Sames" -> "SAMES") is a real change.
     const ws = (s) => String(s || '').replace(/\s+/g, ' ').trim()
@@ -392,6 +405,7 @@ for (const f of candidates) {
 const RANK = { high: 0, medium: 1, low: 2 }
 let queue = [...kept.values()].sort((a, b) => (RANK[a.confidence] ?? 3) - (RANK[b.confidence] ?? 3) || String(a.sectionId).localeCompare(String(b.sectionId)))
 if (queue.length > MAX) {
+  for (const f of queue.slice(MAX)) if (LISTS.includes(f.sectionId)) out.overCap.push(`Section ${f.sectionId}: ${f.claim}`)
   for (const f of queue.slice(MAX)) out.dropped.push({ angle: f.angle, sectionId: f.sectionId, claim: f.claim, why: `over the ${MAX}-finding cap for one cycle (lowest confidence first) - carry to the next run` })
   log(`cap: ${queue.length - MAX} findings over the ${MAX}-finding cap are listed in dropped[], not silently lost`)
   queue = queue.slice(0, MAX)
@@ -496,14 +510,20 @@ out.finish = lastJson(fin.stdout) || { ok: false, error: `finish did not run (ex
 
 out.attendedChecks = ['Read the Ministry of Health Facebook page by hand - no automation can (Raj, 2026-08-25)']
   .concat(out.blockedSources.map((b) => `Blocked source${b.angle ? ' (' + b.angle + ')' : ''}: ${b.url} - ${b.reason}`))
+  .concat(out.removals.map((r) => `Take off the page, or keep? Section ${r.sectionId}: ${String(r.line).slice(0, 160)} - ${r.why}`))
+  .concat(out.overCap.map((x) => `Not reached in this run (run again with angles videos and people, and force: true): ${x}`))
 out.publishBlockers = []
 if (out.aborted) out.publishBlockers.push(`ABORTED: ${out.aborted}`)
 if (!out.finish.ok) out.publishBlockers.push('finish did not come back clean - read out.finish (untraced, cumulative, open, clean, facts, live)')
 // The cycle's commits as git and refresh-change.js record them must be exactly the ones this run committed.
-const finIds = (out.finish.committed || []).map((x) => x.finding).filter(Boolean).sort().join(',')
+// A second run on the same day resumes the cycle, so the commits of the earlier run are expected and left out.
+const earlier = new Set((start.findingsSoFar || []).map(String))
+const finIds = (out.finish.committed || []).map((x) => x.finding).filter((id) => id && !earlier.has(String(id))).sort().join(',')
 const runIds = out.committed.map((x) => x.id).sort().join(',')
 if (finIds !== runIds) out.publishBlockers.push(`the cycle's commits (${finIds || 'none'}) are not the ones this run committed (${runIds || 'none'}) - inspect git log before publishing`)
 if (out.blockedSources.length) out.publishBlockers.push(`${out.blockedSources.length} blocked source(s) need a human in a browser before publishing (Raj's rule: stop, never skip)`)
+if (out.removals.length) out.publishBlockers.push(`${out.removals.length} line(s) may have to come off the page - a person decides each one`)
+if (out.overCap.length) out.publishBlockers.push(`${out.overCap.length} change(s) to the videos or people lists did not fit in this run - run those two angles again, with force: true`)
 out.publishReady = out.publishBlockers.length === 0
 out.next = [
   `Review every committed change: git -C ${ROOT} log -p ${String(out.startHead).slice(0, 12)}..HEAD -- content`,

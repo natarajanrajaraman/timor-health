@@ -42,6 +42,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
+const videos = require('./videos');
 
 const ROOT = path.join(__dirname, '..');
 const META = path.join(ROOT, 'content', '_meta.json');
@@ -315,6 +316,8 @@ function buildBrief(meta, verdict, results) {
     L.push('```');
     L.push('');
   }
+  for (const l of videos.briefLines(ymd(today()))) L.push(l);
+  L.push('');
   L.push('## Archive');
   L.push('```');
   L.push((results.archive && results.archive.out ? results.archive.out : 'archive step not run').trim());
@@ -540,6 +543,7 @@ function selfTest() {
   const brief = buildBrief(meta('2026-08-25'), assess(meta('2026-08-25'), {}, at('2026-11-12')), { submissions: { ok: true, list: [], total: 0 } });
   t('brief: carries the paste-ready Workflow launch line', brief.includes(`Run the Workflow at ${WORKFLOW}`) && brief.includes('"cycle": "today"'));
   t('brief: carries the new-submissions section', /## New reader submissions/.test(brief));
+  t('brief: says how many of the recent videos need replacing', /## Recent videos \(Section 5c\)\n\d+ listed, \d+ to replace/.test(brief));
   t('brief: no stale .openclaw path survives', !/\.openclaw/.test(brief));
   t('the Workflow and SOP the brief points at exist', fs.existsSync(WORKFLOW) && fs.existsSync(SOP));
 

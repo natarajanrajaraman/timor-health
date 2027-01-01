@@ -67,13 +67,20 @@ why. Ask the session (this is the line in the brief):
 > with args {"cycle": "today"} - follow C:\Users\natar\Agents\projects\tl-health-scan\SOP-quarterly-refresh.md.
 
 Optional args: `force` (start although no refresh is due), `angles` (a subset of `moh`, `who`, `data`,
-`partners`, `suggestions`, `library`, `news`), `maxFindings` (default 30), `noLive`.
-Cost: 7 researchers, then ~6 agents per finding (writer, gate, 3 refuters, commit or stash); watch with
+`partners`, `suggestions`, `library`, `news`, `videos`, `people`), `maxFindings` (default 30), `noLive`.
+Cost: 9 researchers, then ~6 agents per finding (writer, gate, 3 refuters, commit or stash); watch with
 `/workflows`. *Done when* the Workflow returns with `status: "complete"`. On `aborted`, stop and read
 `out.aborted` — a refused change could not be stashed, so it may still be in the tree. Run `git status`, then stash or
 discard it **before anything else**: `publish.js` stages `content/` and would otherwise push it.
 
 ### 5. Review what it did
+
+**Recent videos (Section 5c) are renewed every time** (Raj, 2027-01-01): `node scripts/videos.js` must show only `ok`, and
+`node scripts/videos.js --verify` must end with `0 problem(s)`. **People (Section 14) go stale fastest:** read each changed row against its source, and keep
+it to name, public position and link. A person who asks to come off goes into `data/suppression.json`; the build then refuses that name anywhere, whatever the accents
+and capitals. Add one entry per spelling if sources spell the name differently. **`removals`** in the returned object are lines no researcher could
+confirm or replace: decide each one by hand. When many videos are due, run the seven other angles first, then the two lists on their own
+(`angles: ["videos", "people"]`, `force: true`). Never the lists first: the first commit moves the edition date, and the other researchers look only for what changed after it.
 
 **Check the style as well as the facts** (Raj, 2026-12-31; `README.md` § How the page is written): one plain figure in the text,
 caveats in collapsed notes, official documents linked, services and performance ahead of financing.
@@ -84,7 +91,7 @@ From the returned object and the repo:
   refuter verdicts in the message and a `Refresh-Finding:` trailer.
 - **Refused:** `git stash list` (subjects say `REFUSED` and give the reason); the diff and the gate record are in
   `state\refresh-<cycle>\changes\<finding>.REFUSED.patch` and `<finding>.json`.
-- **dropped** (no quote, unverified, duplicate, over the cap), **skipped** (the writer could not apply it),
+- **removals**, **overCap** (Sections 5c and 14; both block publishing until settled), **dropped** (no quote, unverified, duplicate, over the cap), **skipped** (the writer could not apply it),
   **tetunCarried**, **blockedSources**.
 - **finish:** `clean`, `untraced` (must be empty), `factsOk`, and `live` — whether the live page is the edition
   the cycle started from.

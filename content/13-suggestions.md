@@ -5,7 +5,7 @@ If you know something this page does not, or it is wrong about you, tell us. You
 Especially welcome:
 
 - **An organisation missing from Section 8**, or one listed that has closed, merged or changed its work.
-- **A contact detail that is wrong**, or a request **not to be listed** — always honoured.
+- **A name, position or contact detail that is wrong**, or a request **not to be listed** — always honoured.
 - **A document or dataset** that should be in the source list, particularly anything published only in
   **Tetun, Portuguese or Indonesian**.
 - **A correction to a figure**, ideally with the source you would use instead.

@@ -5,7 +5,7 @@
 
 **A dead website here does not mean a dead organisation.** Many are active only on Facebook.
 
-If you are listed and something is wrong, or you would rather not be listed, use the form in Section 13.
+Section 14 names the people who lead many of these organisations. If you are listed and something is wrong, or you would rather not be listed, use the form in Section 13.
 
 :::note Web addresses that mislead
 - `casavida.org` is a parked domain. Casa Vida is at `casavidatimorleste.org`.
@@ -50,6 +50,8 @@ Recent: launched a TB programme in Dili and published a Biannual Report 2024–2
 
 ## Maluk Timor
 
+*Disclosure: the person who maintains this page used to be involved with this organisation (see the end of this section).*
+
 **A large health NGO that supports primary care and trains health workers.** A non-religious not-for-profit with **two entities** — *Associação Maluk Timor* (Timorese board) and
 **Maluk Timor Australia** — working to advance primary health care.
 
@@ -68,6 +70,8 @@ Publishes **annual reports**, including a 2025 Annual Impact Report.
 Australian postal address: Level 14, 60 Martin Place, Sydney 2000
 
 ## SABEH — *Saúde Ba Ema Hotu* ("Healthcare For All")
+
+*Disclosure: the person who maintains this page is involved with this organisation (see the end of this section).*
 
 **The first health volunteer organisation to provide family and community palliative care in
 Timor-Leste**, and the only provider identified here.
@@ -198,7 +202,12 @@ No website or contact was found. [facebook.com/EstrelaPlus](https://www.facebook
 
 # Other organisations
 
-- **Klibur Domin** — [kliburdomin.tl](https://kliburdomin.tl/)
+- **Bairo Pite Clinic** — a community clinic in Dili, run by a Timorese foundation. It was [active in October 2026](https://tatoli.tl/2026/10/16/klinika-bairru-pite-husu-inan-aman-atu-prepara-aihan-nutritivu-ba-oan-sira/).
+- **Klibur Domin** — inpatient and TB care, and a free dental clinic. [kliburdomin.tl](https://kliburdomin.tl/)
+- **The Leprosy Mission** — [country page](https://www.leprosymission.org/tlm-in-your-country/timor-leste)
+- **World Vision Timor-Leste** — an international NGO working with rural communities, [active in Covalima in 2026](https://www.eeas.europa.eu/delegations/timor-leste/eu-ambassador-visits-covalima-witness-impact-power-and-earth-projects_en).
+- **Balibó Dental Clinic** and **Timor-Leste Dental Program** — dental care in the districts (Section 5).
+- **Professional associations** — AMTL (doctors), APTL (midwives) and ADETIL (dentists). Section 14 names their leaders where a public source does.
 - **HIAM Health** — [hiamhealth.org](https://hiamhealth.org/)
 - **Marie Stopes Timor-Leste** — [mariestopes.tl](https://www.mariestopes.tl/). An MSI affiliate rather
   than a local NGO, but a major sexual and reproductive health provider that **supports public
@@ -286,6 +295,11 @@ Only organisations' own published contacts are given.
 
 # Conflict of interest
 
-**The person who maintains this page is involved with Equitech Collective**, which is listed above. It is included because it works with
-SABEH, the Ministry of Health and WHO on primary care in Timor-Leste. Its entry says only what the organisation publishes about itself and
-does not judge its quality or reach. If it reads as promotional, please say so in Section 13.
+**The person who maintains this page has ties to three organisations listed above:**
+
+- **Equitech Collective:** is involved with it.
+- **SABEH:** is involved with it.
+- **Maluk Timor:** used to be involved with it.
+
+They are included because they work on primary care in Timor-Leste. Their entries say only what the organisations publish about themselves and
+do not judge their quality or reach. If one reads as promotional, please say so in Section 13.

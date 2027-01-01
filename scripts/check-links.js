@@ -50,6 +50,8 @@ const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
 
+const { pageStatus } = require('./videos.js');
+
 const ROOT = path.join(__dirname, '..');
 const CONTENT = path.join(ROOT, 'content');
 const DATA = path.join(ROOT, 'data');
@@ -275,6 +277,20 @@ function openDriveFile(url, res) {
   return title ? title[1].trim() : null;
 }
 
+/**
+ * A YouTube video page: YouTube answers 200 for a video that was deleted or never existed, and the visible
+ * text is a script shell. The page's own data says which, and carries the title, date and description, which
+ * are what gets fingerprinted. null = not a video page; { blocked } = a person must look.
+ */
+function youtubeVideo(url, res) {
+  if (!/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(url)) return null;
+  let s;
+  try { s = pageStatus(res.body); } catch (e) { return { blocked: e.message }; }
+  if (s.status === 'ERROR') return { dead: `YouTube: ${s.reason || 'video unavailable'}` };
+  if (s.status !== 'OK' || !s.text) return { blocked: `YouTube: ${s.status} ${s.reason}`.trim() };
+  return { text: s.text };
+}
+
 function classify(url, res, baseEntry) {
   if (!res || res.status === 0) {
     const err = res && res.error ? res.error : 'no response';
@@ -300,7 +316,9 @@ function classify(url, res, baseEntry) {
   }
   const suspect = res.isBinary ? null : looksSuspect(res.body);
   const driveFile = res.isBinary ? null : openDriveFile(url, res);
-  const fp = fingerprint(driveFile || res.body);
+  const video = res.isBinary ? null : youtubeVideo(url, res);
+  if (video && !video.text) return { url, status: res.status, state: video.dead ? 'dead' : 'blocked', detail: video.dead || video.blocked };
+  const fp = fingerprint(driveFile || (video ? video.text : res.body));
 
   /**
    * A 2xx page whose READABLE TEXT is near-empty is a login wall or a JS-only shell, not a
@@ -313,7 +331,7 @@ function classify(url, res, baseEntry) {
    * Byte length cannot catch this - the Facebook shell is ~500KB of script around 21 characters -
    * which is why the threshold is on stripped text, after fingerprint() has done the stripping.
    */
-  if (!res.isBinary && !suspect && !driveFile) {
+  if (!res.isBinary && !suspect && !driveFile && !video) {
     const nearEmpty = fp.textLength < MIN_TEXT_CHARS;
     const shell = res.bytes > SHELL_BYTES && fp.textLength < SHELL_TEXT_CHARS;
     if (nearEmpty || shell) {
@@ -576,6 +594,18 @@ function selfTest() {
       classify(U, D('Google Drive'), null).state === 'blocked');
     t('...a missing file is dead, and the rule applies to Drive only', classify(U, D('Page not found', U, { status: 404 }), null).state === 'dead' &&
       classify('https://x.example/a', D('Plan 2030.pdf - Google Drive'), null).state === 'blocked');
+  }
+  {
+    const U = 'https://www.youtube.com/watch?v=aaaaaaaaaaa';
+    const Y = (o) => ({ status: 200, bytes: 900000, isBinary: false, finalUrl: U, body: '<script>var ytInitialPlayerResponse = ' + JSON.stringify(o) + ';</script>' });
+    const live = (title) => Y({ playabilityStatus: { status: 'OK' }, videoDetails: { title, author: 'RTTL', shortDescription: 'D' } });
+    const first = classify(U, live('A clinic opens'), null);
+    const base = { fingerprint: first.fingerprint, textLength: first.textLength, recordedOn: '2027-01-01' };
+    t('a public YouTube video is verified by its title and description, not reported blocked', first.state === 'new' && !first.nameOnly);
+    t('...unchanged is ok, a new title is changed', classify(U, live('A clinic opens'), base).state === 'ok' && classify(U, live('Other'), base).state === 'changed');
+    t('...a deleted video is DEAD although YouTube answers 200', classify(U, Y({ playabilityStatus: { status: 'ERROR', reason: 'Video unavailable' } }), base).state === 'dead');
+    t('...a sign-in demand or a page without data is BLOCKED, never ok', classify(U, Y({ playabilityStatus: { status: 'LOGIN_REQUIRED' }, videoDetails: { title: 'T', author: 'C', shortDescription: 'D' } }), base).state === 'blocked' &&
+      classify(U, { status: 200, bytes: 900000, isBinary: false, finalUrl: U, body: '<p>' + 'consent '.repeat(400) + '</p>' }, base).state === 'blocked');
   }
   t('HTTP 500 is still dead (blocked did not swallow real failures)',
     classify('u', { status: 500, bytes: 5000, body: 'x', isBinary: false }, null).state === 'dead');

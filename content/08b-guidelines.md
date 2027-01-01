@@ -1,11 +1,11 @@
 # Start with the shared library
 
-**[Health Timor-SG Resources](https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft)** is a Google Drive library that anyone can open. It holds about a hundred
+**[Health Timor-SG Resources](https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft)** is a Google Drive library that anyone can open. It holds about 165
 files, sorted by topic: national guidelines, the Ministry's partnership manuals, teaching materials, health talks, medication lists and published
 research. It is kept by the people behind the TL-SG Health Collective.
 
 :::note About the library
-It is linked with its owner's permission and was last inventoried on 28 August 2026. Files can change, and being in the library does
+It is linked with its owner's permission and was last inventoried on 1 January 2027. Files can change, and being in the library does
 not mean the Ministry endorses a document. If you know of a national guideline that is missing here, tell us in Section 13.
 :::
 

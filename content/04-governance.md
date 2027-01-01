@@ -6,8 +6,9 @@ programmes. Its legal basis is the
 
 - **Minister of Health:** dr. Élia A. A. dos Reis Amaral, SH
 - **Vice-Minister for Institutional Health Strengthening:** Sr. José dos Reis Magno, Lic.SP.MM
+- **Vice-Minister for Hospital Operationalisation:** Dr Flávio Brandão
 
-*Office-holders as shown on the Ministry's Facebook page in August 2026.*
+*Checked against news reports of September to December 2026. Section 14 names the directors-general, national directors, hospital directors and municipal directors.*
 
 **At national level**, Directors-General lead Corporate Services, Hospital Services and Primary Health Care. There is also a policy and planning
 cabinet and a National Health Inspector. National directorates cover human resources, pharmacy and medicines, maternal and child
@@ -27,10 +28,13 @@ These sit outside the Ministry's line structure, and partners often deal with th
 | **SNAEM, I.P.** | National ambulance and medical emergency service |
 | **INSP-TL**, Instituto Nacional de Saúde Pública de Timor-Leste | National Institute of Public Health: training, research, national laboratory, health data |
 
+{{photo:vaccine-boxes}}
+
 # Before you start work: the steps
 
-**These steps are for organisations running programmes. For a short clinical visit, ask the partnership department and your host hospital which approvals and
-professional registrations you need.** The manual does not say.
+**These steps are for organisations running programmes. For a short clinical visit**, follow the [step-by-step clearance guide for visiting medical teams](https://sites.google.com/view/tlsghealth/mds-clearance-process)
+kept by the TL-SG Health Collective, and ask the partnership department and your host hospital which approvals and
+professional registrations you need. The guide is written for teams running free clinics, and the Ministry's manual does not cover short visits.
 
 The steps come from the Ministry's own [Partnership Manual](https://drive.google.com/file/d/1iaBFMu0xZHt3sWb0o5tu4kI3TtE4Z9zm/view) (July 2022), unless another source is given.
 

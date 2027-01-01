@@ -24,7 +24,7 @@
     "$comment": "named=false since 2026-12-29: Raj decided the page is presented as a machine-generated summary without human review, with every source given so it can be checked. build.js then states that in the header, the banner, every section stamp and llms.txt, and names nobody. His last review was 2026-08-25 (the lastReviewedByHuman dates are in git history). To go back to a reviewed document, set named=true AND a real lastReviewedByHuman date."
   },
   "lastReviewedByHuman": null,
-  "lastUpdatedByAI": "2026-12-31",
+  "lastUpdatedByAI": "2027-01-01",
   "refresh": {
     "cadenceDays": 90,
     "stalenessWarnDays": 120,
@@ -57,7 +57,7 @@
       "file": "00-header.md",
       "title": "About this page",
       "required": true,
-      "lastUpdatedByAI": "2026-12-31",
+      "lastUpdatedByAI": "2027-01-01",
       "lastReviewedByHuman": null
     },
     {
@@ -65,7 +65,7 @@
       "file": "01-executive-summary.md",
       "title": "Executive summary",
       "required": true,
-      "lastUpdatedByAI": "2026-12-31",
+      "lastUpdatedByAI": "2027-01-01",
       "lastReviewedByHuman": null
     },
     {
@@ -90,7 +90,7 @@
       "file": "03-health-status.md",
       "title": "Health status",
       "required": true,
-      "lastUpdatedByAI": "2026-12-31",
+      "lastUpdatedByAI": "2027-01-01",
       "lastReviewedByHuman": null
     },
     {
@@ -98,7 +98,7 @@
       "file": "04-governance.md",
       "title": "Governance",
       "required": true,
-      "lastUpdatedByAI": "2026-12-31",
+      "lastUpdatedByAI": "2027-01-01",
       "lastReviewedByHuman": null
     },
     {
@@ -106,7 +106,7 @@
       "file": "05-service-delivery.md",
       "title": "How health services are organised and delivered",
       "required": true,
-      "lastUpdatedByAI": "2026-12-31",
+      "lastUpdatedByAI": "2027-01-01",
       "lastReviewedByHuman": null
     },
     {
@@ -118,11 +118,19 @@
       "lastReviewedByHuman": null
     },
     {
+      "id": "05c",
+      "file": "05c-videos.md",
+      "title": "Recent videos from the health sector",
+      "required": true,
+      "lastUpdatedByAI": "2027-01-01",
+      "lastReviewedByHuman": null
+    },
+    {
       "id": "06",
       "file": "06-workforce-education.md",
       "title": "Workforce and training",
       "required": true,
-      "lastUpdatedByAI": "2026-12-31",
+      "lastUpdatedByAI": "2027-01-01",
       "lastReviewedByHuman": null
     },
     {
@@ -138,7 +146,7 @@
       "file": "08-actor-map.md",
       "title": "Who is doing what",
       "required": true,
-      "lastUpdatedByAI": "2026-12-31",
+      "lastUpdatedByAI": "2027-01-01",
       "lastReviewedByHuman": null
     },
     {
@@ -146,7 +154,7 @@
       "file": "08b-guidelines.md",
       "title": "National guidelines, policies and key documents",
       "required": true,
-      "lastUpdatedByAI": "2026-12-31",
+      "lastUpdatedByAI": "2027-01-01",
       "lastReviewedByHuman": null
     },
     {
@@ -162,7 +170,7 @@
       "file": "11-limitations.md",
       "title": "Limitations",
       "required": true,
-      "lastUpdatedByAI": "2026-12-31",
+      "lastUpdatedByAI": "2027-01-01",
       "lastReviewedByHuman": null
     },
     {
@@ -170,7 +178,7 @@
       "file": "12-changelog.md",
       "title": "What has changed",
       "required": true,
-      "lastUpdatedByAI": "2026-12-31",
+      "lastUpdatedByAI": "2027-01-01",
       "lastReviewedByHuman": null
     },
     {
@@ -178,7 +186,15 @@
       "file": "13-suggestions.md",
       "title": "Suggest an addition or correction",
       "required": true,
-      "lastUpdatedByAI": "2026-12-31",
+      "lastUpdatedByAI": "2027-01-01",
+      "lastReviewedByHuman": null
+    },
+    {
+      "id": "14",
+      "file": "14-people.md",
+      "title": "People and organisations in the health sector",
+      "required": true,
+      "lastUpdatedByAI": "2027-01-01",
       "lastReviewedByHuman": null
     }
   ],

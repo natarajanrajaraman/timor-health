@@ -7,6 +7,12 @@ and was **certified malaria-free by WHO** in July 2025.
 The operative plan is the **National Health Sector Strategic Plan II (2020–2030)**. The best single description of the
 system is the **WHO Country Cooperation Strategy 2026–2030**.
 
+**Timorese professionals already run this system**, from the Ministry and the national hospital to the village health post. The country trains more than 800
+health workers a year, and in 2026 the Ministry [announced recruitment for 1,630 permanent posts](https://tatoli.tl/2026/12/30/kaleidoskopiu-2026-ms-rekruta-profisional-saude-1-630-koloka-ba-fasilidade-saude-iha-tl/).
+Visitors join work that is already under way. Section 14 lists who leads it, and Section 5c has recent videos.
+
+{{photo:maubisse-testing}}
+
 **Published policy and daily practice often differ here.** Check with a local contact which rules and services apply where you will
 work.
 
@@ -48,7 +54,7 @@ overcrowded. (Section 5b)
 nurses and midwives per 10,000 people, but more of them are in towns, and few specialists are trained at home. (Section 6)
 
 **10. Government pays for most care.** It covers 83% of health spending and households 15%. There is no social health insurance, so
-do not plan on patient fees or insurance payments. (Section 7)
+do not plan on patient fees or insurance payments. Private clinics, pharmacies and one private hospital are mostly in Dili. (Section 5, Section 7)
 
 **Before you start work**
 
@@ -58,7 +64,7 @@ Training and research also go through INSP-TL, the National Institute of Public 
 **12. The Ministry's working public channel is Facebook:
 [facebook.com/MinisteriodaSaudeTL](https://www.facebook.com/MinisteriodaSaudeTL).** Its website is down. National plans and guidelines
 do exist online but are hard to find, so they are linked in Section 8b. Many are also in the shared library
-**[Health Timor-SG Resources](https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft)**. Section 8 lists who is already working in health.
+**[Health Timor-SG Resources](https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft)**. Section 8 lists the organisations already working in health, and Section 14 the people who lead them.
 
 # What this page does not do
 

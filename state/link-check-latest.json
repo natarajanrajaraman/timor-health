@@ -1,14 +1,14 @@
 {
-  "checkedOn": "2026-12-31",
-  "total": 147,
+  "checkedOn": "2027-01-01",
+  "total": 244,
   "counts": {
-    "ok": 27,
-    "changed": 17,
+    "ok": 25,
+    "changed": 18,
     "dead": 0,
-    "blocked": 14,
+    "blocked": 15,
     "unreachable": 1,
     "suspect": 0,
-    "new": 88
+    "new": 185
   },
   "results": [
     {
@@ -142,6 +142,18 @@
       "citedIn": [
         "08b-guidelines.md",
         "documents.json"
+      ]
+    },
+    {
+      "url": "https://apps.ms.gov.tl/dnfm/docs/doc/FARMACIA.xlsx",
+      "status": 200,
+      "finalUrl": "https://apps.ms.gov.tl/dnfm/docs/doc/FARMACIA.xlsx",
+      "fingerprint": "6e5ef0f5baacb1e6165fad46aef757ac",
+      "textLength": 15505,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05-service-delivery.md"
       ]
     },
     {
@@ -443,9 +455,21 @@
       ]
     },
     {
+      "url": "https://balibohouse.com/our-work/balibo-dental-clinic/",
+      "status": 200,
+      "finalUrl": "https://balibohouse.com/our-work/balibo-dental-clinic/",
+      "fingerprint": "94c2b30f76fa6349cd35d5c935209cbd",
+      "textLength": 2211,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05-service-delivery.md"
+      ]
+    },
+    {
       "url": "https://budgettransparency.gov.tl",
       "status": 200,
-      "finalUrl": "https://budgettransparency.gov.tl/public/index;jsessionid=5967F87CFAB9FD138671B35DC5EE8051",
+      "finalUrl": "https://budgettransparency.gov.tl/public/index;jsessionid=A2377D05E96E65DBEB49394581C150E9",
       "fingerprint": "3a16bd6e4a97af6d2d59d2033ccad407",
       "textLength": 289,
       "state": "changed",
@@ -459,10 +483,10 @@
       "url": "https://casavidatimorleste.org/",
       "status": 200,
       "finalUrl": "https://casavidatimorleste.org/",
-      "fingerprint": "3403a8a26809ea3253ee8fa1785d9f5d",
-      "textLength": 4815,
+      "fingerprint": "78c004d290dcdd8a9812c03fd7b7a46a",
+      "textLength": 4812,
       "state": "changed",
-      "detail": "content changed since 2026-09-02 (text 5195 -> 4815, -380)",
+      "detail": "content changed since 2026-09-02 (text 5195 -> 4812, -383)",
       "sample": "casa vida timor-leste | safe shelter gbv support in dili casa vida timor-leste about us ▼ about casa vida founded in 2008, casa vida has spent 18 years in timor-leste protecting women and children. we provide holistic, trauma-informed shelter and family-based care, creating paths toward dignity, fam",
       "citedIn": [
         "08-actor-map.md"
@@ -472,7 +496,7 @@
       "url": "https://catalpa.io",
       "status": 200,
       "finalUrl": "https://catalpa.io/",
-      "fingerprint": "93ffaf72d7a8346fc6c73a6c8985edbd",
+      "fingerprint": "28f82ef3f3b70c635d4fdf33fc5a700f",
       "textLength": 4880,
       "state": "changed",
       "detail": "content changed since 2026-09-02 (text 4880 -> 4880, +0)",
@@ -485,12 +509,25 @@
       "url": "https://catalpa.io/contact/",
       "status": 200,
       "finalUrl": "https://catalpa.io/contact/",
-      "fingerprint": "8bd9c9b03fa7a48360a13e7082e214f0",
+      "fingerprint": "b3f274d60dad573f02da6ba005521cee",
       "textLength": 935,
-      "state": "ok",
-      "detail": "unchanged since 2026-09-02",
+      "state": "changed",
+      "detail": "content changed since 2026-09-02 (text 935 -> 935, +0)",
+      "sample": "contact | catalpa international menu close what we do about process services our work projects products workplace people careers content publications blog contact say hello whether you’d like to discuss a project, partnership, or exchange ideas, we’d love to hear from you. send us your message below",
       "citedIn": [
         "08-actor-map.md"
+      ]
+    },
+    {
+      "url": "https://cdn.who.int/media/docs/default-source/country-profiles/oral-health/oral-health-tls-2022-country-profile.pdf",
+      "status": 200,
+      "finalUrl": "https://cdn.who.int/media/docs/default-source/country-profiles/oral-health/oral-health-tls-2022-country-profile.pdf",
+      "fingerprint": "44efcc83776d883ab9dd6faf9b793416",
+      "textLength": 349528,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05-service-delivery.md"
       ]
     },
     {
@@ -531,6 +568,30 @@
       ]
     },
     {
+      "url": "https://commons.wikimedia.org/wiki/File:2020-03-21_Amaral_announce_first_Corona_case.jpg",
+      "status": 200,
+      "finalUrl": "https://commons.wikimedia.org/wiki/File:2020-03-21_Amaral_announce_first_Corona_case.jpg",
+      "fingerprint": "f2212ed28919294a8c54ab0903461659",
+      "textLength": 5470,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "photos.json"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:2020-05-14_Test_for_COVID-19_in_East_Timor_2.jpg",
+      "status": 200,
+      "finalUrl": "https://commons.wikimedia.org/wiki/File:2020-05-14_Test_for_COVID-19_in_East_Timor_2.jpg",
+      "fingerprint": "d94c08c0cb766047f7a0fa93ac37fcff",
+      "textLength": 5020,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "photos.json"
+      ]
+    },
+    {
       "url": "https://commons.wikimedia.org/wiki/File:MaubaraCentroSa%C3%BAde.jpg",
       "status": 200,
       "finalUrl": "https://commons.wikimedia.org/wiki/File:MaubaraCentroSa%C3%BAde.jpg",
@@ -543,11 +604,35 @@
       ]
     },
     {
+      "url": "https://commons.wikimedia.org/wiki/File:Moskitobek%C3%A4mpfung_in_Osttimor_2019-02-21.jpg",
+      "status": 200,
+      "finalUrl": "https://commons.wikimedia.org/wiki/File:Moskitobek%C3%A4mpfung_in_Osttimor_2019-02-21.jpg",
+      "fingerprint": "af46983af3433df79a7aad020d9a9a03",
+      "textLength": 5642,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "photos.json"
+      ]
+    },
+    {
       "url": "https://commons.wikimedia.org/wiki/File:Mountains_seen_from_Mt._Ramelau_at_dawn_(6785007500).jpg",
       "status": 200,
       "finalUrl": "https://commons.wikimedia.org/wiki/File:Mountains_seen_from_Mt._Ramelau_at_dawn_(6785007500).jpg",
       "fingerprint": "4772fef63d74c7242f4ba9352710926c",
       "textLength": 6081,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "photos.json"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Pacific_Partnership_2026_conducts_dental_health_engagement_at_University_of_Dili_dental_clinic_(9884716).jpg",
+      "status": 200,
+      "finalUrl": "https://commons.wikimedia.org/wiki/File:Pacific_Partnership_2026_conducts_dental_health_engagement_at_University_of_Dili_dental_clinic_(9884716).jpg",
+      "fingerprint": "2736064d080eca9bb027c6098d337b8b",
+      "textLength": 10969,
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
@@ -572,6 +657,30 @@
       "finalUrl": "https://commons.wikimedia.org/wiki/File:Pacific_Partnership_2026_medical_professionals_visit_Hospital_Nacional_Guido_Valadres_in_Timor-Leste_(9879107).jpg",
       "fingerprint": "cb59bc65f75e34deb1ccc17923718b60",
       "textLength": 10025,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "photos.json"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_United_States_Delivers_COVID-19_Vaccine_Doses_to_Timor-Leste_(51882897169).jpg",
+      "status": 200,
+      "finalUrl": "https://commons.wikimedia.org/wiki/File:The_United_States_Delivers_COVID-19_Vaccine_Doses_to_Timor-Leste_(51882897169).jpg",
+      "fingerprint": "54a3ca01a3d58ace473575c021dca17f",
+      "textLength": 4415,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "photos.json"
+      ]
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by-nc/2.0/",
+      "status": 200,
+      "finalUrl": "https://creativecommons.org/licenses/by-nc/2.0/",
+      "fingerprint": "f3b2ba397e360e8be4c592941de1fec5",
+      "textLength": 4759,
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
@@ -664,9 +773,22 @@
       "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
         "03-health-status.md",
+        "05-service-delivery.md",
         "05b-performance-gaps.md",
         "10-sources-method.md",
         "documents.json"
+      ]
+    },
+    {
+      "url": "https://doctor.tl/laboratories",
+      "status": 200,
+      "finalUrl": "https://doctor.tl/laboratories",
+      "fingerprint": "ac6f3339564e21d3de51b55a0aa4f462",
+      "textLength": 7016,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05-service-delivery.md"
       ]
     },
     {
@@ -695,8 +817,8 @@
       "url": "https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft",
       "status": 200,
       "finalUrl": "https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft",
-      "fingerprint": "83b245192346181f2c80632372ce6dd0",
-      "textLength": 1141,
+      "fingerprint": "ede6d72ec983a9c79a9d922c89bfa6f0",
+      "textLength": 1186,
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
@@ -1120,8 +1242,80 @@
       "url": "https://en.tatoli.tl/?p=13447",
       "status": 200,
       "finalUrl": "https://en.tatoli.tl/2021/09/29/mohs-health-in-the-familyprogram-now-covers-238-767-of-the-households/14/",
-      "fingerprint": "6b7cc69e7d639e64bcaba5b9779873db",
-      "textLength": 8314,
+      "fingerprint": "2d95a7fa4617c1fa6ddfcd7978541f4c",
+      "textLength": 8264,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05-service-delivery.md"
+      ]
+    },
+    {
+      "url": "https://en.tatoli.tl/2026/03/24/uct-sees-mbbs-collaboration-with-india-strengthening-medical-education-in-timor-leste/13/",
+      "status": 200,
+      "finalUrl": "https://en.tatoli.tl/2026/03/24/uct-sees-mbbs-collaboration-with-india-strengthening-medical-education-in-timor-leste/13/",
+      "fingerprint": "88208d2667fea5be527165c9ebc17cf1",
+      "textLength": 9059,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://en.tatoli.tl/2026/09/30/timor-leste-and-cuba-extend-cooperation-agreement-in-the-health-sector/15/",
+      "status": 200,
+      "finalUrl": "https://en.tatoli.tl/2026/09/30/timor-leste-and-cuba-extend-cooperation-agreement-in-the-health-sector/15/",
+      "fingerprint": "4c25c64c616871d7f0e28e7216567b3f",
+      "textLength": 8075,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://en.tatoli.tl/2026/10/29/timor-leste-undp-and-eu-discuss-digital-transformation-priorities/16/",
+      "status": 200,
+      "finalUrl": "https://en.tatoli.tl/2026/10/29/timor-leste-undp-and-eu-discuss-digital-transformation-priorities/16/",
+      "fingerprint": "5b6757763da772732c1610398f7fe62f",
+      "textLength": 6915,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://en.tatoli.tl/2026/11/20/timor-leste-seizes-historic-future-launch-of-the-2026-state-of-world-population-report-empowers-a-new-generation/17/",
+      "status": 200,
+      "finalUrl": "https://en.tatoli.tl/2026/11/20/timor-leste-seizes-historic-future-launch-of-the-2026-state-of-world-population-report-empowers-a-new-generation/17/",
+      "fingerprint": "69e05133532ff98cb7696c43cdebf264",
+      "textLength": 9499,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://en.tatoli.tl/2026/12/10/u-s-and-timor-leste-advance-emergency-communications-and-higher-education-cooperation-under-rhode-island-state-partnership-program/16/",
+      "status": 200,
+      "finalUrl": "https://en.tatoli.tl/2026/12/10/u-s-and-timor-leste-advance-emergency-communications-and-higher-education-cooperation-under-rhode-island-state-partnership-program/16/",
+      "fingerprint": "9a452670d5a109cde78f6ae5c0465045",
+      "textLength": 7964,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://extranet.who.int/ncdccs/Data/TLS_B8_Timor-Leste%20Strategic%20Plan%20for%20Oral%20Health%202015-2020%20final%20draft.pdf",
+      "status": 200,
+      "finalUrl": "https://extranet.who.int/ncdccs/Data/TLS_B8_Timor-Leste%20Strategic%20Plan%20for%20Oral%20Health%202015-2020%20final%20draft.pdf",
+      "fingerprint": "eb22df3e3be3cfd8882f21910069c612",
+      "textLength": 349528,
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
@@ -1146,13 +1340,25 @@
       "url": "https://fongtil.org.tl/",
       "status": 200,
       "finalUrl": "https://fongtil.org.tl/",
-      "fingerprint": "701f7775b9139e425b44dcef931e18be",
-      "textLength": 10399,
+      "fingerprint": "4e00d64e5a24d1e5c4693de9ae0841e4",
+      "textLength": 10390,
       "state": "changed",
-      "detail": "content changed since 2026-09-02 (text 10732 -> 10399, -333)",
+      "detail": "content changed since 2026-09-02 (text 10732 -> 10390, -342)",
       "sample": "fongtil &#8211; forum ong timor &#8211; leste &#8211; just another wordpress site skip to content fongtil &#8211; forum ong timor &#8211; leste just another wordpress site baranda nutisias ami ne’e se? mandatu membro ong ong lokal | ong nasional ong internasional renas plataforma akuntabilidade sosi",
       "citedIn": [
         "08-actor-map.md"
+      ]
+    },
+    {
+      "url": "https://fongtil.org.tl/asina-kontratu-servisu-ba-diretor-ezekutivu-fongtil-periodu-2026-2031/",
+      "status": 200,
+      "finalUrl": "https://fongtil.org.tl/asina-kontratu-servisu-ba-diretor-ezekutivu-fongtil-periodu-2026-2031/",
+      "fingerprint": "f8434854b9ec89d64c8239ca27240302",
+      "textLength": 4089,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
       ]
     },
     {
@@ -1171,7 +1377,7 @@
       "url": "https://ghoapi.azureedge.net/api/GHED_CHE_pc_US_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27",
       "status": 200,
       "finalUrl": "https://ghoapi.azureedge.net/api/GHED_CHE_pc_US_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27",
-      "fingerprint": "a32becb618458a9c29e56f7a6bbb6a4d",
+      "fingerprint": "d1ae5919929ff95ac8cdb66f5c06b59f",
       "textLength": 12776,
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
@@ -1183,7 +1389,7 @@
       "url": "https://ghoapi.azureedge.net/api/GHED_CHEGDP_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27",
       "status": 200,
       "finalUrl": "https://ghoapi.azureedge.net/api/GHED_CHEGDP_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27",
-      "fingerprint": "3d07ff9f94f1b1ccb46008ec0d951470",
+      "fingerprint": "8725f59431b1aa201b568a14f97e2f7d",
       "textLength": 12655,
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
@@ -1195,7 +1401,7 @@
       "url": "https://ghoapi.azureedge.net/api/GHED_EXTCHE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27",
       "status": 200,
       "finalUrl": "https://ghoapi.azureedge.net/api/GHED_EXTCHE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27",
-      "fingerprint": "dd4277185e06502f8bfb1f3399246f95",
+      "fingerprint": "8cc4bf37a824737ca582e841bf6f55fe",
       "textLength": 12691,
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
@@ -1207,7 +1413,7 @@
       "url": "https://ghoapi.azureedge.net/api/GHED_GGHE-DCHE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27",
       "status": 200,
       "finalUrl": "https://ghoapi.azureedge.net/api/GHED_GGHE-DCHE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27",
-      "fingerprint": "b35d26b57ee397bf54032375ca478120",
+      "fingerprint": "de579181e24ae0a00312002fbb66de49",
       "textLength": 12768,
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
@@ -1219,7 +1425,7 @@
       "url": "https://ghoapi.azureedge.net/api/GHED_GGHE-DGGE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27",
       "status": 200,
       "finalUrl": "https://ghoapi.azureedge.net/api/GHED_GGHE-DGGE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27",
-      "fingerprint": "d6f79717382d2f053bc59cdec1ce1d31",
+      "fingerprint": "89338cbae7040e2a5a6b09d63cc936a1",
       "textLength": 12724,
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
@@ -1231,7 +1437,7 @@
       "url": "https://ghoapi.azureedge.net/api/GHED_OOPSCHE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27",
       "status": 200,
       "finalUrl": "https://ghoapi.azureedge.net/api/GHED_OOPSCHE_SHA2011?$filter=SpatialDim%20eq%20%27TLS%27",
-      "fingerprint": "d7fcd7ee41e9745149fd979ccd873bf2",
+      "fingerprint": "7ce0a34e46392244b1b0db8526b70197",
       "textLength": 12702,
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
@@ -1243,7 +1449,7 @@
       "url": "https://ghoapi.azureedge.net/api/UHC_INDEX_REPORTED?$filter=SpatialDim%20eq%20%27TLS%27",
       "status": 200,
       "finalUrl": "https://ghoapi.azureedge.net/api/UHC_INDEX_REPORTED?$filter=SpatialDim%20eq%20%27TLS%27",
-      "fingerprint": "3c20b78826e1ec2d87f67de9ad515cce",
+      "fingerprint": "06efaac634cfdec5827c22cb0311a793",
       "textLength": 13772,
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
@@ -1267,7 +1473,7 @@
       "url": "https://iris.who.int/handle/10665/385106",
       "status": 200,
       "finalUrl": "https://iris.who.int/items/e3027b2a-97af-4665-bb1d-1f7868a9a3da",
-      "fingerprint": "302ce8acd1cb4cadc85cdc2ed8bf2636",
+      "fingerprint": "ee1d611445de74f15d3ec53e8ed95228",
       "textLength": 1194,
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
@@ -1285,7 +1491,7 @@
       "url": "https://iris.who.int/handle/10665/386866",
       "status": 200,
       "finalUrl": "https://iris.who.int/items/77a4e95d-c722-4be7-a4fd-aec23004b129",
-      "fingerprint": "8593731d6bd3e73b8b21dec7234c8b7b",
+      "fingerprint": "6a154cb66a2a58a9660606b42e907fb4",
       "textLength": 1452,
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
@@ -1314,12 +1520,25 @@
       "url": "https://kliburdomin.tl/",
       "status": 200,
       "finalUrl": "https://kliburdomin.tl/",
-      "fingerprint": "6cd13abb997bfaee14596c5656e9262f",
+      "fingerprint": "dd187b251a75735b656f07f16bcc9c49",
       "textLength": 3547,
-      "state": "ok",
-      "detail": "unchanged since 2026-09-02",
+      "state": "changed",
+      "detail": "content changed since 2026-09-02 (text 3547 -> 3547, +0)",
+      "sample": "klibur domin &#8211; timor-leste skip to content menu facebook youtube menu menu about history facilities supporters what people say programs inpatient accomodation services medical clinic tuberculosis detection tuberculosis treatment community based rehabilitation oral health mental health emergenc",
       "citedIn": [
         "08-actor-map.md"
+      ]
+    },
+    {
+      "url": "https://kliburdomin.tl/facilities/",
+      "status": 200,
+      "finalUrl": "https://kliburdomin.tl/facilities/",
+      "fingerprint": "edbbc3a6c9797e9f0a89a23e6ebc3ade",
+      "textLength": 3352,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05-service-delivery.md"
       ]
     },
     {
@@ -1333,6 +1552,54 @@
       "sample": "maluk timor - maluk timor volunteer faq press room contact us menu volunteer faq press room contact us why timor? what we do health professionals development program maternal &#038; child health nutrition tuberculosis (tb) oral health rheumatic heart disease hiv our supporters our team board (timor)",
       "citedIn": [
         "08-actor-map.md"
+      ]
+    },
+    {
+      "url": "https://maluktimor.org/2024/11/13/filling-the-gap-in-timor-lestes-oral-healthcare-system/",
+      "status": 200,
+      "finalUrl": "https://maluktimor.org/2024/11/13/filling-the-gap-in-timor-lestes-oral-healthcare-system/",
+      "fingerprint": "71a75b805b1598c0bbb7f012e9e7aa24",
+      "textLength": 6883,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05-service-delivery.md"
+      ]
+    },
+    {
+      "url": "https://maluktimor.org/groups/maluk-timor-australia/",
+      "status": 200,
+      "finalUrl": "https://maluktimor.org/groups/maluk-timor-australia/",
+      "fingerprint": "5e07dc7f9408ec768ccba71332dabe3c",
+      "textLength": 1277,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://maluktimor.org/groups/maluk-timor/",
+      "status": 200,
+      "finalUrl": "https://maluktimor.org/groups/maluk-timor/",
+      "fingerprint": "1e1d4883cb85fb8dc3b2cdee786ae6b3",
+      "textLength": 9236,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42241440/",
+      "status": 203,
+      "finalUrl": "https://pubmed.ncbi.nlm.nih.gov/42241440/",
+      "fingerprint": "d67b9b1ea60e5c2b2a9c737ca6ef45d1",
+      "textLength": 153,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05-service-delivery.md"
       ]
     },
     {
@@ -1373,6 +1640,18 @@
       ]
     },
     {
+      "url": "https://sites.google.com/view/tlsghealth/mds-clearance-process",
+      "status": 200,
+      "finalUrl": "https://sites.google.com/view/tlsghealth/mds-clearance-process",
+      "fingerprint": "2a6345bd2bd0839f39ab8b03a763860d",
+      "textLength": 8077,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "04-governance.md"
+      ]
+    },
+    {
       "url": "https://sites.google.com/view/tlsghealth/teaching-training",
       "status": 200,
       "finalUrl": "https://sites.google.com/view/tlsghealth/teaching-training",
@@ -1387,11 +1666,23 @@
       ]
     },
     {
+      "url": "https://tatoli.tl/2024/03/16/ms-fo-konsulta-nehan-gratuita-iha-ambitu-selebrasaun-loron-mundial-saude-oral/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2024/03/16/ms-fo-konsulta-nehan-gratuita-iha-ambitu-selebrasaun-loron-mundial-saude-oral/",
+      "fingerprint": "4c9b16ec6a7d055a836c120700d2eef8",
+      "textLength": 8015,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05-service-delivery.md"
+      ]
+    },
+    {
       "url": "https://tatoli.tl/2024/11/05/estudante-klase-internasional-unpaz-hahu-ona-orientasaun-iha-india/",
       "status": 200,
       "finalUrl": "https://tatoli.tl/2024/11/05/estudante-klase-internasional-unpaz-hahu-ona-orientasaun-iha-india/",
-      "fingerprint": "afdea2ad488981390bab630b08e6a6f0",
-      "textLength": 7984,
+      "fingerprint": "32433b7b56c5dca1f3ae7fe16a8731da",
+      "textLength": 7874,
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
@@ -1402,8 +1693,8 @@
       "url": "https://tatoli.tl/2025/01/07/klase-internasional-unpaz-no-uct-hahu-ona-aula/",
       "status": 200,
       "finalUrl": "https://tatoli.tl/2025/01/07/klase-internasional-unpaz-no-uct-hahu-ona-aula/",
-      "fingerprint": "1e3e7e95e2dff6beb0809c2cd66a0fe5",
-      "textLength": 7445,
+      "fingerprint": "d98275f2642f9595b880461920ec2b01",
+      "textLength": 7129,
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
@@ -1414,20 +1705,334 @@
       "url": "https://tatoli.tl/2025/02/12/uct-simu-estudante-estranjeiru-144-ba-kursu-medisina/",
       "status": 200,
       "finalUrl": "https://tatoli.tl/2025/02/12/uct-simu-estudante-estranjeiru-144-ba-kursu-medisina/",
-      "fingerprint": "8cde70235e5c53c314321cfb9e05597b",
-      "textLength": 7298,
+      "fingerprint": "201e44932c3bd0b4d131f8d633a46aec",
+      "textLength": 6982,
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
         "06-workforce-education.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/01/16/vise-assanami-no-estrutura-ccm-diskute-moras-malaria-tuberkuloze-no-hiv-sida/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/01/16/vise-assanami-no-estrutura-ccm-diskute-moras-malaria-tuberkuloze-no-hiv-sida/",
+      "fingerprint": "4ad4d1a929f1a6cb32a1f9502daad432",
+      "textLength": 7843,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/02/25/diretor-ospital-maubisse-husu-ms-konsistente-haruka-profisional-saude-halao-estudu-iha-rai-liur/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/02/25/diretor-ospital-maubisse-husu-ms-konsistente-haruka-profisional-saude-halao-estudu-iha-rai-liur/",
+      "fingerprint": "beb061d539b8efdb744a5a11c3e1a627",
+      "textLength": 10020,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/03/07/reitor-unpaz-enkoraja-estudante-tenke-estuda-hodi-hatutan-eroi-sira-nia-mehi/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/03/07/reitor-unpaz-enkoraja-estudante-tenke-estuda-hodi-hatutan-eroi-sira-nia-mehi/",
+      "fingerprint": "43a5465f669859207b5695407944f555",
+      "textLength": 7286,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/03/18/fundasaun-alola-no-governu-kapasita-feto-potensial-hola-parte-iha-lideransa-poder-lokal/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/03/18/fundasaun-alola-no-governu-kapasita-feto-potensial-hola-parte-iha-lideransa-poder-lokal/",
+      "fingerprint": "2ed75c67704feedb0d65094c002ff39d",
+      "textLength": 11951,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/04/09/ekipamentu-iha-starking-medical-center-sufisiente-ona-atu-atende-pasiente-sira/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/04/09/ekipamentu-iha-starking-medical-center-sufisiente-ona-atu-atende-pasiente-sira/",
+      "fingerprint": "b67593f24dc852ff72b9fed48efdfcb2",
+      "textLength": 11297,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05-service-delivery.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/04/14/unpaz-apoiu-ms-halo-promosaun-edukasaun-saude-kona-ba-dengue-ba-komunidade/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/04/14/unpaz-apoiu-ms-halo-promosaun-edukasaun-saude-kona-ba-dengue-ba-komunidade/",
+      "fingerprint": "2c417488db61afb43cfd9133b7ceaf96",
+      "textLength": 12494,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/04/15/ospital-referal-oekusi-benefisia-makina-raiu-x-husi-ms/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/04/15/ospital-referal-oekusi-benefisia-makina-raiu-x-husi-ms/",
+      "fingerprint": "fb1a275763a41f858e66de5745d88f87",
+      "textLength": 8416,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/04/16/baukau-deteta-kazu-raiva-vikeke-husu-vasinasaun-kontinua/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/04/16/baukau-deteta-kazu-raiva-vikeke-husu-vasinasaun-kontinua/",
+      "fingerprint": "76f2c9f4139fbbdf39df29f7f52a38d4",
+      "textLength": 8321,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/04/24/ms-halo-inspesaun-ba-klinika-farmasia-privada-sira-iha-dili-likisa-manatutu/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/04/24/ms-halo-inspesaun-ba-klinika-farmasia-privada-sira-iha-dili-likisa-manatutu/",
+      "fingerprint": "8ca48ac4e6959b0cfe8f57a7b38a3310",
+      "textLength": 9372,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05-service-delivery.md",
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/05/07/ms-koloka-ona-profisional-saude-10-ba-aileu-maibe-seidauk-sufisiente/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/05/07/ms-koloka-ona-profisional-saude-10-ba-aileu-maibe-seidauk-sufisiente/",
+      "fingerprint": "90d4243e216116c02b4c008d6a0d6fbe",
+      "textLength": 8032,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/05/11/2025-inan-isin-rua-78-asesu-fasilidade-saude-hodi-hetan-kuidadu-antenatal-care/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/05/11/2025-inan-isin-rua-78-asesu-fasilidade-saude-hodi-hetan-kuidadu-antenatal-care/",
+      "fingerprint": "22eaf694fe75f43958d756122ad6d62a",
+      "textLength": 10947,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/06/01/oms-husu-untl-aumenta-materia-chiropratic-iha-kurrikulu/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/06/01/oms-husu-untl-aumenta-materia-chiropratic-iha-kurrikulu/",
+      "fingerprint": "a3ecba5b607e9b72fc8326355fc17c5e",
+      "textLength": 11109,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/06/10/inpm-sei-sosa-ekipamentu-reajente-ho-orsamentu-retifikativu-millaun-3-resin/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/06/10/inpm-sei-sosa-ekipamentu-reajente-ho-orsamentu-retifikativu-millaun-3-resin/",
+      "fingerprint": "64c1d8f89d33a726db7a0ba78f9b36b9",
+      "textLength": 7021,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/06/11/me-no-ms-promove-saude-eskolar-ba-estudante-ensinu-sekundariu/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/06/11/me-no-ms-promove-saude-eskolar-ba-estudante-ensinu-sekundariu/",
+      "fingerprint": "8345828a26534b2b9d151c1e5f471325",
+      "textLength": 8391,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/07/06/servisu-saude-likisa-rejista-ira-hamutuk-rihun-21-258/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/07/06/servisu-saude-likisa-rejista-ira-hamutuk-rihun-21-258/",
+      "fingerprint": "0a20d695a923bd93e6248c084cb78a22",
+      "textLength": 10183,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/07/08/aniversariu-tatoli-hngv-husu-tatoli-fo-sai-informasaun-neebe-loos-no-kredivel/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/07/08/aniversariu-tatoli-hngv-husu-tatoli-fo-sai-informasaun-neebe-loos-no-kredivel/",
+      "fingerprint": "ef150f7fdfd1acc834bec0e805f32907",
+      "textLength": 7982,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/07/08/suplementu-folic-acid-iha-servisu-saude-ermera-stock-out/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/07/08/suplementu-folic-acid-iha-servisu-saude-ermera-stock-out/",
+      "fingerprint": "e92e5523bdfdbf99cca426f42fc3d3f5",
+      "textLength": 11106,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/08/04/governu-apoia-konstrusaun-kapelina-iha-horex-baukau/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/08/04/governu-apoia-konstrusaun-kapelina-iha-horex-baukau/",
+      "fingerprint": "8628a555def81edeb094e6486b4197ca",
+      "textLength": 8717,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/08/26/ms-oms-halo-media-briefing-ba-jornalista-sira-atu-kobertura-ba-rc79-iha-tl/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/08/26/ms-oms-halo-media-briefing-ba-jornalista-sira-atu-kobertura-ba-rc79-iha-tl/",
+      "fingerprint": "77485230aeb5f8c0ab179c828e722568",
+      "textLength": 10095,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/08/31/ms-prepara-profisional-saude-40-atende-populasaun-durante-transladasaun-haloot-restu-mortal-preladu-nain-haat/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/08/31/ms-prepara-profisional-saude-40-atende-populasaun-durante-transladasaun-haloot-restu-mortal-preladu-nain-haat/",
+      "fingerprint": "02b72a653892e23c4103123f44e2b58b",
+      "textLength": 10308,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/09/03/husi-evidensia-ba-asaun-bobonaru-hametin-kontrolu-ba-moras-bruseloze/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/09/03/husi-evidensia-ba-asaun-bobonaru-hametin-kontrolu-ba-moras-bruseloze/",
+      "fingerprint": "3ecfb9eaa84f503af2f1fe9af8140bbc",
+      "textLength": 11393,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/09/10/ssm-kovalima-planea-koloka-pesoal-saude-ba-postu-foun/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/09/10/ssm-kovalima-planea-koloka-pesoal-saude-ba-postu-foun/",
+      "fingerprint": "1677b530f1bdb7fe5f03908d57037740",
+      "textLength": 8260,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/09/19/amtl-selebra-aniversariu-ba-da-21-ho-apelu-ba-estabelese-konsellu-mediku/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/09/19/amtl-selebra-aniversariu-ba-da-21-ho-apelu-ba-estabelese-konsellu-mediku/",
+      "fingerprint": "f415277c2ed7d2b1887dd083d2621d83",
+      "textLength": 11657,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/10/14/dom-aleixo-no-cristo-rei-sai-area-risku-ba-kazu-dengue/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/10/14/dom-aleixo-no-cristo-rei-sai-area-risku-ba-kazu-dengue/",
+      "fingerprint": "abae8cc921ef0bfdc2b0529c8456bdba",
+      "textLength": 9151,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/10/16/klinika-bairru-pite-husu-inan-aman-atu-prepara-aihan-nutritivu-ba-oan-sira/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/10/16/klinika-bairru-pite-husu-inan-aman-atu-prepara-aihan-nutritivu-ba-oan-sira/",
+      "fingerprint": "3660085e088dad7606300c4af5ad9ec2",
+      "textLength": 7962,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "08-actor-map.md",
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/10/20/menzies-fo-formasaun-ba-profisonal-saude-hasae-kapasidade-servisu-kuidadu-kritiku/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/10/20/menzies-fo-formasaun-ba-profisonal-saude-hasae-kapasidade-servisu-kuidadu-kritiku/",
+      "fingerprint": "51f70d61c35e72c0c7faf91450cb0ef3",
+      "textLength": 11732,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
       ]
     },
     {
       "url": "https://tatoli.tl/2026/10/22/kardeal-enkoraja-estudante-medisina-76-sai-mediku-kompetente-no-iha-espiritualidade/",
       "status": 200,
       "finalUrl": "https://tatoli.tl/2026/10/22/kardeal-enkoraja-estudante-medisina-76-sai-mediku-kompetente-no-iha-espiritualidade/",
-      "fingerprint": "18ba1bd7dbe3e175262f421e5773dd5c",
-      "textLength": 13167,
+      "fingerprint": "75f46f8f1b3d11334ceddcb53496dcc1",
+      "textLength": 12886,
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
@@ -1435,15 +2040,257 @@
       ]
     },
     {
+      "url": "https://tatoli.tl/2026/10/23/ai-moruk-anestesia-disponivel-iha-hospital-nasional-guido-valadares/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/10/23/ai-moruk-anestesia-disponivel-iha-hospital-nasional-guido-valadares/",
+      "fingerprint": "6e7e771696128e5499a982ad8e958a1d",
+      "textLength": 7369,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/10/28/governu-star-king-medical-center-asina-mou-hametin-kooperasaun-iha-setor-saude/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/10/28/governu-star-king-medical-center-asina-mou-hametin-kooperasaun-iha-setor-saude/",
+      "fingerprint": "c2142f0ec23313cbd5ded1c9ce3052e6",
+      "textLength": 11436,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05-service-delivery.md",
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/10/30/governu-rejista-ema-ho-problema-saude-mental-iha-timor-leste-hamutuk-4-925/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/10/30/governu-rejista-ema-ho-problema-saude-mental-iha-timor-leste-hamutuk-4-925/",
+      "fingerprint": "b70b2abcd48134c5223d503e37c5cc82",
+      "textLength": 8963,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/11/10/estoke-tubu-vacutainer-menus-laboratoriu-nasional-rekolla-400-husi-ospital-referal-sira/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/11/10/estoke-tubu-vacutainer-menus-laboratoriu-nasional-rekolla-400-husi-ospital-referal-sira/",
+      "fingerprint": "765d528aa2e6461afd74e2f7d26c7209",
+      "textLength": 9548,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/11/10/reitor-untl-husu-universidade-sira-fo-kontribuisaun-konkreta-ba-dezenvolvimentu-nasional-liuhusi-peskiza/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/11/10/reitor-untl-husu-universidade-sira-fo-kontribuisaun-konkreta-ba-dezenvolvimentu-nasional-liuhusi-peskiza/",
+      "fingerprint": "5738771c9a2c9c73e4205b78dd4ad580",
+      "textLength": 11959,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/11/11/infpm-ai-moruk-kontainer-haat-iha-ona-portu-tibar/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/11/11/infpm-ai-moruk-kontainer-haat-iha-ona-portu-tibar/",
+      "fingerprint": "69bc43a716dd720277f29863e20f0fd4",
+      "textLength": 8528,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/11/13/governu-unfpa-reviza-kurrikulu-padraun-nasional-ba-edukasaun-parteira/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/11/13/governu-unfpa-reviza-kurrikulu-padraun-nasional-ba-edukasaun-parteira/",
+      "fingerprint": "c00213186ce474789d11a0661c5de413",
+      "textLength": 17868,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/11/20/graduadu-nutrisionista-harii-asosiasaun-profisional-nutrisionista-timor-leste/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/11/20/graduadu-nutrisionista-harii-asosiasaun-profisional-nutrisionista-timor-leste/",
+      "fingerprint": "605fbec70fe4043efe858254d05fb7bd",
+      "textLength": 10200,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/12/03/ospital-maliana-halo-atendimentu-primariu-ba-pasiente-100-too-300-kada-loron/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/12/03/ospital-maliana-halo-atendimentu-primariu-ba-pasiente-100-too-300-kada-loron/",
+      "fingerprint": "778f1b5148c8affabb1e78a4e5c35915",
+      "textLength": 8589,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/12/09/saude-oekusi-klarifika-klinika-fuan-muda-fatin-laos-taka/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/12/09/saude-oekusi-klarifika-klinika-fuan-muda-fatin-laos-taka/",
+      "fingerprint": "c95a129da28dad97ca62da6facb625e7",
+      "textLength": 10229,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/12/11/insptl-rejista-pasiente-neebe-mate-tanba-raiva-hamutuk-55/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/12/11/insptl-rejista-pasiente-neebe-mate-tanba-raiva-hamutuk-55/",
+      "fingerprint": "40c6840c8b325b6aef0b7e4a5d587707",
+      "textLength": 12825,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/12/15/janeiru-outubru-governu-transfere-pasiente-281-ba-rai-liur/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/12/15/janeiru-outubru-governu-transfere-pasiente-281-ba-rai-liur/",
+      "fingerprint": "78ae9150faab7c7d65fb43cfd5f388a3",
+      "textLength": 10368,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/12/15/konstrusaun-edifisiu-pediatria-andar-lima-hngv-atinje-ona-100/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/12/15/konstrusaun-edifisiu-pediatria-andar-lima-hngv-atinje-ona-100/",
+      "fingerprint": "f51b493aef00872b615e7db7cf87345a",
+      "textLength": 8223,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
       "url": "https://tatoli.tl/2026/12/17/inetl-lansa-relatoriu-final-levantamentu-demografiku-no-saude-tl-2025-2026/",
       "status": 200,
       "finalUrl": "https://tatoli.tl/2026/12/17/inetl-lansa-relatoriu-final-levantamentu-demografiku-no-saude-tl-2025-2026/",
-      "fingerprint": "f2f33960c3a393044e14c288cf15e6ae",
-      "textLength": 13188,
+      "fingerprint": "18a9ef28d34f886b710b6ee3ea63b1f9",
+      "textLength": 12907,
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
         "12-changelog.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/12/29/ministeriu-saude-autoriza-icc-funsiona-fali-radiolojia-atu-atende-publiku/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/12/29/ministeriu-saude-autoriza-icc-funsiona-fali-radiolojia-atu-atende-publiku/",
+      "fingerprint": "4d5b276a134b7cac98b3fc050553e87d",
+      "textLength": 10373,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05-service-delivery.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/12/30/kaleidoskopiu-2026-ms-rekruta-profisional-saude-1-630-koloka-ba-fasilidade-saude-iha-tl/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/12/30/kaleidoskopiu-2026-ms-rekruta-profisional-saude-1-630-koloka-ba-fasilidade-saude-iha-tl/",
+      "fingerprint": "97a5442fc748fe2f50d142d7ba0e955d",
+      "textLength": 19082,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "01-executive-summary.md",
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tatoli.tl/2026/12/30/salvador-da-cruz-sei-halo-ezersisiu-ba-funsionariu-oekusi-tuir-orsamentu-2027/",
+      "status": 200,
+      "finalUrl": "https://tatoli.tl/2026/12/30/salvador-da-cruz-sei-halo-ezersisiu-ba-funsionariu-oekusi-tuir-orsamentu-2027/",
+      "fingerprint": "b25f154e63e84c044a1e7bb49050655b",
+      "textLength": 8653,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://timordentalprogram.org/2025/09/03/tldp-team-2-june-2025/",
+      "status": 200,
+      "finalUrl": "https://timordentalprogram.org/2025/09/03/tldp-team-2-june-2025/",
+      "fingerprint": "5b5d34f601c703230f3797c56ab99a5a",
+      "textLength": 6281,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05-service-delivery.md"
+      ]
+    },
+    {
+      "url": "https://timordentalprogram.org/2026/12/13/tldp-team-5/",
+      "status": 200,
+      "finalUrl": "https://timordentalprogram.org/2026/12/13/tldp-team-5/",
+      "fingerprint": "d12dcc040c1c5610e803c00fc608b4d5",
+      "textLength": 4954,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05-service-delivery.md"
+      ]
+    },
+    {
+      "url": "https://timorleste.embassy.gov.au/dili/aboutus_ambassador.html",
+      "status": 200,
+      "finalUrl": "https://timorleste.embassy.gov.au/dili/aboutus_ambassador.html",
+      "fingerprint": "9c5db9d145038b3dc8b924a041024199",
+      "textLength": 2549,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://tl-embassytokyo.org/road-to-2027-9/",
+      "status": 200,
+      "finalUrl": "https://tl-embassytokyo.org/road-to-2027-9/",
+      "fingerprint": "aaeca50c4048d1bb4862e7bdfcad4002",
+      "textLength": 31197,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
       ]
     },
     {
@@ -1456,10 +2303,22 @@
       ]
     },
     {
+      "url": "https://www.adb.org/news/adb-appoints-new-country-director-timor-leste-2026",
+      "status": 200,
+      "finalUrl": "https://www.adb.org/news/adb-appoints-new-country-director-timor-leste-2026",
+      "fingerprint": "512fd160484bbdaec2a77a977bed94a6",
+      "textLength": 10328,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
       "url": "https://www.alolafoundation.org/",
       "status": 200,
       "finalUrl": "https://www.alolafoundation.org/",
-      "fingerprint": "c97eac823405aa3b6281cb8844cf682b",
+      "fingerprint": "53b20beafb4a1311b8346db9dd8c6dff",
       "textLength": 10042,
       "state": "changed",
       "detail": "content changed since 2026-09-02 (text 10098 -> 10042, -56)",
@@ -1485,7 +2344,7 @@
       "url": "https://www.belun.tl/",
       "status": 200,
       "finalUrl": "https://www.belun.tl/",
-      "fingerprint": "9e234b95cf791a9d46a5d3ab8b04eebd",
+      "fingerprint": "ce71d1d5f305f4d01b7911804caff356",
       "textLength": 2010,
       "state": "changed",
       "detail": "content changed since 2026-09-02 (text 1919 -> 2010, +91)",
@@ -1507,6 +2366,55 @@
       ]
     },
     {
+      "url": "https://www.cowater.com/cowater-international-appointed-to-deliver-three-new-australian-government-partnerships-in-timor-leste/",
+      "status": 200,
+      "finalUrl": "https://www.cowater.com/cowater-international-appointed-to-deliver-three-new-australian-government-partnerships-in-timor-leste/",
+      "fingerprint": "0fc986eff0bfbd80451612aa093c4fff",
+      "textLength": 6768,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://www.dilimedcenter.com/",
+      "status": 200,
+      "finalUrl": "https://www.dilimedcenter.com/",
+      "fingerprint": "87b6c74e21301133c4ada95f3a3f3a13",
+      "textLength": 2012,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05-service-delivery.md"
+      ]
+    },
+    {
+      "url": "https://www.eeas.europa.eu/delegations/timor-leste/eu-ambassador-visits-covalima-witness-impact-power-and-earth-projects_en",
+      "status": 200,
+      "finalUrl": "https://www.eeas.europa.eu/delegations/timor-leste/eu-ambassador-visits-covalima-witness-impact-power-and-earth-projects_en",
+      "fingerprint": "ca135aef2fb79c88ec09b8e05f888a7b",
+      "textLength": 5326,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "08-actor-map.md",
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://www.eeas.europa.eu/delegations/timor-leste/european-union-un-agencies-and-timor-leste-government-launch-steering-committee-nutrition-and-social_en",
+      "status": 200,
+      "finalUrl": "https://www.eeas.europa.eu/delegations/timor-leste/european-union-un-agencies-and-timor-leste-government-launch-steering-committee-nutrition-and-social_en",
+      "fingerprint": "96bd493fc7a7c9dac37d080886c05199",
+      "textLength": 5003,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
       "url": "https://www.equity.tech",
       "status": 200,
       "finalUrl": "https://www.equity.tech/",
@@ -1522,7 +2430,7 @@
       "url": "https://www.facebook.com/EstrelaPlus/",
       "state": "blocked",
       "status": 200,
-      "detail": "2xx but only 66 characters of readable text (671546 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
+      "detail": "2xx but only 66 characters of readable text (669983 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -1531,7 +2439,7 @@
       "url": "https://www.facebook.com/HamutukNasaunSaudavel/",
       "state": "blocked",
       "status": 200,
-      "detail": "2xx but only 52 characters of readable text (973705 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
+      "detail": "2xx but only 52 characters of readable text (972744 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -1540,7 +2448,7 @@
       "url": "https://www.facebook.com/mdsinsptl/",
       "state": "blocked",
       "status": 200,
-      "detail": "2xx but only 35 characters of readable text (1079976 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
+      "detail": "2xx but only 35 characters of readable text (1079024 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
       "citedIn": [
         "04-governance.md"
       ]
@@ -1549,7 +2457,7 @@
       "url": "https://www.facebook.com/MinisteriodaSaudeTL",
       "state": "blocked",
       "status": 200,
-      "detail": "2xx but only 37 characters of readable text (1000523 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
+      "detail": "2xx but only 37 characters of readable text (999654 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
       "citedIn": [
         "01-executive-summary.md",
         "04-governance.md"
@@ -1559,7 +2467,7 @@
       "url": "https://www.facebook.com/PradetTimorLeste/",
       "state": "blocked",
       "status": 200,
-      "detail": "2xx but only 77 characters of readable text (670668 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
+      "detail": "2xx but only 77 characters of readable text (671889 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -1568,20 +2476,28 @@
       "url": "https://www.facebook.com/RedeFetoTimorLeste/",
       "state": "blocked",
       "status": 200,
-      "detail": "2xx but only 21 characters of readable text (1248012 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
+      "detail": "2xx but only 21 characters of readable text (1250982 bytes) - a large script payload wrapped around almost nothing (JS-only shell / login wall), not the cited content",
       "citedIn": [
         "08-actor-map.md"
       ]
     },
     {
-      "url": "https://www.fokupers.org/",
+      "url": "https://www.flickr.com/photos/43397645@N06/14259014018",
       "status": 200,
-      "finalUrl": "https://www.fokupers.org/",
-      "fingerprint": "6f5b45379eb4967e7889d450aae4980a",
-      "textLength": 6685,
-      "state": "changed",
-      "detail": "content changed since 2026-09-02 (text 6613 -> 6685, +72)",
-      "sample": "fokupers skip to content +670 3321534 - fokupers2003@yahoo.com about | kona ba structure|strutura about fokupers | kona ba fokupers achievements | progresu governance | governasaun staff | empregadu programs | programa advocacy | advokasia survivor empowerment | empoderamentu sobrevivente community ",
+      "finalUrl": "https://www.flickr.com/photos/43397645@N06/14259014018",
+      "fingerprint": "377f3a520d7de6d9d40ed5106b620907",
+      "textLength": 2091,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "photos.json"
+      ]
+    },
+    {
+      "url": "https://www.fokupers.org/",
+      "state": "blocked",
+      "status": 403,
+      "detail": "HTTP 403 - server refused an automated client; verify in a browser, do NOT treat as dead",
       "citedIn": [
         "08-actor-map.md"
       ]
@@ -1615,10 +2531,23 @@
       ]
     },
     {
+      "url": "https://www.leprosymission.org/tlm-in-your-country/timor-leste",
+      "status": 200,
+      "finalUrl": "https://www.leprosymission.org/about-us/global-fellowship/timor-leste/",
+      "fingerprint": "d0992324e7e68fbdfce788556113fbd1",
+      "textLength": 5813,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "08-actor-map.md",
+        "14-people.md"
+      ]
+    },
+    {
       "url": "https://www.linkedin.com/company/equitechcollective",
       "status": 200,
       "finalUrl": "https://www.linkedin.com/company/equitechcollective",
-      "fingerprint": "93b17d3647608b6407f893f1709bf2a8",
+      "fingerprint": "d5df5ccd6e9093986f431991555f9ed5",
       "textLength": 9945,
       "state": "changed",
       "detail": "content changed since 2026-09-02 (text 17243 -> 9945, -7298)",
@@ -1641,6 +2570,19 @@
       ]
     },
     {
+      "url": "https://www.menzies.edu.au/icms_docs/344751_MEDIA_RELEASE_Completion_of_Wolbachia_mosquito_release_activities_in_Dili.pdf",
+      "status": 200,
+      "finalUrl": "https://www.menzies.edu.au/icms_docs/344751_MEDIA_RELEASE_Completion_of_Wolbachia_mosquito_release_activities_in_Dili.pdf",
+      "fingerprint": "c0f6cc58fe01e0bb447bf7650fe1929f",
+      "textLength": 309660,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "03-health-status.md",
+        "14-people.md"
+      ]
+    },
+    {
       "url": "https://www.mj.gov.tl/jornal/public/docs/2022/serie_1/SERIE_I_NO_47.pdf",
       "state": "unreachable",
       "detail": "timeout - could not be reached FROM THIS MACHINE/NETWORK; this is NOT evidence the page is gone. Re-run from another network before touching the citation.",
@@ -1657,6 +2599,30 @@
       "detail": "2xx but only 66 characters of readable text (2643 bytes) - almost no readable text, not the cited content",
       "citedIn": [
         "07-financing.md"
+      ]
+    },
+    {
+      "url": "https://www.parlamento.tl/komisaun/9/1",
+      "status": 200,
+      "finalUrl": "https://www.parlamento.tl/komisaun/9/1",
+      "fingerprint": "10c8a2514bee7fdc5382741dd049545d",
+      "textLength": 5085,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://www.stamfordmedical.com/",
+      "status": 200,
+      "finalUrl": "https://www.stamfordmedical.com/",
+      "fingerprint": "af0111c431545fc03db7b6d69c72c16f",
+      "textLength": 4551,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05-service-delivery.md"
       ]
     },
     {
@@ -1733,6 +2699,30 @@
       ]
     },
     {
+      "url": "https://www.unicef.org/timorleste/our-representative",
+      "status": 200,
+      "finalUrl": "https://www.unicef.org/timorleste/our-representative",
+      "fingerprint": "7d6bc8a47215a86ba9005dfb720d15c2",
+      "textLength": 2218,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://www.unicef.org/timorleste/press-releases/government-timor-leste-koica-and-unicef-launch-initiative-expand-early-childhood",
+      "status": 200,
+      "finalUrl": "https://www.unicef.org/timorleste/press-releases/government-timor-leste-koica-and-unicef-launch-initiative-expand-early-childhood",
+      "fingerprint": "22d83d49c4a67cbcd6235acdcc12111d",
+      "textLength": 12847,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
       "url": "https://www.unicef.org/timorleste/reports/national-multisector-nutrition-action-plan-2024-2030",
       "status": 200,
       "finalUrl": "https://www.unicef.org/timorleste/reports/national-multisector-nutrition-action-plan-2024-2030",
@@ -1748,8 +2738,8 @@
       "url": "https://www.vagaservisu.com/2026/11/vaga-servisu-medical-doctor-and-midwife.html",
       "status": 200,
       "finalUrl": "https://www.vagaservisu.com/2026/11/vaga-servisu-medical-doctor-and-midwife.html",
-      "fingerprint": "3b2da3fd954bdbac6459e8890d7cae2e",
-      "textLength": 5062,
+      "fingerprint": "4b4415a839ff9a99ecf5884573b5838a",
+      "textLength": 5082,
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
@@ -1760,8 +2750,8 @@
       "url": "https://www.vagaservisu.com/2026/12/vaga-servisu-country-director-timor.html",
       "status": 200,
       "finalUrl": "https://www.vagaservisu.com/2026/12/vaga-servisu-country-director-timor.html",
-      "fingerprint": "e07087939b19a15f23d39f8a7d73e8b5",
-      "textLength": 15984,
+      "fingerprint": "f8c8330dd214cd7d0168dc2a995e9ae0",
+      "textLength": 16004,
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
       "citedIn": [
@@ -1772,7 +2762,7 @@
       "url": "https://www.who.int/about/accountability/results/who-results-report-2020-mtr/country-story/2020/health-financing-strategy-for-progressing-towards-the-universal-health-coverage-overview-of-who-s-support",
       "status": 200,
       "finalUrl": "https://www.who.int/about/accountability/results/who-results-report-2020-mtr/country-story/2020/health-financing-strategy-for-progressing-towards-the-universal-health-coverage-overview-of-who-s-support",
-      "fingerprint": "499cb33e9c4c7ff96aea5ff215a38f3c",
+      "fingerprint": "3d3f26f7c759d0341bf98d2dbccc7f28",
       "textLength": 10983,
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
@@ -1784,7 +2774,7 @@
       "url": "https://www.who.int/timorleste/news/detail/04-06-2026-immunization-goes-digital-in-timor-leste-with-launch-of-e-tracker",
       "status": 200,
       "finalUrl": "https://www.who.int/timorleste/news/detail/04-06-2026-immunization-goes-digital-in-timor-leste-with-launch-of-e-tracker",
-      "fingerprint": "7c238b7da20a8a3497392403eb3fd7b7",
+      "fingerprint": "1c780d62bf6d4a00d3ec4f6b0459bddf",
       "textLength": 6629,
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
@@ -1793,10 +2783,22 @@
       ]
     },
     {
+      "url": "https://www.who.int/timorleste/news/detail/12-11-2026-timor-leste-charts-path-to-safer-medicines-in-new-asean-era",
+      "status": 200,
+      "finalUrl": "https://www.who.int/timorleste/news/detail/12-11-2026-timor-leste-charts-path-to-safer-medicines-in-new-asean-era",
+      "fingerprint": "5fd445244771d045b1dff914b0d0ab67",
+      "textLength": 5364,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
       "url": "https://www.who.int/timorleste/news/detail/19-07-2024-timor-leste-launches-hpv-vaccine-for-11-14-years-girls",
       "status": 200,
       "finalUrl": "https://www.who.int/timorleste/news/detail/19-07-2024-timor-leste-launches-hpv-vaccine-for-11-14-years-girls",
-      "fingerprint": "0621c9967ba27d8b9433b50746dbd60d",
+      "fingerprint": "10e1a652fdab7d292497f6019e55486c",
       "textLength": 4463,
       "state": "new",
       "detail": "no baseline - nothing claimed about this link yet",
@@ -1805,10 +2807,22 @@
       ]
     },
     {
+      "url": "https://www.who.int/timorleste/news/detail/25-08-2026-what-can-ai-mean-for-the-future-of-health-in-timor-leste",
+      "status": 200,
+      "finalUrl": "https://www.who.int/timorleste/news/detail/25-08-2026-what-can-ai-mean-for-the-future-of-health-in-timor-leste",
+      "fingerprint": "e25a49c136654c58e58dc158e103e568",
+      "textLength": 5884,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
       "url": "https://www.who.int/timorleste/publications/guidelines-for-antiretroviral-therapy--management-of-opportunistic-infections-for-children--adolescents---adults-living-with-hiv",
       "status": 200,
       "finalUrl": "https://www.who.int/timorleste/publications/guidelines-for-antiretroviral-therapy--management-of-opportunistic-infections-for-children--adolescents---adults-living-with-hiv",
-      "fingerprint": "19b23610448bef72f3ef2f00a63b2397",
+      "fingerprint": "8c24718c711386bf4ff35ea0379a4b71",
       "textLength": 2757,
       "state": "changed",
       "detail": "content changed since 2026-09-02 (text 2851 -> 2757, -94)",
@@ -1828,6 +2842,162 @@
       "sample": "the joint hiv tb external review mission 2023 skip to main content global regions who regional websites africa americas south-east asia europe eastern mediterranean western pacific countries countries in the who south-east asia region: bangladesh bhutan democratic people’s republic of korea india ma",
       "citedIn": [
         "08b-guidelines.md"
+      ]
+    },
+    {
+      "url": "https://www.worldbank.org/en/news/press-release/2026/07/28/development-partners-power-timor-leste-s-energy-future-with-landmark-investment",
+      "status": 200,
+      "finalUrl": "https://www.worldbank.org/en/news/press-release/2026/07/28/development-partners-power-timor-leste-s-energy-future-with-landmark-investment",
+      "fingerprint": "34a9add35a607d63edbf0ec9ec1e8ba0",
+      "textLength": 7784,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "14-people.md"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=1rmdAweVooc",
+      "status": 200,
+      "finalUrl": "https://www.youtube.com/watch?v=1rmdAweVooc",
+      "fingerprint": "24f6b7db507a524945a6d8d735aa9392",
+      "textLength": 549,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05c-videos.md"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=3n3MGWWYPXo",
+      "status": 200,
+      "finalUrl": "https://www.youtube.com/watch?v=3n3MGWWYPXo",
+      "fingerprint": "df1229a40908be1c7ff1c152d6ff4831",
+      "textLength": 533,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05c-videos.md"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=639lvJZ_wgo",
+      "status": 200,
+      "finalUrl": "https://www.youtube.com/watch?v=639lvJZ_wgo",
+      "fingerprint": "7b707dd0840e9b4b1c44576c00436eaa",
+      "textLength": 544,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05c-videos.md"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=7LQ5oRgmaFE",
+      "status": 200,
+      "finalUrl": "https://www.youtube.com/watch?v=7LQ5oRgmaFE",
+      "fingerprint": "3f34e9b29488e37269d511be78d82988",
+      "textLength": 516,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05c-videos.md"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=EKWP0aptGow",
+      "status": 200,
+      "finalUrl": "https://www.youtube.com/watch?v=EKWP0aptGow",
+      "fingerprint": "b2bee24138777d61e0dc2d7f0c87f970",
+      "textLength": 547,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05c-videos.md"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=el6Z_VFRwHI",
+      "status": 200,
+      "finalUrl": "https://www.youtube.com/watch?v=el6Z_VFRwHI",
+      "fingerprint": "e8c1ab6d670c2bc83cca6dd0508f29f4",
+      "textLength": 511,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05c-videos.md"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=esdC8bhbvg0",
+      "status": 200,
+      "finalUrl": "https://www.youtube.com/watch?v=esdC8bhbvg0",
+      "fingerprint": "344cd0b16fe49bbe12f5b377338a1828",
+      "textLength": 509,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05c-videos.md"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=FdCXqLSUDFk",
+      "status": 200,
+      "finalUrl": "https://www.youtube.com/watch?v=FdCXqLSUDFk",
+      "fingerprint": "db79fd881a20e237c2a64dd79966c372",
+      "textLength": 1973,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05c-videos.md"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=fpzD2cTgNec",
+      "status": 200,
+      "finalUrl": "https://www.youtube.com/watch?v=fpzD2cTgNec",
+      "fingerprint": "c8d6a269204fb13883ebe8b21fb3ad60",
+      "textLength": 299,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05c-videos.md"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=IxtkTjg8vGk",
+      "status": 200,
+      "finalUrl": "https://www.youtube.com/watch?v=IxtkTjg8vGk",
+      "fingerprint": "0ffb06084e1f1eb15f7a696f0dcbf608",
+      "textLength": 569,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05c-videos.md"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=oHz7Z7xWFik",
+      "status": 200,
+      "finalUrl": "https://www.youtube.com/watch?v=oHz7Z7xWFik",
+      "fingerprint": "5a419abc2256fe4b98a25e9f8b850753",
+      "textLength": 154,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05c-videos.md"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=PGhS0ficICg",
+      "status": 200,
+      "finalUrl": "https://www.youtube.com/watch?v=PGhS0ficICg",
+      "fingerprint": "e6e97e0928f57c8026b6cabf65120d62",
+      "textLength": 510,
+      "state": "new",
+      "detail": "no baseline - nothing claimed about this link yet",
+      "citedIn": [
+        "05c-videos.md"
       ]
     }
   ]

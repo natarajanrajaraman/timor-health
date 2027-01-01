@@ -10,6 +10,17 @@ listed below.
 **Compiled from desk research carried out 2026-08-24 and 2026-08-25**, with all data endpoints tested
 live on those dates.
 
+## Updated 2027-01-01
+
+- **Section 5c, new** — recent videos that show what is happening in health in Timor-Leste. Each is under six months old, and the list is renewed at every review.
+- **Section 14, new** — people and organisations: who leads the Ministry, hospitals, municipal services, universities, NGOs, UN agencies and donors, each with
+  a link to the public page that names them.
+- **Section 5 Services** — private care is described in more detail (StarKing Medical Center, GP clinics, pharmacies), and dental care, public and private, is new.
+- **Section 8** — the maintainer's ties to SABEH (current) and Maluk Timor (past) are now disclosed, as the tie to Equitech Collective already was. Bairo Pite Clinic, The Leprosy Mission, World Vision, two dental organisations and the professional
+  associations are added to the list.
+- **Section 4 Governance** — the second Vice-Minister, for hospitals, was missing and has been added, with a link to a step-by-step clearance guide for short clinical visits.
+- **Photographs** — six more, of Timorese health workers, students and leaders at work.
+
 ## Updated 2026-12-31
 
 - **Order of sections** — service delivery is now Section 5 and financing is Section 7. **Entries below use the old numbers**, where financing was number 5 and

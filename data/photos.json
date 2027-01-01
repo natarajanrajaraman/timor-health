@@ -52,6 +52,84 @@
       "changes": "Resized",
       "width": 1100,
       "height": 733
+    },
+    {
+      "id": "spraying",
+      "file": "dengue-spraying-uma-boco.jpg",
+      "alt": "A man in a face mask and a green volunteer shirt uses a handheld fogging machine at the door of a house.",
+      "caption": "Spraying against dengue mosquitoes in Uma Boco, Manatuto municipality, in February 2019.",
+      "credit": "Ministry of Health, Timor-Leste",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moskitobek%C3%A4mpfung_in_Osttimor_2019-02-21.jpg",
+      "changes": "Resized",
+      "width": 1040,
+      "height": 780
+    },
+    {
+      "id": "maubisse-testing",
+      "file": "covid-testing-maubisse.jpg",
+      "alt": "Two health workers in full protective clothing seal a swab sample in a biohazard bag.",
+      "caption": "Health workers pack a COVID-19 test sample in Maubisse in May 2020.",
+      "credit": "Ministry of Health, Timor-Leste",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020-05-14_Test_for_COVID-19_in_East_Timor_2.jpg",
+      "changes": "Cropped and resized",
+      "width": 1100,
+      "height": 943
+    },
+    {
+      "id": "vaccine-boxes",
+      "file": "vaccine-boxes-dili.jpg",
+      "alt": "Workers load large white vaccine boxes into a refrigerated truck.",
+      "caption": "Workers, some from the national medicines service (INFPM, formerly SAMES), move donated COVID-19 vaccine into a cold truck, February 2022.",
+      "credit": "U.S. Department of State",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_United_States_Delivers_COVID-19_Vaccine_Doses_to_Timor-Leste_(51882897169).jpg",
+      "changes": "Cropped and resized",
+      "width": 1100,
+      "height": 717
+    },
+    {
+      "id": "dental-students",
+      "file": "dental-students-undil.jpg",
+      "alt": "A Timorese student in a white coat holds a clipboard while a visiting dentist points to it and classmates watch.",
+      "caption": "Dental students at the University of Dili clinic with a visiting US Navy dentist, August 2026.",
+      "credit": "U.S. Navy photo by Petty Officer 1st Class Joseph Vazquez",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pacific_Partnership_2026_conducts_dental_health_engagement_at_University_of_Dili_dental_clinic_(9884716).jpg",
+      "changes": "Resized",
+      "width": 1100,
+      "height": 733
+    },
+    {
+      "id": "doctors-assessment",
+      "file": "doctors-resuscitation-notes.jpg",
+      "alt": "Three Timorese doctors bend over forms on a table, beside a resuscitation manikin and a breathing bag.",
+      "caption": "Timorese doctors complete their final assessment in basic life support at the national hospital, June 2014.",
+      "credit": "U.S. Navy photo by Petty Officer 1st Class Dustin Q. Diaz",
+      "licence": "CC BY-NC 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/2.0/",
+      "sourceUrl": "https://www.flickr.com/photos/43397645@N06/14259014018",
+      "changes": "Cropped",
+      "width": 682,
+      "height": 580
+    },
+    {
+      "id": "health-briefing",
+      "file": "health-briefing-2020.jpg",
+      "alt": "Élia Amaral speaks at a lectern in front of the flag of Timor-Leste.",
+      "caption": "Dr Élia Amaral, now Minister of Health, announces the country's first COVID-19 case in March 2020, when she was Vice-Minister.",
+      "credit": "Ministry of Health, Timor-Leste",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020-03-21_Amaral_announce_first_Corona_case.jpg",
+      "changes": "Cropped and resized",
+      "width": 867,
+      "height": 807
     }
   ]
 }

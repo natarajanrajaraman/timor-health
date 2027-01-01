@@ -1,6 +1,6 @@
 # Start Here — Health in Timor-Leste
 
-Edition 2026-Q3-draft | text updated by AI 2026-12-31 | human review none | no-named-reviewer
+Edition 2026-Q3-draft | text updated by AI 2027-01-01 | human review none | no-named-reviewer
 
 This is a machine-generated summary. No human has reviewed it. An AI agent wrote this text from published sources and updates it. Nobody checks it before it is published, so expect some errors. Most statements name a source, and every cited link is listed in Section 10. Check a statement against its source before you rely on it.
 
@@ -10,7 +10,7 @@ UNOFFICIAL. Not endorsed by the Ministry of Health of Timor-Leste, WHO, or any g
 
 ## Section 01 — Executive summary
 
-(text updated 2026-12-31; NOT reviewed by a human)
+(text updated 2027-01-01; NOT reviewed by a human)
 
 # At a glance
 
@@ -20,6 +20,12 @@ and was **certified malaria-free by WHO** in July 2025.
 
 The operative plan is the **National Health Sector Strategic Plan II (2020–2030)**. The best single description of the
 system is the **WHO Country Cooperation Strategy 2026–2030**.
+
+**Timorese professionals already run this system**, from the Ministry and the national hospital to the village health post. The country trains more than 800
+health workers a year, and in 2026 the Ministry [announced recruitment for 1,630 permanent posts](https://tatoli.tl/2026/12/30/kaleidoskopiu-2026-ms-rekruta-profisional-saude-1-630-koloka-ba-fasilidade-saude-iha-tl/).
+Visitors join work that is already under way. Section 14 lists who leads it, and Section 5c has recent videos.
+
+[Photo: Health workers pack a COVID-19 test sample in Maubisse in May 2020. Ministry of Health, Timor-Leste, Public domain]
 
 **Published policy and daily practice often differ here.** Check with a local contact which rules and services apply where you will
 work.
@@ -62,7 +68,7 @@ overcrowded. (Section 5b)
 nurses and midwives per 10,000 people, but more of them are in towns, and few specialists are trained at home. (Section 6)
 
 **10. Government pays for most care.** It covers 83% of health spending and households 15%. There is no social health insurance, so
-do not plan on patient fees or insurance payments. (Section 7)
+do not plan on patient fees or insurance payments. Private clinics, pharmacies and one private hospital are mostly in Dili. (Section 5, Section 7)
 
 **Before you start work**
 
@@ -72,7 +78,7 @@ Training and research also go through INSP-TL, the National Institute of Public 
 **12. The Ministry's working public channel is Facebook:
 [facebook.com/MinisteriodaSaudeTL](https://www.facebook.com/MinisteriodaSaudeTL).** Its website is down. National plans and guidelines
 do exist online but are hard to find, so they are linked in Section 8b. Many are also in the shared library
-**[Health Timor-SG Resources](https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft)**. Section 8 lists who is already working in health.
+**[Health Timor-SG Resources](https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft)**. Section 8 lists the organisations already working in health, and Section 14 the people who lead them.
 
 # What this page does not do
 
@@ -222,7 +228,7 @@ spoken.
 
 ## Section 03 — Health status
 
-(text updated 2026-12-31; NOT reviewed by a human)
+(text updated 2027-01-01; NOT reviewed by a human)
 
 # The main picture
 
@@ -292,6 +298,11 @@ return.
 **HIV:** an estimated **2,153 people** were living with HIV at the end of 2025. Few people have been tested: 5% of women and
 3% of men have ever had a test and received the result. Stigma is common.
 
+**Dengue:** in March 2026 the Ministry and its partners finished [releasing mosquitoes that carry *Wolbachia*](https://www.menzies.edu.au/icms_docs/344751_MEDIA_RELEASE_Completion_of_Wolbachia_mosquito_release_activities_in_Dili.pdf) in Dili,
+a bacterium that helps prevent them spreading dengue. The full effect is not yet known.
+
+[Photo: Spraying against dengue mosquitoes in Uma Boco, Manatuto municipality, in February 2019. Ministry of Health, Timor-Leste, Public domain]
+
 **Lymphatic filariasis** was eliminated as a public health problem in 2024. No cases of trachoma or yaws are being found, and
 elimination is awaiting validation.
 
@@ -318,7 +329,7 @@ From WHO's [2023 national survey](https://iris.who.int/handle/10665/386866) of a
 - **Tobacco:** 60% use it, including 78% of men.
 - **High blood pressure:** 22%. Only 4% of those affected have it controlled.
 - **Raised blood glucose:** 5%. One in five of them know.
-- **Dental care:** fewer than 2% have ever seen a dentist.
+- **Dental care:** fewer than 2% have ever seen a dentist (Section 5).
 
 # Injury and violence
 
@@ -339,7 +350,7 @@ Section 10 describes the method.
 
 ## Section 04 — Governance
 
-(text updated 2026-12-31; NOT reviewed by a human)
+(text updated 2027-01-01; NOT reviewed by a human)
 
 # Who runs the health system
 
@@ -349,8 +360,9 @@ programmes. Its legal basis is the
 
 - **Minister of Health:** dr. Élia A. A. dos Reis Amaral, SH
 - **Vice-Minister for Institutional Health Strengthening:** Sr. José dos Reis Magno, Lic.SP.MM
+- **Vice-Minister for Hospital Operationalisation:** Dr Flávio Brandão
 
-*Office-holders as shown on the Ministry's Facebook page in August 2026.*
+*Checked against news reports of September to December 2026. Section 14 names the directors-general, national directors, hospital directors and municipal directors.*
 
 **At national level**, Directors-General lead Corporate Services, Hospital Services and Primary Health Care. There is also a policy and planning
 cabinet and a National Health Inspector. National directorates cover human resources, pharmacy and medicines, maternal and child
@@ -370,10 +382,13 @@ These sit outside the Ministry's line structure, and partners often deal with th
 | **SNAEM, I.P.** | National ambulance and medical emergency service |
 | **INSP-TL**, Instituto Nacional de Saúde Pública de Timor-Leste | National Institute of Public Health: training, research, national laboratory, health data |
 
+[Photo: Workers, some from the national medicines service (INFPM, formerly SAMES), move donated COVID-19 vaccine into a cold truck, February 2022. U.S. Department of State, Public domain]
+
 # Before you start work: the steps
 
-**These steps are for organisations running programmes. For a short clinical visit, ask the partnership department and your host hospital which approvals and
-professional registrations you need.** The manual does not say.
+**These steps are for organisations running programmes. For a short clinical visit**, follow the [step-by-step clearance guide for visiting medical teams](https://sites.google.com/view/tlsghealth/mds-clearance-process)
+kept by the TL-SG Health Collective, and ask the partnership department and your host hospital which approvals and
+professional registrations you need. The guide is written for teams running free clinics, and the Ministry's manual does not cover short visits.
 
 The steps come from the Ministry's own [Partnership Manual](https://drive.google.com/file/d/1iaBFMu0xZHt3sWb0o5tu4kI3TtE4Z9zm/view) (July 2022), unless another source is given.
 
@@ -428,7 +443,7 @@ around today's system (Section 5).
 
 ## Section 05 — How health services are organised and delivered
 
-(text updated 2026-12-31; NOT reviewed by a human)
+(text updated 2027-01-01; NOT reviewed by a human)
 
 # Three levels of care
 
@@ -536,6 +551,7 @@ and in Oecusse, Ainaro and Lautem.
 | **Mental health** | Community support, and a psychosocial rehabilitation centre at HNGV | **PRADET** |
 | **Violence against women and children** | Safe rooms inside the Dili, Baucau and Oecusse hospitals, for treatment and forensic records | **PRADET**, Casa Vida, FOKUPERS |
 | **Palliative care** | Home and village care | **SABEH**, the only provider identified |
+| **Dental care** | Dental nurses at hospitals and some health centres (see below) | Klibur Domin, Maluk Timor, visiting dental teams |
 
 **Several programme plans and grants end in 2026**: nutrition, HIV and hepatitis, and the current Global Fund TB/HIV
 and malaria grants. Ask what follows before planning beyond that.
@@ -562,12 +578,59 @@ exist yet (Section 4).
 The Ministry publishes no bed counts. The HNGV range comes from one paper,
 [Salendo et al., 2022](https://doi.org/10.1097/md.0000000000032113). No published figure was found for the other hospitals.
 
-# Private and faith-based care
+# Private, NGO and church care
 
-The private sector is small: **52 registered facilities**, mostly clinics and pharmacies. The best-known private hospital is **StarKing Medical Center** in Dili.
+**Most people use public services.** In the 2025–26 survey, 59% of young children with diarrhoea were taken to a public facility and 3% to a private one.
+Fewer than 1% of births were in a private facility. Private care is mainly in Dili.
 
-Church and NGO clinics matter more than the statistics suggest, because nobody counts them. **Bairo Pite Clinic**, **Klibur
-Domin** and **Maluk Timor** are examples (Section 8).
+| Type | What there is |
+|---|---|
+| **Private hospital** | **StarKing Medical Center**, Dili. It opened in February 2026 as the country's first private hospital. It has a 24-hour emergency room, a laboratory, CT and MRI, and was preparing 60 beds ([Tatoli](https://tatoli.tl/2026/04/09/ekipamentu-iha-starking-medical-center-sufisiente-ona-atu-atende-pasiente-sira/)). It signed a [cooperation agreement with the Ministry](https://tatoli.tl/2026/10/28/governu-star-king-medical-center-asina-mou-hametin-kooperasaun-iha-setor-saude/) in October 2026 |
+| **GP and general clinics** | [Dili Medical Center](https://www.dilimedcenter.com/) is open 24 hours. [Cindranita Clinic & Laboratory](https://doctor.tl/laboratories) lists laboratory tests, X-ray, ultrasound and dental care. Several clinics also hold a pharmacy licence |
+| **Pharmacies** (*farmásia*, often called *apotik*) | The regulator's [register of October 2025](https://apps.ms.gov.tl/dnfm/docs/doc/FARMACIA.xlsx) has 129 entries, about two-thirds of them in Dili. It lists none in Aileu or Manufahi |
+| **NGO and church clinics** | **Bairo Pite Clinic** and **Klibur Domin** are well known, and **Marie Stopes** provides reproductive health care (Section 8). Nobody counts these clinics, so they matter more than the statistics suggest |
+
+**Your patients may already have taken antibiotics.** A 2026 study based on interviews with pharmacy staff in Dili found that selling them without a prescription was
+[common practice](https://pubmed.ncbi.nlm.nih.gov/42241440/).
+
+**Private clinics and pharmacies need the Ministry's authorisation**, under [Decree-Law 88/2020 for clinics and Decree-Law 2/2025 for medicines](https://tatoli.tl/2026/12/29/ministeriu-saude-autoriza-icc-funsiona-fali-radiolojia-atu-atende-publiku/).
+Its inspectors [visit and fine them](https://tatoli.tl/2026/04/24/ms-halo-inspesaun-ba-klinika-farmasia-privada-sira-iha-dili-likisa-manatutu/).
+
+**About these numbers, and clinics that have closed**
+
+- WHO's strategy counts **52 registered private facilities**, mostly clinics and pharmacies. The pharmacy register alone is longer. It includes branches and
+  some expired licences, and the two lists were made at different times.
+- Being on the register shows that a licence was issued, not that the shop is open today.
+- **Stamford Medical**, a Dili clinic still found in older lists, [announced that it would close](https://www.stamfordmedical.com/) after 4 May 2026.
+- No published price list for private care was found.
+
+# Dental care
+
+**Dental care is limited, and most of it is given by dental nurses.** The country had 13 registered dentists and 46 dental nurses
+in 2024 ([Maluk Timor](https://maluktimor.org/2024/11/13/filling-the-gap-in-timor-lestes-oral-healthcare-system/)). Fewer than 2% of adults have ever seen a dentist (Section 3).
+
+[Photo: Dental students at the University of Dili clinic with a visiting US Navy dentist, August 2026. U.S. Navy photo by Petty Officer 1st Class Joseph Vazquez, Public domain]
+
+**In the public system**, the national hospital, referral hospitals and some community health centres offer check-ups, urgent treatment
+and basic fillings. The plan was for every hospital and health centre to offer dental care, but only 31 facilities did when the Ministry last [counted, around 2014](https://extranet.who.int/ncdccs/Data/TLS_B8_Timor-Leste%20Strategic%20Plan%20for%20Oral%20Health%202015-2020%20final%20draft.pdf).
+In 2025 a visiting team found a broken dental unit at the government clinic in Viqueque and called this [a common problem](https://timordentalprogram.org/2025/09/03/tldp-team-2-june-2025/).
+
+**Outside the public system:**
+
+- **Private:** [Cindranita Clinic](https://doctor.tl/laboratories) in Dili lists a dental clinic.
+- **[Klibur Domin](https://kliburdomin.tl/facilities/)** treats any Timorese patient free of charge.
+- **[Balibó Dental Clinic](https://balibohouse.com/our-work/balibo-dental-clinic/)**, in Bobonaro, has a Timorese dentist, dental nurse and assistant.
+- **[Timor-Leste Dental Program](https://timordentalprogram.org/2026/12/13/tldp-team-5/)** sends Australian volunteers to work alongside local clinicians in the districts.
+
+**Training:** the University of Dili has a dental department. It [gave free check-ups with the Ministry](https://tatoli.tl/2024/03/16/ms-fo-konsulta-nehan-gratuita-iha-ambitu-selebrasaun-loron-mundial-saude-oral/) on World Oral Health Day 2024.
+The dentists' association is ADETIL.
+
+**What is not known about dental care**
+
+Counts of dentists differ: WHO recorded 10 in 2019. The national oral health strategy ran from 2015 to 2020 and no later one was found.
+WHO's [oral health profile](https://cdn.who.int/media/docs/default-source/country-profiles/oral-health/oral-health-tls-2022-country-profile.pdf) says basic dental care is available in public
+primary care, and estimates that 45% of children aged one to nine have untreated tooth decay (2019). No opening hours or fees for government dental clinics were
+found. The Balibó clinic's page appears to date from 2017, so check before sending anyone.
 
 # Health information
 
@@ -583,6 +646,7 @@ of what is recorded is the weaker point (Section 5b).
 - [General State Budget 2026](https://www.laohamutuk.org/econ/OGE26/FinalBooks/Relatorio_ENG.pdf): HNGV construction
 - [DHIS2 case study on Timor-Leste immunisation](https://dhis2.org/timor-leste-immunization/)
 - [Tatoli, September 2021](https://en.tatoli.tl/?p=13447): household registration
+- [Demographic and Health Survey 2025–26](https://dhsprogram.com/pubs/pdf/FR405/FR405.pdf): use of private care for births and childhood diarrhoea
 
 ---
 
@@ -708,9 +772,43 @@ that, ask the Ministry and the municipality.
 
 ---
 
+## Section 05c — Recent videos from the health sector
+
+(text updated 2027-01-01; NOT reviewed by a human)
+
+# What the news is showing
+
+Short, recent reports about health in Timor-Leste. Each was under six months old when this list was last
+renewed, and the list is renewed at each review of this page. They show what is being discussed, and a news report is not a checked statistic.
+
+**Services and the people who run them**
+
+- **[Timor-Leste expands specialised healthcare](https://www.youtube.com/watch?v=el6Z_VFRwHI)** (RTTL, 4 October 2026, 4 min, English). Twenty-six Timorese specialist doctors and nurses come home after three years of training in Cuba, three of them cancer doctors.
+- **[New maternity centre in Lolotoe](https://www.youtube.com/watch?v=639lvJZ_wgo)** (RTTL, 17 December 2026, 4 min, English). An emergency obstetric centre opens in a remote part of Bobonaro.
+- **[Health in Manufahi Municipality](https://www.youtube.com/watch?v=FdCXqLSUDFk)** (UNICEF Timor-Leste, 27 October 2026, 2 min, English). A mobile team walks to remote families with vaccines and nutrition advice.
+- **[Conditions at the Hato Lelo health post](https://www.youtube.com/watch?v=IxtkTjg8vGk)** (RTTL, 31 October 2026, 3 min, Portuguese). Staff at a rural post in Ainaro describe a one-bed delivery room and poor roads to the next level of care.
+
+**Diseases and patients**
+
+- **[New survey on maternal and child mortality](https://www.youtube.com/watch?v=3n3MGWWYPXo)** (RTTL, 24 December 2026, 4 min, English). The launch of the Demographic and Health Survey used throughout this page.
+- **[Tuberculosis in Ainaro](https://www.youtube.com/watch?v=1rmdAweVooc)** (RTTL, 27 October 2026, 2 min, Portuguese). A municipality reports 92 cases so far in 2026.
+- **[Kidney patients at the national hospital](https://www.youtube.com/watch?v=7LQ5oRgmaFE)** (RTTL, 23 November 2026, 4 min, Portuguese). Dialysis demand and deaths at HNGV in 2026.
+- **[Survivors call for better cancer support](https://www.youtube.com/watch?v=esdC8bhbvg0)** (RTTL, 8 November 2026, 6 min, English). Patients describe late diagnosis and travel abroad for treatment.
+- **[Breaking the silence around mental health](https://www.youtube.com/watch?v=PGhS0ficICg)** (RTTL, 22 October 2026, 6 min, English). This one discusses suicide.
+
+**Policy and money**
+
+- **[The Ministry and StarKing Medical Center agree to work together on heart patients](https://www.youtube.com/watch?v=EKWP0aptGow)** (RTTL, 31 December 2026, 4 min, Tetun). A public and private partnership for cardiovascular care.
+- **[The Minister answers Parliament on pharmacies and medicines](https://www.youtube.com/watch?v=fpzD2cTgNec)** (TATOLI, 4 December 2026, 8 min, Tetun). From the debate on the 2027 budget.
+- **[Parliament approves the Ministry's 2027 budget](https://www.youtube.com/watch?v=oHz7Z7xWFik)** (TVE Timor Ofisial, 28 November 2026, 13 min, Tetun). The vote on about US$81 million for the Ministry of Health.
+
+*RTTL is the national broadcaster and TATOLI is the national news agency. Some titles are shortened or translated.*
+
+---
+
 ## Section 06 — Workforce and training
 
-(text updated 2026-12-31; NOT reviewed by a human)
+(text updated 2027-01-01; NOT reviewed by a human)
 
 # The workforce today
 
@@ -738,6 +836,8 @@ being linked to the health information system.
 **Six institutions, one public and five private, produce more than 800 health professionals a year** (WHO CCS 2026–2030). The public one is
 **Universidade Nacional Timor Lorosa'e (UNTL)**. It teaches medicine, nursing, midwifery, pharmacy, laboratory techniques,
 nutrition and biomedicine.
+
+[Photo: Timorese doctors complete their final assessment in basic life support at the national hospital, June 2014. U.S. Navy photo by Petty Officer 1st Class Dustin Q. Diaz, CC BY-NC 2.0]
 
 **Most of the country's doctors were trained by Cuba**, in Cuba or by the Cuban Medical Brigade in Timor-Leste. That is why primary care follows a family-health model and why some clinicians work in
 Spanish. In 2010 about 450 Timorese students were studying medicine in Cuba.
@@ -901,7 +1001,7 @@ Financing data read on 29 December 2026.
 
 ## Section 08 — Who is doing what
 
-(text updated 2026-12-31; NOT reviewed by a human)
+(text updated 2027-01-01; NOT reviewed by a human)
 
 # How to use this list
 
@@ -910,7 +1010,7 @@ Financing data read on 29 December 2026.
 
 **A dead website here does not mean a dead organisation.** Many are active only on Facebook.
 
-If you are listed and something is wrong, or you would rather not be listed, use the form in Section 13.
+Section 14 names the people who lead many of these organisations. If you are listed and something is wrong, or you would rather not be listed, use the form in Section 13.
 
 **Web addresses that mislead**
 
@@ -955,6 +1055,8 @@ Recent: launched a TB programme in Dili and published a Biannual Report 2024–2
 
 ## Maluk Timor
 
+*Disclosure: the person who maintains this page used to be involved with this organisation (see the end of this section).*
+
 **A large health NGO that supports primary care and trains health workers.** A non-religious not-for-profit with **two entities** — *Associação Maluk Timor* (Timorese board) and
 **Maluk Timor Australia** — working to advance primary health care.
 
@@ -973,6 +1075,8 @@ Publishes **annual reports**, including a 2025 Annual Impact Report.
 Australian postal address: Level 14, 60 Martin Place, Sydney 2000
 
 ## SABEH — *Saúde Ba Ema Hotu* ("Healthcare For All")
+
+*Disclosure: the person who maintains this page is involved with this organisation (see the end of this section).*
 
 **The first health volunteer organisation to provide family and community palliative care in
 Timor-Leste**, and the only provider identified here.
@@ -1103,7 +1207,12 @@ No website or contact was found. [facebook.com/EstrelaPlus](https://www.facebook
 
 # Other organisations
 
-- **Klibur Domin** — [kliburdomin.tl](https://kliburdomin.tl/)
+- **Bairo Pite Clinic** — a community clinic in Dili, run by a Timorese foundation. It was [active in October 2026](https://tatoli.tl/2026/10/16/klinika-bairru-pite-husu-inan-aman-atu-prepara-aihan-nutritivu-ba-oan-sira/).
+- **Klibur Domin** — inpatient and TB care, and a free dental clinic. [kliburdomin.tl](https://kliburdomin.tl/)
+- **The Leprosy Mission** — [country page](https://www.leprosymission.org/tlm-in-your-country/timor-leste)
+- **World Vision Timor-Leste** — an international NGO working with rural communities, [active in Covalima in 2026](https://www.eeas.europa.eu/delegations/timor-leste/eu-ambassador-visits-covalima-witness-impact-power-and-earth-projects_en).
+- **Balibó Dental Clinic** and **Timor-Leste Dental Program** — dental care in the districts (Section 5).
+- **Professional associations** — AMTL (doctors), APTL (midwives) and ADETIL (dentists). Section 14 names their leaders where a public source does.
 - **HIAM Health** — [hiamhealth.org](https://hiamhealth.org/)
 - **Marie Stopes Timor-Leste** — [mariestopes.tl](https://www.mariestopes.tl/). An MSI affiliate rather
   than a local NGO, but a major sexual and reproductive health provider that **supports public
@@ -1191,25 +1300,30 @@ Only organisations' own published contacts are given.
 
 # Conflict of interest
 
-**The person who maintains this page is involved with Equitech Collective**, which is listed above. It is included because it works with
-SABEH, the Ministry of Health and WHO on primary care in Timor-Leste. Its entry says only what the organisation publishes about itself and
-does not judge its quality or reach. If it reads as promotional, please say so in Section 13.
+**The person who maintains this page has ties to three organisations listed above:**
+
+- **Equitech Collective:** is involved with it.
+- **SABEH:** is involved with it.
+- **Maluk Timor:** used to be involved with it.
+
+They are included because they work on primary care in Timor-Leste. Their entries say only what the organisations publish about themselves and
+do not judge their quality or reach. If one reads as promotional, please say so in Section 13.
 
 ---
 
 ## Section 08b — National guidelines, policies and key documents
 
-(text updated 2026-12-31; NOT reviewed by a human)
+(text updated 2027-01-01; NOT reviewed by a human)
 
 # Start with the shared library
 
-**[Health Timor-SG Resources](https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft)** is a Google Drive library that anyone can open. It holds about a hundred
+**[Health Timor-SG Resources](https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft)** is a Google Drive library that anyone can open. It holds about 165
 files, sorted by topic: national guidelines, the Ministry's partnership manuals, teaching materials, health talks, medication lists and published
 research. It is kept by the people behind the TL-SG Health Collective.
 
 **About the library**
 
-It is linked with its owner's permission and was last inventoried on 28 August 2026. Files can change, and being in the library does
+It is linked with its owner's permission and was last inventoried on 1 January 2027. Files can change, and being in the library does
 not mean the Ministry endorses a document. If you know of a national guideline that is missing here, tell us in Section 13.
 
 # Where to find national documents
@@ -1362,6 +1476,7 @@ This list is built automatically, section by section.
 
 - National Health Sector Strategic Plan II (2020–2030): https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf
 - WHO Country Cooperation Strategy 2026–2030: https://iris.who.int/handle/10665/385106
+- announced recruitment for 1,630 permanent posts: https://tatoli.tl/2026/12/30/kaleidoskopiu-2026-ms-rekruta-profisional-saude-1-630-koloka-ba-fasilidade-saude-iha-tl/
 - facebook.com/MinisteriodaSaudeTL: https://www.facebook.com/MinisteriodaSaudeTL
 - Health Timor-SG Resources: https://drive.google.com/drive/folders/1CWgBpaObmQYRaHnDayizum_ugJdvb-Ft
 
@@ -1380,6 +1495,7 @@ This list is built automatically, section by section.
 - WHO Country Cooperation Strategy 2026–2030: https://iris.who.int/handle/10665/385106
 - Food and Nutrition Survey 2020: https://www.unicef.org/timorleste/media/4606/file/Digital_Eng_TL%20Food%20Nutrition%20Survey%202020_FINAL_20%204%202022.pdf
 - WHO Global Tuberculosis Report 2026: https://iris.who.int/server/api/core/bitstreams/726b4727-ac22-432d-96e7-563210b8fb32/content
+- releasing mosquitoes that carry Wolbachia: https://www.menzies.edu.au/icms_docs/344751_MEDIA_RELEASE_Completion_of_Wolbachia_mosquito_release_activities_in_Dili.pdf
 - Global Fund's data: https://data-service.theglobalfund.org/iati/activities-xml/TLS-C-MOH
 - launched in July 2024: https://www.who.int/timorleste/news/detail/19-07-2024-timor-leste-launches-hpv-vaccine-for-11-14-years-girls
 - Global Health Data Exchange: https://ghdx.healthdata.org/record/timor-leste-national-expanded-program-immunization-coverage-evaluation-survey-2023
@@ -1388,6 +1504,7 @@ This list is built automatically, section by section.
 **Section 4: Governance**
 
 - Decree-Law No. 46/2023: https://faolex.fao.org/docs/pdf/tim221893.pdf
+- step-by-step clearance guide for visiting medical teams: https://sites.google.com/view/tlsghealth/mds-clearance-process
 - Ministry of Health Partnership Manual (2022): https://drive.google.com/file/d/1iaBFMu0xZHt3sWb0o5tu4kI3TtE4Z9zm/view
 - Decree-Law No. 84/2022: https://www.mj.gov.tl/jornal/public/docs/2022/serie_1/SERIE_I_NO_47.pdf
 - facebook.com/mdsinsptl: https://www.facebook.com/mdsinsptl/
@@ -1409,9 +1526,27 @@ This list is built automatically, section by section.
 - electronic tracker: https://www.who.int/timorleste/news/detail/04-06-2026-immunization-goes-digital-in-timor-leste-with-launch-of-e-tracker
 - WHO PEN package, Timor-Leste protocols: https://drive.google.com/file/d/1CYrT62a7PodEUa8ZYipeHmhyxeRocdA8/view
 - Salendo et al., 2022: https://doi.org/10.1097/md.0000000000032113
+- Tatoli: https://tatoli.tl/2026/04/09/ekipamentu-iha-starking-medical-center-sufisiente-ona-atu-atende-pasiente-sira/
+- cooperation agreement with the Ministry: https://tatoli.tl/2026/10/28/governu-star-king-medical-center-asina-mou-hametin-kooperasaun-iha-setor-saude/
+- Dili Medical Center: https://www.dilimedcenter.com/
+- Cindranita Clinic & Laboratory: https://doctor.tl/laboratories
+- register of October 2025: https://apps.ms.gov.tl/dnfm/docs/doc/FARMACIA.xlsx
+- common practice: https://pubmed.ncbi.nlm.nih.gov/42241440/
+- Decree-Law 88/2020 for clinics and Decree-Law 2/2025 for medicines: https://tatoli.tl/2026/12/29/ministeriu-saude-autoriza-icc-funsiona-fali-radiolojia-atu-atende-publiku/
+- visit and fine them: https://tatoli.tl/2026/04/24/ms-halo-inspesaun-ba-klinika-farmasia-privada-sira-iha-dili-likisa-manatutu/
+- announced that it would close: https://www.stamfordmedical.com/
+- Maluk Timor: https://maluktimor.org/2024/11/13/filling-the-gap-in-timor-lestes-oral-healthcare-system/
+- counted, around 2014: https://extranet.who.int/ncdccs/Data/TLS_B8_Timor-Leste%20Strategic%20Plan%20for%20Oral%20Health%202015-2020%20final%20draft.pdf
+- a common problem: https://timordentalprogram.org/2025/09/03/tldp-team-2-june-2025/
+- Klibur Domin: https://kliburdomin.tl/facilities/
+- Balibó Dental Clinic: https://balibohouse.com/our-work/balibo-dental-clinic/
+- Timor-Leste Dental Program: https://timordentalprogram.org/2026/12/13/tldp-team-5/
+- gave free check-ups with the Ministry: https://tatoli.tl/2024/03/16/ms-fo-konsulta-nehan-gratuita-iha-ambitu-selebrasaun-loron-mundial-saude-oral/
+- oral health profile: https://cdn.who.int/media/docs/default-source/country-profiles/oral-health/oral-health-tls-2022-country-profile.pdf
 - National Health Sector Nutrition Strategic Plan 2022–2026: https://www.unicef.org/timorleste/media/4766/file/unicef%20National%20Health%20Sector%20Nutrition%20Strategic%20Plan%202022-2026%20Eng-low%20res.pdf
 - General State Budget 2026: https://www.laohamutuk.org/econ/OGE26/FinalBooks/Relatorio_ENG.pdf
 - DHIS2 case study on Timor-Leste immunisation: https://dhis2.org/timor-leste-immunization/
+- Timor-Leste Demographic and Health Survey 2025–26, final report: https://dhsprogram.com/pubs/pdf/FR405/FR405.pdf
 
 **Section 5b: How services are performing, and where the gaps are**
 
@@ -1420,6 +1555,21 @@ This list is built automatically, section by section.
 - WHO Country Cooperation Strategy 2026–2030: https://iris.who.int/handle/10665/385106
 - National Health Sector Strategic Plan II (2020–2030): https://apps.ms.gov.tl/hris/mdoc/PENSS%20II_eng.pdf
 - National Multisector Nutrition Action Plan 2024–2030: https://www.unicef.org/timorleste/reports/national-multisector-nutrition-action-plan-2024-2030
+
+**Section 5c: Recent videos from the health sector**
+
+- Timor-Leste expands specialised healthcare: https://www.youtube.com/watch?v=el6Z_VFRwHI
+- New maternity centre in Lolotoe: https://www.youtube.com/watch?v=639lvJZ_wgo
+- Health in Manufahi Municipality: https://www.youtube.com/watch?v=FdCXqLSUDFk
+- Conditions at the Hato Lelo health post: https://www.youtube.com/watch?v=IxtkTjg8vGk
+- New survey on maternal and child mortality: https://www.youtube.com/watch?v=3n3MGWWYPXo
+- Tuberculosis in Ainaro: https://www.youtube.com/watch?v=1rmdAweVooc
+- Kidney patients at the national hospital: https://www.youtube.com/watch?v=7LQ5oRgmaFE
+- Survivors call for better cancer support: https://www.youtube.com/watch?v=esdC8bhbvg0
+- Breaking the silence around mental health: https://www.youtube.com/watch?v=PGhS0ficICg
+- The Ministry and StarKing Medical Center agree to work together on heart patients: https://www.youtube.com/watch?v=EKWP0aptGow
+- The Minister answers Parliament on pharmacies and medicines: https://www.youtube.com/watch?v=fpzD2cTgNec
+- Parliament approves the Ministry's 2027 budget: https://www.youtube.com/watch?v=oHz7Z7xWFik
 
 **Section 6: Workforce and training**
 
@@ -1477,7 +1627,10 @@ This list is built automatically, section by section.
 - casavidatimorleste.org: https://casavidatimorleste.org/
 - fokupers.org: https://www.fokupers.org/
 - facebook.com/EstrelaPlus: https://www.facebook.com/EstrelaPlus/
+- active in October 2026: https://tatoli.tl/2026/10/16/klinika-bairru-pite-husu-inan-aman-atu-prepara-aihan-nutritivu-ba-oan-sira/
 - kliburdomin.tl: https://kliburdomin.tl/
+- country page: https://www.leprosymission.org/tlm-in-your-country/timor-leste
+- active in Covalima in 2026: https://www.eeas.europa.eu/delegations/timor-leste/eu-ambassador-visits-covalima-witness-impact-power-and-earth-projects_en
 - hiamhealth.org: https://hiamhealth.org/
 - mariestopes.tl: https://www.mariestopes.tl/
 - ten doctors and midwives: https://www.vagaservisu.com/2026/11/vaga-servisu-medical-doctor-and-midwife.html
@@ -1594,6 +1747,71 @@ This list is built automatically, section by section.
 
 - Suggest an addition or correction: https://docs.google.com/forms/d/e/1FAIpQLSelnnVhohWkmmCZB94H0Y50TcVswLJQP0T6LwfizEKkIW17rg/viewform
 
+**Section 14: People and organisations in the health sector**
+
+- Tatoli, December 2026: https://tatoli.tl/2026/12/15/konstrusaun-edifisiu-pediatria-andar-lima-hngv-atinje-ona-100/
+- Tatoli, September 2026: https://en.tatoli.tl/2026/09/30/timor-leste-and-cuba-extend-cooperation-agreement-in-the-health-sector/15/
+- Tatoli, September 2026: https://tatoli.tl/2026/09/19/amtl-selebra-aniversariu-ba-da-21-ho-apelu-ba-estabelese-konsellu-mediku/
+- Tatoli, October 2026: https://tatoli.tl/2026/10/30/governu-rejista-ema-ho-problema-saude-mental-iha-timor-leste-hamutuk-4-925/
+- Tatoli, October 2026: https://tatoli.tl/2026/10/20/menzies-fo-formasaun-ba-profisonal-saude-hasae-kapasidade-servisu-kuidadu-kritiku/
+- Tatoli, October 2026: https://tatoli.tl/2026/10/28/governu-star-king-medical-center-asina-mou-hametin-kooperasaun-iha-setor-saude/
+- Tatoli, August 2026: https://tatoli.tl/2026/08/26/ms-oms-halo-media-briefing-ba-jornalista-sira-atu-kobertura-ba-rc79-iha-tl/
+- Tatoli, April 2026: https://tatoli.tl/2026/04/24/ms-halo-inspesaun-ba-klinika-farmasia-privada-sira-iha-dili-likisa-manatutu/
+- Tatoli, May 2026: https://tatoli.tl/2026/05/11/2025-inan-isin-rua-78-asesu-fasilidade-saude-hodi-hetan-kuidadu-antenatal-care/
+- Tatoli, November 2026: https://tatoli.tl/2026/11/20/graduadu-nutrisionista-harii-asosiasaun-profisional-nutrisionista-timor-leste/
+- Tatoli, June 2026: https://tatoli.tl/2026/06/11/me-no-ms-promove-saude-eskolar-ba-estudante-ensinu-sekundariu/
+- Tatoli, December 2026: https://tatoli.tl/2026/12/15/janeiru-outubru-governu-transfere-pasiente-281-ba-rai-liur/
+- Tatoli, June 2026: https://tatoli.tl/2026/06/10/inpm-sei-sosa-ekipamentu-reajente-ho-orsamentu-retifikativu-millaun-3-resin/
+- Tatoli, April 2026: https://tatoli.tl/2026/04/15/ospital-referal-oekusi-benefisia-makina-raiu-x-husi-ms/
+- Tatoli, December 2026: https://tatoli.tl/2026/12/30/kaleidoskopiu-2026-ms-rekruta-profisional-saude-1-630-koloka-ba-fasilidade-saude-iha-tl/
+- Tatoli, July 2026: https://tatoli.tl/2026/07/08/aniversariu-tatoli-hngv-husu-tatoli-fo-sai-informasaun-neebe-loos-no-kredivel/
+- Tatoli, October 2026: https://tatoli.tl/2026/10/23/ai-moruk-anestesia-disponivel-iha-hospital-nasional-guido-valadares/
+- Tatoli, December 2026: https://tatoli.tl/2026/12/11/insptl-rejista-pasiente-neebe-mate-tanba-raiva-hamutuk-55/
+- Tatoli, November 2026: https://tatoli.tl/2026/11/11/infpm-ai-moruk-kontainer-haat-iha-ona-portu-tibar/
+- Tatoli, August 2026: https://tatoli.tl/2026/08/31/ms-prepara-profisional-saude-40-atende-populasaun-durante-transladasaun-haloot-restu-mortal-preladu-nain-haat/
+- Tatoli, November 2026: https://tatoli.tl/2026/11/10/estoke-tubu-vacutainer-menus-laboratoriu-nasional-rekolla-400-husi-ospital-referal-sira/
+- Tatoli, August 2026: https://tatoli.tl/2026/08/04/governu-apoia-konstrusaun-kapelina-iha-horex-baukau/
+- Tatoli, February 2026: https://tatoli.tl/2026/02/25/diretor-ospital-maubisse-husu-ms-konsistente-haruka-profisional-saude-halao-estudu-iha-rai-liur/
+- Tatoli, December 2026: https://tatoli.tl/2026/12/03/ospital-maliana-halo-atendimentu-primariu-ba-pasiente-100-too-300-kada-loron/
+- Tatoli, May 2026: https://tatoli.tl/2026/05/07/ms-koloka-ona-profisional-saude-10-ba-aileu-maibe-seidauk-sufisiente/
+- Tatoli, September 2026: https://tatoli.tl/2026/09/03/husi-evidensia-ba-asaun-bobonaru-hametin-kontrolu-ba-moras-bruseloze/
+- Tatoli, September 2026: https://tatoli.tl/2026/09/10/ssm-kovalima-planea-koloka-pesoal-saude-ba-postu-foun/
+- Tatoli, October 2026: https://tatoli.tl/2026/10/14/dom-aleixo-no-cristo-rei-sai-area-risku-ba-kazu-dengue/
+- Tatoli, July 2026: https://tatoli.tl/2026/07/08/suplementu-folic-acid-iha-servisu-saude-ermera-stock-out/
+- Tatoli, July 2026: https://tatoli.tl/2026/07/06/servisu-saude-likisa-rejista-ira-hamutuk-rihun-21-258/
+- Tatoli, December 2026: https://tatoli.tl/2026/12/09/saude-oekusi-klarifika-klinika-fuan-muda-fatin-laos-taka/
+- Tatoli, April 2026: https://tatoli.tl/2026/04/16/baukau-deteta-kazu-raiva-vikeke-husu-vasinasaun-kontinua/
+- new regional president on 4 January 2027: https://tatoli.tl/2026/12/30/salvador-da-cruz-sei-halo-ezersisiu-ba-funsionariu-oekusi-tuir-orsamentu-2027/
+- National Parliament: https://www.parlamento.tl/komisaun/9/1
+- Tatoli, November 2026: https://tatoli.tl/2026/11/10/reitor-untl-husu-universidade-sira-fo-kontribuisaun-konkreta-ba-dezenvolvimentu-nasional-liuhusi-peskiza/
+- Tatoli, June 2026: https://tatoli.tl/2026/06/01/oms-husu-untl-aumenta-materia-chiropratic-iha-kurrikulu/
+- Tatoli, March 2026: https://en.tatoli.tl/2026/03/24/uct-sees-mbbs-collaboration-with-india-strengthening-medical-education-in-timor-leste/13/
+- Tatoli, March 2026: https://tatoli.tl/2026/03/07/reitor-unpaz-enkoraja-estudante-tenke-estuda-hodi-hatutan-eroi-sira-nia-mehi/
+- Tatoli, April 2026: https://tatoli.tl/2026/04/14/unpaz-apoiu-ms-halo-promosaun-edukasaun-saude-kona-ba-dengue-ba-komunidade/
+- Tatoli, November 2026: https://tatoli.tl/2026/11/13/governu-unfpa-reviza-kurrikulu-padraun-nasional-ba-edukasaun-parteira/
+- FONGTIL, 2026–2031 term: https://fongtil.org.tl/asina-kontratu-servisu-ba-diretor-ezekutivu-fongtil-periodu-2026-2031/
+- WHO, August 2026: https://www.who.int/timorleste/news/detail/25-08-2026-what-can-ai-mean-for-the-future-of-health-in-timor-leste
+- Tatoli, March 2026: https://tatoli.tl/2026/03/18/fundasaun-alola-no-governu-kapasita-feto-potensial-hola-parte-iha-lideransa-poder-lokal/
+- Maluk Timor, no date: https://maluktimor.org/groups/maluk-timor/
+- Maluk Timor, no date: https://maluktimor.org/groups/maluk-timor-australia/
+- Tatoli, October 2026: https://tatoli.tl/2026/10/16/klinika-bairru-pite-husu-inan-aman-atu-prepara-aihan-nutritivu-ba-oan-sira/
+- The Leprosy Mission, no date: https://www.leprosymission.org/tlm-in-your-country/timor-leste
+- EU Delegation, August 2026: https://www.eeas.europa.eu/delegations/timor-leste/eu-ambassador-visits-covalima-witness-impact-power-and-earth-projects_en
+- WHO, November 2026: https://www.who.int/timorleste/news/detail/12-11-2026-timor-leste-charts-path-to-safer-medicines-in-new-asean-era
+- UNICEF, no date: https://www.unicef.org/timorleste/our-representative
+- Tatoli, November 2026: https://en.tatoli.tl/2026/11/20/timor-leste-seizes-historic-future-launch-of-the-2026-state-of-world-population-report-empowers-a-new-generation/17/
+- Tatoli, October 2026: https://en.tatoli.tl/2026/10/29/timor-leste-undp-and-eu-discuss-digital-transformation-priorities/16/
+- EU Delegation, February 2026: https://www.eeas.europa.eu/delegations/timor-leste/european-union-un-agencies-and-timor-leste-government-launch-steering-committee-nutrition-and-social_en
+- World Bank, July 2026: https://www.worldbank.org/en/news/press-release/2026/07/28/development-partners-power-timor-leste-s-energy-future-with-landmark-investment
+- ADB, 2026: https://www.adb.org/news/adb-appoints-new-country-director-timor-leste-2026
+- Tatoli, January 2026: https://tatoli.tl/2026/01/16/vise-assanami-no-estrutura-ccm-diskute-moras-malaria-tuberkuloze-no-hiv-sida/
+- Australian Embassy, no date: https://timorleste.embassy.gov.au/dili/aboutus_ambassador.html
+- Menzies, March 2026: https://www.menzies.edu.au/icms_docs/344751_MEDIA_RELEASE_Completion_of_Wolbachia_mosquito_release_activities_in_Dili.pdf
+- Tatoli, December 2026: https://en.tatoli.tl/2026/12/10/u-s-and-timor-leste-advance-emergency-communications-and-higher-education-cooperation-under-rhode-island-state-partnership-program/16/
+- Embassy of Timor-Leste in Tokyo, December 2026: https://tl-embassytokyo.org/road-to-2027-9/
+- UNICEF, January 2026: https://www.unicef.org/timorleste/press-releases/government-timor-leste-koica-and-unicef-launch-initiative-expand-early-childhood
+- led by Cowater with The Asia Foundation: https://www.cowater.com/cowater-international-appointed-to-deliver-three-new-australian-government-partnerships-in-timor-leste/
+
 **How the page is produced and updated**
 
 About every 90 days an AI agent checks the sources again and updates the text. A separate script publishes it. Automated checks catch
@@ -1622,7 +1840,7 @@ A few statements name a source with no link, because no working one was found. T
 
 ## Section 11 — Limitations
 
-(text updated 2026-12-31; NOT reviewed by a human)
+(text updated 2027-01-01; NOT reviewed by a human)
 
 # What this page cannot tell you
 
@@ -1647,7 +1865,7 @@ These may exist. Ask the institution concerned.
 # What goes out of date fastest
 
 1. Contact details and the status of organisations (Section 8)
-2. Names of office-holders (Section 4)
+2. Names of office-holders (Section 4, Section 14), and the recent videos (Section 5c)
 3. Grants and programme plans, several of which end in 2026 (Section 5)
 4. Budget figures (Section 7)
 
@@ -1661,7 +1879,7 @@ If something is wrong, especially about your own organisation, please use the fo
 
 ## Section 12 — What has changed
 
-(text updated 2026-12-31; NOT reviewed by a human)
+(text updated 2027-01-01; NOT reviewed by a human)
 
 # This edition
 
@@ -1674,6 +1892,17 @@ listed below.
 
 **Compiled from desk research carried out 2026-08-24 and 2026-08-25**, with all data endpoints tested
 live on those dates.
+
+## Updated 2027-01-01
+
+- **Section 5c, new** — recent videos that show what is happening in health in Timor-Leste. Each is under six months old, and the list is renewed at every review.
+- **Section 14, new** — people and organisations: who leads the Ministry, hospitals, municipal services, universities, NGOs, UN agencies and donors, each with
+  a link to the public page that names them.
+- **Section 5 Services** — private care is described in more detail (StarKing Medical Center, GP clinics, pharmacies), and dental care, public and private, is new.
+- **Section 8** — the maintainer's ties to SABEH (current) and Maluk Timor (past) are now disclosed, as the tie to Equitech Collective already was. Bairo Pite Clinic, The Leprosy Mission, World Vision, two dental organisations and the professional
+  associations are added to the list.
+- **Section 4 Governance** — the second Vice-Minister, for hospitals, was missing and has been added, with a link to a step-by-step clearance guide for short clinical visits.
+- **Photographs** — six more, of Timorese health workers, students and leaders at work.
 
 ## Updated 2026-12-31
 
@@ -1804,7 +2033,7 @@ in the footer once published.
 
 ## Section 13 — Suggest an addition or correction
 
-(text updated 2026-12-31; NOT reviewed by a human)
+(text updated 2027-01-01; NOT reviewed by a human)
 
 # Tell us what we have missed or got wrong
 
@@ -1813,7 +2042,7 @@ If you know something this page does not, or it is wrong about you, tell us. You
 Especially welcome:
 
 - **An organisation missing from Section 8**, or one listed that has closed, merged or changed its work.
-- **A contact detail that is wrong**, or a request **not to be listed** — always honoured.
+- **A name, position or contact detail that is wrong**, or a request **not to be listed** — always honoured.
 - **A document or dataset** that should be in the source list, particularly anything published only in
   **Tetun, Portuguese or Indonesian**.
 - **A correction to a figure**, ideally with the source you would use instead.
@@ -1844,9 +2073,144 @@ disagreeing with the page.** One that cannot be confirmed is published as disput
 
 ---
 
+## Section 14 — People and organisations in the health sector
+
+(text updated 2027-01-01; NOT reviewed by a human)
+
+# How to use this list
+
+**These are the people and organisations you are most likely to deal with.** Every name comes from a public page, such as a news report or the
+organisation's own site, and is shown with its position and a link to that page. No phone numbers or private contact details are given here.
+
+**Posts change, so check before you write to someone.** The date shows when the source named the person in that post. If you are
+listed and would rather not be, or something is wrong, tell us in Section 13 and it will be changed.
+
+For what each organisation does, see Section 8. For the steps to follow before starting work, see Section 4.
+
+[Photo: Dr Élia Amaral, now Minister of Health, announces the country's first COVID-19 case in March 2020, when she was Vice-Minister. Ministry of Health, Timor-Leste, Public domain]
+
+# Ministry of Health
+
+| Position | Name | Source |
+|---|---|---|
+| Minister of Health | Dr Élia A. A. dos Reis Amaral | [Tatoli, December 2026](https://tatoli.tl/2026/12/15/konstrusaun-edifisiu-pediatria-andar-lima-hngv-atinje-ona-100/) |
+| Vice-Minister, Institutional Strengthening | José dos Reis Magno | [Tatoli, September 2026](https://en.tatoli.tl/2026/09/30/timor-leste-and-cuba-extend-cooperation-agreement-in-the-health-sector/15/) |
+| Vice-Minister, Hospital Operationalisation | Dr Flávio Brandão | [Tatoli, September 2026](https://tatoli.tl/2026/09/19/amtl-selebra-aniversariu-ba-da-21-ho-apelu-ba-estabelese-konsellu-mediku/) |
+| Director-General, Primary Health Care | Elisabeth Leto Mau | [Tatoli, October 2026](https://tatoli.tl/2026/10/30/governu-rejista-ema-ho-problema-saude-mental-iha-timor-leste-hamutuk-4-925/) |
+| Director-General, Hospital Services | Raimundo dos Santos | [Tatoli, October 2026](https://tatoli.tl/2026/10/20/menzies-fo-formasaun-ba-profisonal-saude-hasae-kapasidade-servisu-kuidadu-kritiku/) |
+| Director-General, Policy, Planning and Cooperation | Florindo Gonzaga | [Tatoli, October 2026](https://tatoli.tl/2026/10/28/governu-star-king-medical-center-asina-mou-hametin-kooperasaun-iha-setor-saude/) |
+| Director-General, Corporate Services | Narcisio Fernandes | [Tatoli, August 2026](https://tatoli.tl/2026/08/26/ms-oms-halo-media-briefing-ba-jornalista-sira-atu-kobertura-ba-rc79-iha-tl/) |
+| Inspector-General of Health | Horácio Fernandes Ribeiro | [Tatoli, April 2026](https://tatoli.tl/2026/04/24/ms-halo-inspesaun-ba-klinika-farmasia-privada-sira-iha-dili-likisa-manatutu/) |
+| National Director, Maternal and Child Health | Madalena Gomes | [Tatoli, May 2026](https://tatoli.tl/2026/05/11/2025-inan-isin-rua-78-asesu-fasilidade-saude-hodi-hetan-kuidadu-antenatal-care/) |
+| National Director, Nutrition | Rosye Bela Joana Benevides Moniz da Silva | [Tatoli, November 2026](https://tatoli.tl/2026/11/20/graduadu-nutrisionista-harii-asosiasaun-profisional-nutrisionista-timor-leste/) |
+| National Director, Health Education and Promotion | Jaime dos Reis Belo | [Tatoli, June 2026](https://tatoli.tl/2026/06/11/me-no-ms-promove-saude-eskolar-ba-estudante-ensinu-sekundariu/) |
+| National Director, Hospital Services Support | Maria Santina de Jesus Gomes | [Tatoli, December 2026](https://tatoli.tl/2026/12/15/janeiru-outubru-governu-transfere-pasiente-281-ba-rai-liur/) |
+| National Director, Pharmacy and Medical Products | Delfim Ferreira | [Tatoli, June 2026](https://tatoli.tl/2026/06/10/inpm-sei-sosa-ekipamentu-reajente-ho-orsamentu-retifikativu-millaun-3-resin/) |
+| National Director, Medical Equipment | Luduvina da Costa Cruz | [Tatoli, April 2026](https://tatoli.tl/2026/04/15/ospital-referal-oekusi-benefisia-makina-raiu-x-husi-ms/) |
+| National Director, Human Resources | Mary Christavaria Lopes | [Tatoli, December 2026](https://tatoli.tl/2026/12/30/kaleidoskopiu-2026-ms-rekruta-profisional-saude-1-630-koloka-ba-fasilidade-saude-iha-tl/) |
+
+# National institutions and hospitals
+
+| Position | Name | Source |
+|---|---|---|
+| Executive Director, HNGV (national hospital) | Nuno Vital Soares | [Tatoli, July 2026](https://tatoli.tl/2026/07/08/aniversariu-tatoli-hngv-husu-tatoli-fo-sai-informasaun-neebe-loos-no-kredivel/) |
+| Clinical Director, HNGV | Eligio Agostinho de Araújo Soares | [Tatoli, October 2026](https://tatoli.tl/2026/10/23/ai-moruk-anestesia-disponivel-iha-hospital-nasional-guido-valadares/) |
+| President, INSP-TL (public health institute) | Névio da Costa Sarmento | [Tatoli, December 2026](https://tatoli.tl/2026/12/11/insptl-rejista-pasiente-neebe-mate-tanba-raiva-hamutuk-55/) |
+| Executive Director, INFPM (medicines and supplies) | Paulina Mendonça | [Tatoli, November 2026](https://tatoli.tl/2026/11/11/infpm-ai-moruk-kontainer-haat-iha-ona-portu-tibar/) |
+| Director-General, SNAEM (ambulance service) | Simplício Amaral | [Tatoli, August 2026](https://tatoli.tl/2026/08/31/ms-prepara-profisional-saude-40-atende-populasaun-durante-transladasaun-haloot-restu-mortal-preladu-nain-haat/) |
+| Director-General, National Health Laboratory | Mario Coelho | [Tatoli, November 2026](https://tatoli.tl/2026/11/10/estoke-tubu-vacutainer-menus-laboratoriu-nasional-rekolla-400-husi-ospital-referal-sira/) |
+| Executive Director, Baucau Regional Hospital | Claudino Ximenes | [Tatoli, August 2026](https://tatoli.tl/2026/08/04/governu-apoia-konstrusaun-kapelina-iha-horex-baukau/) |
+| Executive Director, Maubisse Referral Hospital | Virgílo Mendonça Pereira | [Tatoli, February 2026](https://tatoli.tl/2026/02/25/diretor-ospital-maubisse-husu-ms-konsistente-haruka-profisional-saude-halao-estudu-iha-rai-liur/) |
+| Executive Director, Maliana Referral Hospital | José Marçal da Cruz | [Tatoli, December 2026](https://tatoli.tl/2026/12/03/ospital-maliana-halo-atendimentu-primariu-ba-pasiente-100-too-300-kada-loron/) |
+| Executive Director, Oecusse Referral Hospital | Manuel da Cunha | [Tatoli, April 2026](https://tatoli.tl/2026/04/15/ospital-referal-oekusi-benefisia-makina-raiu-x-husi-ms/) |
+
+# Municipal health services
+
+The director of the Municipality Health Service is the person to agree your work with locally (Section 4).
+
+| Municipality | Director | Source |
+|---|---|---|
+| Aileu | João de Deus | [Tatoli, May 2026](https://tatoli.tl/2026/05/07/ms-koloka-ona-profisional-saude-10-ba-aileu-maibe-seidauk-sufisiente/) |
+| Bobonaro | Cesaltino Maia | [Tatoli, September 2026](https://tatoli.tl/2026/09/03/husi-evidensia-ba-asaun-bobonaru-hametin-kontrolu-ba-moras-bruseloze/) |
+| Covalima | Domingos Sequeira | [Tatoli, September 2026](https://tatoli.tl/2026/09/10/ssm-kovalima-planea-koloka-pesoal-saude-ba-postu-foun/) |
+| Dili | Mateus Pinto | [Tatoli, October 2026](https://tatoli.tl/2026/10/14/dom-aleixo-no-cristo-rei-sai-area-risku-ba-kazu-dengue/) |
+| Ermera | António de Deus Fatima | [Tatoli, July 2026](https://tatoli.tl/2026/07/08/suplementu-folic-acid-iha-servisu-saude-ermera-stock-out/) |
+| Liquiçá | Luis Albino | [Tatoli, July 2026](https://tatoli.tl/2026/07/06/servisu-saude-likisa-rejista-ira-hamutuk-rihun-21-258/) |
+| Oecusse (regional health service) | Odete Amado Martins | [Tatoli, December 2026](https://tatoli.tl/2026/12/09/saude-oekusi-klarifika-klinika-fuan-muda-fatin-laos-taka/) |
+| Viqueque | Aljaksono S. Maia | [Tatoli, April 2026](https://tatoli.tl/2026/04/16/baukau-deteta-kazu-raiva-vikeke-husu-vasinasaun-kontinua/) |
+
+Oecusse gets a [new regional president on 4 January 2027](https://tatoli.tl/2026/12/30/salvador-da-cruz-sei-halo-ezersisiu-ba-funsionariu-oekusi-tuir-orsamentu-2027/), so posts there may change.
+
+# Parliament
+
+| Position | Name | Source |
+|---|---|---|
+| President, Commission F (health, social security and gender equality) | Maria Gorumali Barreto | [National Parliament](https://www.parlamento.tl/komisaun/9/1) |
+| Vice-President, Commission F | Luís Ximenes Caldeira | [National Parliament](https://www.parlamento.tl/komisaun/9/1) |
+
+# Universities and professional associations
+
+| Position | Name | Source |
+|---|---|---|
+| Rector, UNTL | Joviano António da Costa | [Tatoli, November 2026](https://tatoli.tl/2026/11/10/reitor-untl-husu-universidade-sira-fo-kontribuisaun-konkreta-ba-dezenvolvimentu-nasional-liuhusi-peskiza/) |
+| Dean of Medicine and Health Sciences, UNTL | Lídia Gomes | [Tatoli, June 2026](https://tatoli.tl/2026/06/01/oms-husu-untl-aumenta-materia-chiropratic-iha-kurrikulu/) |
+| Rector, UCT | Father Joel Casimiro Pinto | [Tatoli, March 2026](https://en.tatoli.tl/2026/03/24/uct-sees-mbbs-collaboration-with-india-strengthening-medical-education-in-timor-leste/13/) |
+| Rector, UNPAZ | Adolmando Amaral | [Tatoli, March 2026](https://tatoli.tl/2026/03/07/reitor-unpaz-enkoraja-estudante-tenke-estuda-hodi-hatutan-eroi-sira-nia-mehi/) |
+| Dean of Public Health, UNPAZ | Cipriano do Rosario Pacheco | [Tatoli, April 2026](https://tatoli.tl/2026/04/14/unpaz-apoiu-ms-halo-promosaun-edukasaun-saude-kona-ba-dengue-ba-komunidade/) |
+| President, medical association (AMTL) | Herculano Seixas | [Tatoli, September 2026](https://tatoli.tl/2026/09/19/amtl-selebra-aniversariu-ba-da-21-ho-apelu-ba-estabelese-konsellu-mediku/) |
+| President, midwives' association (APTL) | Lídia Gomes | [Tatoli, November 2026](https://tatoli.tl/2026/11/13/governu-unfpa-reviza-kurrikulu-padraun-nasional-ba-edukasaun-parteira/) |
+
+# Timorese organisations and NGOs
+
+| Position | Name | Source |
+|---|---|---|
+| Executive Director, FONGTIL (NGO network) | Inocencio de Jesus Xavier | [FONGTIL, 2026–2031 term](https://fongtil.org.tl/asina-kontratu-servisu-ba-diretor-ezekutivu-fongtil-periodu-2026-2031/) |
+| Executive Director, HAMNASA | José Belo | [WHO, August 2026](https://www.who.int/timorleste/news/detail/25-08-2026-what-can-ai-mean-for-the-future-of-health-in-timor-leste) |
+| Executive Director, Fundasaun Alola | Maria Imakulada Guterres | [Tatoli, March 2026](https://tatoli.tl/2026/03/18/fundasaun-alola-no-governu-kapasita-feto-potensial-hola-parte-iha-lideransa-poder-lokal/) |
+| Executive Director, Associação Maluk Timor | Dillyana Ximenes | [Maluk Timor, no date](https://maluktimor.org/groups/maluk-timor/) |
+| Chief Executive, Maluk Timor Australia | Michelle Wilson | [Maluk Timor, no date](https://maluktimor.org/groups/maluk-timor-australia/) |
+| President, Bairo Pite Clinic foundation | Inacio dos Santos | [Tatoli, October 2026](https://tatoli.tl/2026/10/16/klinika-bairru-pite-husu-inan-aman-atu-prepara-aihan-nutritivu-ba-oan-sira/) |
+| Country leader, The Leprosy Mission | Afliana (Nona) Lisnahan | [The Leprosy Mission, no date](https://www.leprosymission.org/tlm-in-your-country/timor-leste) |
+| Acting National Director, World Vision | Humbelino Pereira | [EU Delegation, August 2026](https://www.eeas.europa.eu/delegations/timor-leste/eu-ambassador-visits-covalima-witness-impact-power-and-earth-projects_en) |
+
+*Disclosure: the person who maintains this page used to be involved with Maluk Timor (see the end of Section 8).*
+
+# United Nations, development banks and donors
+
+| Position | Name | Source |
+|---|---|---|
+| Representative, WHO | Dr Arvind Mathur | [WHO, November 2026](https://www.who.int/timorleste/news/detail/12-11-2026-timor-leste-charts-path-to-safer-medicines-in-new-asean-era) |
+| Representative, UNICEF | Patrizia DiGiovanni | [UNICEF, no date](https://www.unicef.org/timorleste/our-representative) |
+| Representative, UNFPA | Navchaa Suren | [Tatoli, November 2026](https://en.tatoli.tl/2026/11/20/timor-leste-seizes-historic-future-launch-of-the-2026-state-of-world-population-report-empowers-a-new-generation/17/) |
+| Resident Representative, UNDP | Katyna Argueta | [Tatoli, October 2026](https://en.tatoli.tl/2026/10/29/timor-leste-undp-and-eu-discuss-digital-transformation-priorities/16/) |
+| UN Resident Coordinator | Funmi Balogun | [EU Delegation, February 2026](https://www.eeas.europa.eu/delegations/timor-leste/european-union-un-agencies-and-timor-leste-government-launch-steering-committee-nutrition-and-social_en) |
+| Representative, World Bank | David Freedman | [World Bank, July 2026](https://www.worldbank.org/en/news/press-release/2026/07/28/development-partners-power-timor-leste-s-energy-future-with-landmark-investment) |
+| Country Director, Asian Development Bank | Artur Andrysiak | [ADB, 2026](https://www.adb.org/news/adb-appoints-new-country-director-timor-leste-2026) |
+| President, Global Fund country committee (CCM) | Zelia Fernandes | [Tatoli, January 2026](https://tatoli.tl/2026/01/16/vise-assanami-no-estrutura-ccm-diskute-moras-malaria-tuberkuloze-no-hiv-sida/) |
+| Ambassador of Australia | Lucienne Manton | [Australian Embassy, no date](https://timorleste.embassy.gov.au/dili/aboutus_ambassador.html) |
+| First Secretary (Health), Australian Embassy | Deidre Ballinger | [Menzies, March 2026](https://www.menzies.edu.au/icms_docs/344751_MEDIA_RELEASE_Completion_of_Wolbachia_mosquito_release_activities_in_Dili.pdf) |
+| Senior Technical Advisor, Menzies School of Health Research | Prof Nelson Martins | [Menzies, March 2026](https://www.menzies.edu.au/icms_docs/344751_MEDIA_RELEASE_Completion_of_Wolbachia_mosquito_release_activities_in_Dili.pdf) |
+| Ambassador of the European Union | Thorsten Bargfrede | [EU Delegation, February 2026](https://www.eeas.europa.eu/delegations/timor-leste/european-union-un-agencies-and-timor-leste-government-launch-steering-committee-nutrition-and-social_en) |
+| Ambassador of Cuba | Grisel Alina Aldama Inniss | [Tatoli, September 2026](https://en.tatoli.tl/2026/09/30/timor-leste-and-cuba-extend-cooperation-agreement-in-the-health-sector/15/) |
+| Chargé d'Affaires, United States | Bruce Begnell | [Tatoli, December 2026](https://en.tatoli.tl/2026/12/10/u-s-and-timor-leste-advance-emergency-communications-and-higher-education-cooperation-under-rhode-island-state-partnership-program/16/) |
+| Chief Representative, JICA (Japan) | Daisuke Fukumori | [Embassy of Timor-Leste in Tokyo, December 2026](https://tl-embassytokyo.org/road-to-2027-9/) |
+| Country Director, KOICA (Korea) | Youn Hwa Kang | [UNICEF, January 2026](https://www.unicef.org/timorleste/press-releases/government-timor-leste-koica-and-unicef-launch-initiative-expand-early-childhood) |
+
+Australia's main health programme, **TLAus4Health**, is [led by Cowater with The Asia Foundation](https://www.cowater.com/cowater-international-appointed-to-deliver-three-new-australian-government-partnerships-in-timor-leste/).
+
+**Who is missing, and why**
+
+- **No current public source was found** for the health directors of Ainaro, Baucau, Lautem, Manatuto and Manufahi, the director of Suai hospital, or the
+  heads of several organisations in Section 8.
+- **The national director for disease control is left out** because news reports in 2026 give different names.
+- **Organisations that support survivors of violence** are in Section 8 without names, for the safety of their staff.
+- News reports spell some names in more than one way. The spelling here is the one used most, or the fullest.
+
+---
+
 ## Section 00 — About this page
 
-(text updated 2026-12-31; NOT reviewed by a human)
+(text updated 2027-01-01; NOT reviewed by a human)
 
 # What this is
 
@@ -1872,7 +2236,8 @@ Where sources disagree, the page uses one figure and explains the difference in 
 The page is in English, with a summary in **Tetun by machine translation** that no Tetun speaker has checked. Some sources exist only in
 Portuguese, Tetun or Indonesian.
 
-Only organisations' published contact details appear, never a private mobile or email. If you are listed and
+Only organisations' published contact details appear, never a private mobile or email. Section 14 names people only in their public posts, with a link to the public
+page that names them. If you are listed and
 something is wrong, or you would rather not be listed, use the form in Section 13.
 
 When you reuse something, cite the original source as well as this page and its edition date.

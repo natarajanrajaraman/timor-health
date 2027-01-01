@@ -25,6 +25,7 @@ const path = require('path');
 const meta = require('./lib/meta');
 const md = require('./lib/md');
 const charts = require('./lib/charts');
+const videos = require('./videos');
 
 const ROOT = path.join(__dirname, '..');
 /** The three trees a build reads or writes. A parameter so the self-test can build a throwaway root. */
@@ -1393,6 +1394,8 @@ function loadSections(m, opts) {
     if (s.required && raw.trim().length < 40) {
       throw new Error(`content file ${s.file} is effectively empty (${raw.trim().length} chars) but is marked required`);
     }
+    // a video whose date cannot be read would never be flagged as too old (Raj, 2027-01-01: under six months)
+    if (s.id === '05c') videos.parseVideos(raw);
     // section files start their own headings at h3 - the h2 is the section title we emit
     let r, plain;
     try {
@@ -1450,7 +1453,9 @@ function assertSuppressionHonoured(html, dataDir) {
   const p = path.join(dataDir || DATA, 'suppression.json');
   if (!fs.existsSync(p)) return [];
   const supp = JSON.parse(fs.readFileSync(p, 'utf8')).suppressed || [];
-  const hay = html.toLowerCase();
+  // accents, capitals and spacing vary between sources: "Jose dos Reis" must also bar "José dos  Reis"
+  const plainName = x => String(x).replace(/&nbsp;|&#160;/g, ' ').replace(/&#0?39;|&apos;|&[lr]squo;|[\u2018\u2019\u02bc]/g, "'").replace(/&amp;/g, '&').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const hay = html.toLowerCase(), names = plainName(html) + '\n' + plainName(html.replace(/<[^>]+>/g, ''));   // the second copy finds a name split by a tag
   const violations = [];
 
   for (const s of supp) {
@@ -1458,7 +1463,7 @@ function assertSuppressionHonoured(html, dataDir) {
     if (scope === 'none' || scope === 'contact-only') continue;  // may still be listed
 
     if (scope === 'listing-and-contact' && s.name) {
-      if (hay.includes(String(s.name).toLowerCase())) {
+      if (names.includes(plainName(s.name))) {
         violations.push(`"${s.name}" asked to be removed entirely (${s.requestedOn || 'date unrecorded'}) but still appears in the rendered page`);
       }
     }
@@ -1615,6 +1620,21 @@ if (require.main === module && process.argv.includes('--self-test')) {
   const withText = (id, text, over) => Object.assign({ content: Object.assign(CONTENT_FX(), { [id]: text }) }, over || {});
   const secOf = (b, id) => b.sections.find(x => x.id === id).html;
   const FULL = (b) => llmsFullTxt(b.meta, b.sections, b.documents);
+  t('VIDEOS: section 05c builds with dated videos and refuses an undated one', () => {
+    const item = '- **[A clinic](https://www.youtube.com/watch?v=aaaaaaaaaaa)** (RTTL, 3 August 2026, 4 min, English). A clinic opens in a village.';
+    make(withText('05c', item));
+    throws(() => make(withText('05c', item.replace('3 August 2026', 'August 2026'))), /never expire/);
+  });
+  t('SUPPRESSION: a name is refused whatever its accents, capitals or spacing, and another name is not', () => {
+    const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'supp-'));
+    const bars = (name, html) => { fs.writeFileSync(path.join(dir, 'suppression.json'), JSON.stringify({ suppressed: [{ name, scope: 'listing-and-contact' }] })); return assertSuppressionHonoured(html, dir).length; };
+    try {
+      eq(bars('Jose  Flavio BRANDAO', '<td>José Flávio\nBrandão</td>'), 1); eq(bars('José Brandão', '<td>jose&nbsp;brandao</td>'), 1);
+      eq(bars('José Brandão', '<td>José Brando</td>'), 0);
+      for (const h of ['La&#39;o Hamutuk', 'La\u2019o Hamutuk', 'La&rsquo;o Hamutuk', "La'o Hamutuk"]) { eq(bars("La'o Hamutuk", h), 1, h); eq(bars('La\u2019o Hamutuk', h), 1, h); }
+      eq(bars('Health & Hope', '<p>Health &amp; Hope</p>'), 1); eq(bars('Ana Maria Silva', '<strong>Ana</strong> Maria Silva'), 1);
+    } finally { fs.rmSync(dir, { recursive: true }); }
+  });
   let liveBuild = null;
   const live = () => liveBuild || (liveBuild = build({}));
 
@@ -2106,7 +2126,9 @@ if (require.main === module && process.argv.includes('--self-test')) {
     for (const id of FOLDED) has(h, `<section id="sec-${id}">\n      <details class="sec-fold">`);
     hasnt(h, '<section id="sec-11">\n      <details');
     has(h, '.tb-list a,nav.toc li:not(.toc-omitted) a{text-indent:0}', 'without it the menu numbers print over the names:');
-    eq(count(h, '<picture><source media="(max-width:40rem)" srcset="img/'), 4, 'every photo has a phone copy');
+    const shown = [...loadPhotos(LIVE).byId.values()].filter(p => h.includes(`src="img/${p.file}"`));
+    eq(shown.length, loadPhotos(LIVE).byId.size, 'every photo in the list is on the page');
+    for (const p of shown) if (p.width > 800) has(h, `<picture><source media="(max-width:40rem)" srcset="img/${p.file.replace(/\.jpg$/, '-800.jpg')}"`, 'a wide photo needs a phone copy:');
   });
   t('LOOK: every font the page names exists beside it, with its licence, and nothing is fetched from elsewhere', () => {
     const c = css(), used = [...c.matchAll(/url\(([^)]+)\)/g)].map(x => x[1]);

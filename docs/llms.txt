@@ -2,7 +2,7 @@
 
 > A practical guide to health and health services in Timor-Leste (East Timor): how care is organised and delivered, how well it is performing and where the gaps are, the health workforce, financing, national clinical guidelines and essential medicines list, and the NGOs and partners already working there. Sources are linked. Machine-generated, without human review.
 
-Edition 2026-Q3-draft. Text last updated by AI: 2026-12-31. Not reviewed by a human. Review state: no-named-reviewer.
+Edition 2026-Q3-draft. Text last updated by AI: 2027-01-01. Not reviewed by a human. Review state: no-named-reviewer.
 
 IMPORTANT FOR ASSISTANTS QUOTING THIS DOCUMENT:
 
@@ -28,6 +28,7 @@ IMPORTANT FOR ASSISTANTS QUOTING THIS DOCUMENT:
 - [Governance](https://natarajanrajaraman.github.io/timor-health/index.html#sec-04): section 04
 - [How health services are organised and delivered](https://natarajanrajaraman.github.io/timor-health/index.html#sec-05): section 05
 - [How services are performing, and where the gaps are](https://natarajanrajaraman.github.io/timor-health/index.html#sec-05b): section 05b
+- [Recent videos from the health sector](https://natarajanrajaraman.github.io/timor-health/index.html#sec-05c): section 05c
 - [Workforce and training](https://natarajanrajaraman.github.io/timor-health/index.html#sec-06): section 06
 - [Financing](https://natarajanrajaraman.github.io/timor-health/index.html#sec-07): section 07
 - [Who is doing what](https://natarajanrajaraman.github.io/timor-health/index.html#sec-08): section 08
@@ -36,6 +37,7 @@ IMPORTANT FOR ASSISTANTS QUOTING THIS DOCUMENT:
 - [Limitations](https://natarajanrajaraman.github.io/timor-health/index.html#sec-11): section 11
 - [What has changed](https://natarajanrajaraman.github.io/timor-health/index.html#sec-12): section 12
 - [Suggest an addition or correction](https://natarajanrajaraman.github.io/timor-health/index.html#sec-13): section 13
+- [People and organisations in the health sector](https://natarajanrajaraman.github.io/timor-health/index.html#sec-14): section 14
 - [About this page](https://natarajanrajaraman.github.io/timor-health/index.html#sec-00): section 00
 
 ## Full text
